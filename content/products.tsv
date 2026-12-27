@@ -1,0 +1,124 @@
+# tier|kind (m blend, c reagent, l fluid, g gas)|id|English|Ukrainian|temperature K
+1|m|fiber|Screened bark fibre|Просіяне волокно кори
+1|m|grist|Milled fermentation grist|Мелена сировина для бродіння
+1|m|meal|Pressed stillage meal|Пресована барда
+1|m|grit|Graded stone grit|Фракційна кам’яна крихта
+1|m|fines|Sluice fines|Дрібний шліх
+1|m|gangue|Washed gangue|Промита пуста порода
+1|m|brick_mix|Tempered brick clay|Пісна цегляна глина
+1|m|glass_batch|Fluxed glass batch|Скляна шихта з флюсом
+1|m|latex|Coagulated latex|Згорнутий латекс
+1|m|cake|Carbon filter cake|Осад вугільного фільтра
+1|m|scale|Evaporator scale|Накип випарника
+1|m|dross|Iron-bearing dross|Залізовмісний дрос
+1|c|wick|Capillary wick|Капілярний ґніт
+1|c|clarifier|Sand and charcoal filter|Піщано-вугільний фільтр
+1|c|frother|Pine frothing powder|Сосновий спінювач
+1|c|collector|Tar flotation collector|Смоляний флотаційний збирач
+1|c|dryer|Lime drying charge|Вапняна осушувальна суміш
+1|c|malt|Malt starter|Солодова закваска
+1|c|descaler|Vinegar descaler|Оцтовий засіб від накипу
+1|l|dew|Atmospheric condensate|Атмосферний конденсат|290
+1|l|soft|Soft boiler feed|Пом’якшена котлова вода|315
+1|l|blowdown|Boiler blowdown|Вода після продування котла|356
+1|g|wetsteam|Wet header steam|Волога пара з колектора|375
+1|l|wash|Turbid wash water|Каламутна промивна вода|302
+1|l|clay|Clay slip|Глиняний шлікер|298
+1|l|froth|Flotation froth|Флотаційна піна|303
+1|l|wort|Unfiltered wort|Нефільтроване сусло|308
+1|l|lees|Still bottoms|Кубовий залишок бродіння|332
+1|l|pitch|Retort pitch emulsion|Емульсія деревного пеку|335
+1|l|brine|Concentrated salt liquor|Концентрований сольовий розчин|321
+1|l|serum|Latex serum|Латексна сироватка|303
+2|m|shale|Kerogen-rich shale chips|Уламки сланцю з керогеном
+2|m|sand_tail|Deoiled sand tailings|Знежирені піщані хвости
+2|m|sulfur_mud|Sulfur filter mud|Сірчаний фільтрувальний осад
+2|m|compost|Mineralised compost|Мінералізований компост
+2|m|gum|Uncured rubber compound|Невулканізована гумова суміш
+2|m|foundry_sand|Bonded moulding sand|Формувальна суміш зі зв’язувальним
+2|m|slag|Granulated foundry slag|Гранульований ливарний шлак
+2|m|swarf|Oily steel turnings|Замаслена сталева стружка
+2|m|copper_mud|Copper cement cake|Осад цементної міді
+2|m|polybead|Stabilised PE beads|Стабілізовані гранули поліетилену
+2|c|breaker|Emulsion breaker|Деемульгатор
+2|c|sour_guard|Zinc desulfurising bed|Цинковий шар знесірчення
+2|c|anode|Graphite brine anode|Графітовий анод для розсолу
+2|c|promoter|Iron ammonia promoter|Залізний промотор синтезу аміаку
+2|c|initiator|Peroxide initiator blend|Суміш пероксидного ініціатора
+2|c|accelerator|Zinc curing accelerator|Цинковий прискорювач вулканізації
+2|c|flux|Foundry cover flux|Покривний ливарний флюс
+2|c|floc|Lime flocculant|Вапняний флокулянт
+2|c|reformer|Supported nickel reforming pellets|Нікелеві гранули для риформінгу
+2|m|spent_reformer|Coked reforming pellets|Закоксовані гранули риформінгу
+2|l|bitumen_wash|Bituminous wash liquor|Бітумна промивна суміш|346
+2|l|shale_oil|Unstabilised shale oil|Нестабілізована сланцева нафта|353
+2|l|emulsion|De-gassed crude emulsion|Дегазована нафтова емульсія|327
+2|l|heavy_blend|De-gassed heavy blend|Дегазована важка суміш|349
+2|l|sweet_feed|Desalted refinery feed|Знесолена нафтова сировина|345
+2|l|bottom_feed|Desalted heavy feed|Знесолена важка нафта|375
+2|l|oily_brine|Oily desalter brine|Замаслений розсіл знесолювача|339
+2|g|flash|Wet flash gas|Вологий газ сепарації|305
+2|g|tail_gas|Sour scrubber gas|Кислий газ скрубера|309
+2|l|bottoms|Atmospheric tower bottoms|Атмосферний мазут|526
+2|g|reformate|Wet reformer gas|Вологий газ риформінгу|465
+2|l|ammoniacal|Ammoniacal liquor|Аміачний розчин|305
+2|l|cutting|Soluble cutting oil|Мастильно-охолоджувальна емульсія|298
+2|l|spent_cutting|Spent cutting emulsion|Відпрацьована різальна емульсія|343
+2|l|cool|Treated cooling loop water|Підготовлена оборотна вода|285
+2|l|warm|Hot return water|Гаряча зворотна вода|359
+2|l|leach|Copper-bearing leachate|Мідний вилуг|306
+3|m|spent_crack|Spent cracking beads|Відпрацьовані гранули крекінгу
+3|m|spent_hydro|Sulfided hydrotreating pellets|Осірчені гранули гідроочищення
+3|m|spent_wax|Wax-coated synthesis pellets|Вкриті воском гранули синтезу
+3|m|spent_meth|Deactivated methanol catalyst|Дезактивований метанольний каталізатор
+3|m|spent_sieve|Saturated sieve packing|Насичена насадка молекулярного сита
+3|m|steel_blank|Green steel compact|Сира сталева пресовка
+3|m|cu_blank|Green copper compact|Сира мідна пресовка
+3|m|laminate|Unetched copper laminate|Нетравлений мідний ламінат
+3|m|ceramic_pre|Alumina tape casting mix|Суміш для лиття глиноземної стрічки
+3|m|sludge|Dry clarifier sludge|Сухий осад освітлювача
+3|c|crack|Acid cracking beads|Кислотні гранули крекінгу
+3|c|hydro|Nickel–molybdenum bed|Нікель-молібденовий шар
+3|c|wax_cat|Cobalt wax synthesis pellets|Кобальтові гранули синтезу воску
+3|c|meth_cat|Copper–zinc methanol tablets|Мідно-цинкові таблетки синтезу метанолу
+3|c|sieve|Dry molecular sieve packing|Суха насадка молекулярного сита
+3|c|carrier|Porous ceramic catalyst support|Пористий керамічний носій каталізатора
+3|c|getter|Vacuum casting getter|Газопоглинач вакуумного лиття
+3|c|etch|Buffered etching salts|Буферні травильні солі
+3|l|vacuum_cut|Vacuum gas oil cut|Вакуумний газойль|492
+3|l|resid|Vacuum tower pitch|Вакуумний гудрон|563
+3|l|cracked|Unstabilised cracked spirit|Нестабілізований бензин крекінгу|410
+3|g|offgas|Cracker off-gas|Відхідний газ крекінгу|371
+3|l|aromatics|Aromatic solvent cut|Ароматична фракція розчинника|333
+3|l|dirty_solvent|Spent aromatic solvent|Відпрацьований ароматичний розчинник|326
+3|g|syngas|Conditioned synthesis gas|Підготовлений синтез-газ|418
+3|l|wax|Synthetic wax melt|Розплав синтетичного воску|390
+3|l|meth_water|Methanol mother liquor|Маточний розчин метанолу|327
+3|l|cooled_air|Partly condensed air|Частково сконденсоване повітря|93
+3|g|purge|Hydrogen purge stream|Водневий продувний газ|313
+3|l|spent_etch|Copper-loaded etchant|Насичений міддю травник|329
+3|l|waste|Mixed process effluent|Змішані технологічні стоки|324
+4|m|coke|Sponge petroleum coke|Губчастий нафтовий кокс
+4|m|rare_cake|Washed mixed rare earth cake|Промитий осад рідкісноземельних елементів
+4|m|pg_cake|Upgraded cooperite filter cake|Збагачений осад купериту
+4|m|rutile_cake|Acid-cleaned rutile concentrate|Очищений кислотою рутиловий концентрат
+4|m|tung_cake|Washed scheelite concentrate|Промитий шеєлітовий концентрат
+4|m|silicon_seed|Solar silicon seed charge|Затравка з кремнію сонячної якості
+4|m|silicon_rod|Seeded polycrystalline rod|Полікристалічний стрижень із затравкою
+4|m|alumina|Fired alumina substrate|Випалена глиноземна підкладка
+4|m|prepreg|Resin-wetted glass cloth|Просочена смолою склотканина
+4|m|jig|Insulated precision fixture|Ізольована прецизійна оправка
+4|c|membrane|Fluoropolymer membrane|Фторполімерна мембрана
+4|c|chelate|Rare earth chelating resin|Хелатна смола для рідкісноземельних елементів
+4|c|wash_salt|Oxide washing salts|Солі промивання оксидів
+4|c|nucleator|Silicon nucleation paste|Паста зародження кристалів кремнію
+4|c|curative|Epoxy cure package|Комплект затверджувачів епоксидної смоли
+4|c|stabilizer|Fluoropolymer stabiliser|Стабілізатор фторполімерів
+4|l|dense_co2|Dense carbon dioxide solvent|Щільний вуглекислий розчинник|322
+4|l|loaded_co2|Oil-loaded extraction solvent|Насичений нафтою екстрагент|326
+4|l|depleted|Membrane reject liquor|Ретентат мембрани|315
+4|l|hot_loop|Charged thermal oil|Розігріта термоолива|603
+4|l|cold_loop|Discharged thermal oil|Охолоджена термоолива|343
+4|l|fluoro|Coagulated PTFE dispersion|Коагульована дисперсія ПТФЕ|345
+4|l|resin|Toughened epoxy varnish|Зміцнений епоксидний лак|319
+4|g|isotope_feed|Hydrogen isotope concentrate|Концентрат ізотопів водню|86

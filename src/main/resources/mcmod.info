@@ -1,0 +1,1 @@
+[{"modid":"gtir","name":"GTNH: Industrial Renaissance","description":"Modular LV–EV process engineering and logistics for GTNH 2.9.0-RC-1.","version":"0.1.0","mcversion":"1.7.10","authorList":["GTIR contributors"],"dependencies":["gregtech","structurelib","gtnhlib"]}]

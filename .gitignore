@@ -1,0 +1,12 @@
+.work/
+.gradle/
+build/
+run/
+out/
+.idea/
+*.iml
+__pycache__/
+logistics/research/
+*.log
+*.bak
+release/

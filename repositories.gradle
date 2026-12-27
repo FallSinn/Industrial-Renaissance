@@ -1,0 +1,13 @@
+// The 1.7.10 libraries list uses legacy coordinates for these split Scala modules.
+configurations.configureEach {
+    resolutionStrategy.eachDependency { dep ->
+        if (dep.requested.group == "org.scala-lang" && dep.requested.name in
+                ["scala-parser-combinators_2.11","scala-swing_2.11","scala-xml_2.11"]) {
+            dep.useTarget("org.scala-lang.modules:${dep.requested.name}:${dep.requested.version}")
+        }
+    }
+}
+repositories {
+    maven { url = uri("https://maven.ic2.player.to/") ; content { includeGroup 'net.industrial-craft' } }
+}
+repositories { maven { url = uri("https://cursemaven.com/"); content { includeGroup "curse.maven" } } }

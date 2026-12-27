@@ -1,0 +1,48 @@
+package gtir;
+
+import java.io.*;
+import net.minecraft.nbt.*;
+
+public final class JobStateTest {
+    public static void main(String[] args)throws Exception{
+        if(AirCycle.percent(Math.nextDown(.5f))>=50||AirCycle.percent(.5f)!=50||AirCycle.percent(.9f)<50)throw new AssertionError();
+        for(int rate:new int[]{3000,6000,8000,12000,4000,1500,24000,18000})
+            if(AirCycle.batch(rate)*1200/AirCycle.TICKS!=rate)throw new AssertionError();
+        System.out.println("Air thresholds and 8 rates OK");
+
+        for(int level=0;level<=13;level++){
+            for(int base:new int[]{1,2,10,11,19,100,9999,32767,Integer.MAX_VALUE}){
+                long expected=(10L*base+9+level)/(10+level);
+                if(Bounds.duration(base,level)!=expected)throw new AssertionError("coil duration");
+            }
+        }
+        System.out.println("126 coil duration and rounding checks OK");
+        int count=0;
+        for(int stock:new int[]{0,1,64,16000,320000000})
+            for(int job=0;job<=4;job++)
+                for(int channel=0;channel<4;channel++){
+                    JobState a=new JobState();
+                    a.stock=stock;a.action=job;a.channel=channel;a.cursor=32767;
+                    NBTTagCompound tag=new NBTTagCompound();
+                    a.writeCounters(tag);
+                    ByteArrayOutputStream buffer=new ByteArrayOutputStream();
+                    CompressedStreamTools.writeCompressed(tag,buffer);
+                    NBTTagCompound restored=CompressedStreamTools.readCompressed(new ByteArrayInputStream(buffer.toByteArray()));
+                    JobState b=new JobState();
+                    b.loadCounters(restored,true);
+                    if(b.stock!=stock||b.action!=job||b.channel!=channel||b.cursor!=32767)throw new AssertionError();
+                    b.loadCounters(restored,false);
+                    if(b.stock!=0)throw new AssertionError("Phantom inventory");
+                    count++;
+                }
+        NBTTagCompound invalid=new NBTTagCompound();
+        invalid.setInteger("stock",Integer.MAX_VALUE);
+        invalid.setInteger("cursor",Integer.MIN_VALUE);
+        invalid.setInteger("action",99);
+        invalid.setInteger("channel",-1);
+        JobState b=new JobState();b.loadCounters(invalid,true);
+        if(b.stock!=320000000||b.cursor!=0||b.channel!=0||b.action!=0)throw new AssertionError();
+        if(Bounds.clamp(Long.MAX_VALUE,1,320000000)!=320000000||Bounds.clamp(Long.MIN_VALUE,1,64)!=1)throw new AssertionError();
+        System.out.println(count+" compressed NBT counter round trips OK, invalid job, missing sample and long bounds OK");
+    }
+}

@@ -1,0 +1,100 @@
+1|Stores one liquid. Redstone opens discharge.|Зберігає одну рідину. Сигнал редстоуну відкриває випуск.
+2|Buffers one gas under pressure. Signal to discharge.|Накопичує один газ під тиском. Сигнал відкриває випуск.
+3|Consumes wicks or drying charges under open sky.|Витрачає ґноти або осушувачі під відкритим небом.
+4|Clarify condensate first, then distil soft feed.|Спершу освітліть конденсат, тоді дистилюйте пом’якшену воду.
+5|Stores steam between demand peaks. Signal to release.|Накопичує пару між піками попиту. Сигнал відкриває випуск.
+6|Separates wet steam or condenses surplus steam.|Осушує вологу пару або конденсує надлишок пари.
+7|Burns solid fuels or retort pitch to raise wet steam.|Спалює тверде паливо або пек для отримання вологої пари.
+8|Ferments wort and presses still bottoms into meal.|Зброджує сусло й пресує кубовий залишок у барду.
+9|Retains wood vinegar and pitch during carbonisation.|Збирає деревний оцет і пек під час вуглевипалювання.
+10|Recovers bark fibre and mills grist for fermentation.|Вилучає волокно кори й меле сировину для бродіння.
+11|Consumes water while cutting natural stone below.|Витрачає воду на видобуток природного каменю внизу.
+12|Crush stone into grit or gravel into fine aggregate.|Дробіть камінь на крихту, а гравій на пісок.
+13|Washes grit and separates clay slip from sluice fines.|Промиває крихту та виділяє глиняний шлікер зі шліху.
+14|Trades a small ore loss for low wash water demand.|Заощаджує воду ціною невеликої втрати руди.
+15|Preserves full crushed ore yield with soft water.|Пом’якшена вода зберігає повний вихід подрібненої руди.
+16|Screens washed minerals, filter cake and scale.|Просіює промиті мінерали, осад фільтра й накип.
+17|Use frother and tar collector for extra sulphide fines.|Спінювач і смоляний збирач дають додатковий сульфідний пил.
+18|Concentrates salt water for salt or chlorine production.|Згущує солону воду для виробництва солі чи хлору.
+19|Adjust clay slip with fines for bricks or lime for dust.|Додайте шліх для цегли або осушувач для глиняного пилу.
+20|Fires prepared clay or calcines lime for filter beds.|Випалює глину або готує вапно для фільтрів.
+21|Melts fluxed batches or remelts recovered glass dust.|Плавить шихту з флюсом або переплавляє скляний пил.
+22|Press latex for rubber and recover glue from serum.|Пресуйте латекс на каучук та вилучайте клей із сироватки.
+23|Purer water shortens the cell-free electrolysis cycle.|Чистіша вода скорочує цикл електролізу без капсул.
+24|Blends filtration, flotation and fermentation supplies.|Готує реагенти для фільтрації, флотації та бродіння.
+25|Buffers a single item type. Signal to dispatch.|Зберігає один вид предметів. Сигнал запускає відвантаження.
+26|Draws crude oil in this chunk and consumes water.|Видобуває сиру нафту в цьому чанку з витратою води.
+27|Wash oil sands or blend crushed feed with lignite.|Промийте нафтові піски або змішайте їх із бурим вугіллям.
+28|Retorts shale or oily tailings for unstable crude.|Виділяє нестабілізовану нафту зі сланцю або масних хвостів.
+29|Degasses crude into light and heavy processing routes.|Дегазує нафту для легкої та важкої ліній переробки.
+30|Breaks emulsions with soft water and removes oily brine.|Руйнує емульсії пом’якшеною водою та відводить розсіл.
+31|Distils desalted feeds. Save bottoms for vacuum refining.|Переганяє знесолену нафту. Збережіть мазут для вакуумної лінії.
+32|Uses chilled water to divide flash gas or biomass vapour.|Оборотна вода розділяє газ сепарації або пару біомаси.
+33|A zinc bed captures sour gas during gas conditioning.|Цинковий шар вловлює кислий газ під час очищення.
+34|Recover sulphur from scrubber mud or hydrogen sulphide.|Вилучайте сірку з осаду скрубера або сірководню.
+35|Reform methane or ethanol, then shift the wet gas.|Після риформінгу метану або етанолу обробіть вологий газ.
+36|Choose brine electrolysis for a caustic coproduct.|Електроліз розсолу дає луг як супутній продукт.
+37|Binds nitrogen in fertiliser liquor. Strip gas at HV.|Зв’язує азот в аміачному розчині. Газ виділяється на HV.
+38|Combines stillage, liquor and phosphate for fertiliser.|Поєднує барду, аміачний розчин і фосфат у добриво.
+39|Oxygen increases PE bead yield relative to air.|Кисень дає більше гранул поліетилену, ніж повітря.
+40|Preblend sulphur and gum before accelerated curing.|Змішайте сірку з каучуком перед прискореною вулканізацією.
+41|Form plates from melt or convert PE beads back to melt.|Формує пластини з розплаву або розплавляє гранули.
+42|Cast molten metal in sand moulds and collect the slag.|Ллє метал у піщані форми з утворенням шлаку.
+43|Roll ingots into plates, then plates into foil.|Прокатує зливки в пластини, а пластини у фольгу.
+44|Draw single wires, then redraw them as fine wire.|Витягує одинарний дріт і повторно волочить його в тонкий.
+45|Form small pipe from plate or join medium pipes in pairs.|Формує малі труби з пластин або попарно з’єднує середні.
+46|Leach copper minerals or reclaim scrap and turnings.|Вилуговує мідні мінерали та повертає метал зі стружки.
+47|Reclaim slag as aggregate or temper it into brick clay.|Перетворює шлак на крихту чи пісну цегляну глину.
+48|Separates magnetic concentrate and iron-bearing dross.|Відокремлює магнітний концентрат і залізовмісний дрос.
+49|Precipitate copper with iron or lime before recovery.|Осаджує мідь залізом або вапном перед вилученням.
+50|Recools return water and reclaims spent cutting oil.|Охолоджує зворотну воду та очищує різальну емульсію.
+51|Pumps regular and heavy oil from the local field.|Відкачує звичайну й важку нафту з місцевого родовища.
+52|Uses water to lift any local underground fluid.|Водою піднімає будь-яку місцеву підземну рідину.
+53|Separates vacuum gas oil from hot refinery bottoms.|Виділяє вакуумний газойль із гарячого мазуту.
+54|Steam cracking yields off-gas and spent catalyst beads.|Крекінг із парою дає відхідний газ і зношені гранули.
+55|Trades hydrogen for light fractions and a reusable purge.|Витрачає водень на легкі фракції та повертає продувний газ.
+56|Removes sulphur and returns a sulfided catalyst bed.|Видаляє сірку та вивантажує осірчений каталізатор.
+57|Collect a mixed solvent cut before aromatic separation.|Зберіть фракцію розчинника перед виділенням ароматичних сполук.
+58|Routes synthesis gas through wax to liquid fuels.|Отримує рідке паливо із синтез-газу через стадію воску.
+59|Condition carbon, methane or biomass into synthesis gas.|Готує синтез-газ із вуглецю, метану або біомаси.
+60|Keep methanol mother liquor for solvent recovery.|Збережіть маточний розчин для повернення метанолу.
+61|Make monomers or strip ammonia from fertiliser liquor.|Виробляє мономери та виділяє аміак із розчину добрив.
+62|Oxidises sulphur streams or ammonia for bulk acids.|Окиснює сірковмісні потоки або аміак для отримання кислот.
+63|Recovers solvents, lubricant and copper-bearing leachate.|Повертає розчинники, мастило й мідний вилуг.
+64|Eight spent charges return seven fresh charges.|Вісім відпрацьованих порцій дають сім відновлених.
+65|Precool air before splitting its major gas fractions.|Попередньо охолоджує повітря для розділення основних газів.
+66|Liquefies feed gases and heats the cooling return.|Зріджує гази й нагріває зворотну воду.
+67|Adsorbs contaminants to recover hydrogen from purge gas.|Вилучає домішки й повертає водень із продувного газу.
+68|Anneal copper or sinter green compacts under nitrogen.|Відпалює мідь або спікає сирі пресовки в азоті.
+69|Cast plates directly from melt with a vacuum getter.|Ллє пластини з розплаву у вакуумі з газопоглиначем.
+70|Meter molten constituents in the alloy’s exact ratio.|Подавайте розплавлені складники в точній пропорції сплаву.
+71|Press metal powder into blanks for sintering.|Пресує металевий порошок у заготовки для спікання.
+72|Extrude rods and rings. Recover oily steel turnings.|Формує стрижні й кільця. Збирайте сталеву стружку.
+73|Build discrete parts from wire, foil and logic chips.|Складає дискретні компоненти з дроту, фольги й мікросхем.
+74|Etch copper laminate and collect copper-loaded liquid.|Травить мідний ламінат. Збирайте насичений міддю травник.
+75|Route clarifier sludge to brick production.|Спрямуйте осад освітлювача на виробництво цегли.
+76|Combines crude separation and hydrogen treatment.|Поєднує розділення нафти та гідроочищення.
+77|Pumps fields in loaded chunks within a 3×3 area.|Відкачує поклади в завантажених чанках ділянки 3×3.
+78|Converts heavy residues with steam or hydrogen.|Переробляє важкі залишки за допомогою пари або водню.
+79|Co-produces sponge coke, cracked spirit and off-gas.|Одночасно дає губчастий кокс, бензин крекінгу й газ.
+80|Select wax upgrading, synthesis gas or methanol conversion.|Переробляє віск, синтез-газ або метанол.
+81|Finishes PTFE dispersions and mixes reinforced varnish.|Обробляє дисперсію ПТФЕ й готує зміцнений лак.
+82|Stabilise fluorinated monomer before PTFE coagulation.|Стабілізуйте фторований мономер перед коагуляцією ПТФЕ.
+83|Pressurises extraction solvent or reacts compressed gases.|Стискає розчинник для екстракції або проводить газові реакції.
+84|Extracts residual oil into dense carbon dioxide.|Переносить залишкову нафту в щільний діоксид вуглецю.
+85|Recover extraction solvent with replaceable membranes.|Повертає екстрагент через змінні мембрани.
+86|Needs a deuterium seed before isotope concentration.|Для концентрування ізотопів потрібна порція дейтерію.
+87|Chelates washed mineral feeds into rare earth cake.|Хелатна смола збирає рідкісноземельні елементи в осаді.
+88|Produces mixed sludge for the existing platinum line.|Готує змішаний шлам для основної платинової лінії.
+89|Refines rutile up to the titanium chloride stage.|Очищує рутил до стадії хлориду титану.
+90|Returns enriched scheelite and washed tungstate.|Видає збагачений шеєліт і промитий вольфрамат.
+91|Purify chlorosilane and prepare crystal seed charges.|Очищує хлоросилан і готує затравки для кристалів.
+92|Grow seeded silicon rods or recrystallise quartz.|Вирощує кремнієві стрижні або перекристалізовує кварц.
+93|Cut patterned wafers or augment a basic silicon ingot.|Ріже пластини з рисунком або доповнює кремнієвий зливок.
+94|Fixtures hold discrete parts during SMD packaging.|Оправки фіксують компоненти під час монтажу в корпуси SMD.
+95|Fires alumina substrates and porous catalyst supports.|Випалює глиноземні підкладки та пористі носії каталізатора.
+96|Impregnate glass fibre, then press the layered composite.|Просочує скловолокно й пресує шаруватий композит.
+97|Charge thermal oil with residue heat, then raise steam.|Нагрійте термооливу теплом залишків, тоді отримайте пару.
+98|Stores a hot fluid at 400 K or above. Signal to release.|Зберігає гарячу рідину від 400 К. Сигнал відкриває випуск.
+99|Routes up to four segregated fluid streams.|Розподіляє до чотирьох окремих потоків рідин.
+100|Feed independent fabrication batches with precision jigs.|Забезпечте окремі виробничі партії прецизійними оправками.

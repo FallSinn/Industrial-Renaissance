@@ -1,0 +1,31 @@
+[19:44:01] [Client thread/INFO] [WAILA Plugins/wailaplugins]: Successfully loaded plugin Forestry.
+[19:44:01] [Client thread/INFO] [WAILA Plugins/wailaplugins]: Successfully loaded plugin Railcraft.
+[19:44:01] [Client thread/INFO] [WAILA Plugins/wailaplugins]: Successfully loaded plugin IFluidHandler.
+[19:44:01] [Client thread/INFO] [WAILA Plugins/wailaplugins]: Successfully loaded plugin IC2Crops.
+[19:44:01] [Client thread/INFO] [WAILA Plugins/wailaplugins]: Successfully loaded plugin Pam's Fruit.
+[19:44:01] [Client thread/INFO] [WAILA Plugins/wailaplugins]: Successfully loaded plugin Blood Magic.
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for shaped recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for shapeless recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for blast furnace recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for block cutter recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for compressor recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for extractor recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for macerator recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for metal former cutting recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for metal former extruding recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for metal former rolling recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for ore washing recipes
+[19:44:09] [Client thread/INFO] [IC2.Recipe/IC2]: Successfully loaded 0 out of 0 recipes for thermal centrifuge recipes
+[19:44:25] [Client thread/INFO] [gtir/gtir]: GTIR registered 109 controllers, 360 components and casings, 50 fluids and 48 logistics devices
+[19:44:51] [Client thread/INFO] [gtir/gtir]: GTIR atmosphere 102 -> chlorine 150 L/60t
+[19:44:51] [Client thread/INFO] [gtir/gtir]: GTIR atmosphere 103 -> hydrogen 300 L/60t
+[19:44:51] [Client thread/INFO] [gtir/gtir]: GTIR atmosphere 104 -> oxygen 400 L/60t
+[19:44:51] [Client thread/INFO] [gtir/gtir]: GTIR atmosphere 105 -> nitrogen 600 L/60t
+[19:44:51] [Client thread/INFO] [gtir/gtir]: GTIR atmosphere 106 -> carbondioxide 200 L/60t
+[19:44:51] [Client thread/INFO] [gtir/gtir]: GTIR atmosphere 107 -> argon 75 L/60t
+[19:44:51] [Client thread/INFO] [gtir/gtir]: GTIR atmosphere 108 -> water 1200 L/60t
+[19:44:51] [Client thread/INFO] [gtir/gtir]: GTIR atmosphere 109 -> air 900 L/60t
+[19:44:51] [Client thread/INFO] [gtir/gtir]: GTIR recipe audit: 1293 accepted, 0 rejected (excluding logistics)
+[19:45:19] [Client thread/TRACE] [gtir/gtir]: Sending event FMLLoadCompleteEvent to mod gtir
+[19:45:19] [Client thread/TRACE] [gtir/gtir]: Sent event FMLLoadCompleteEvent to mod gtir
+[19:45:19] [Client thread/INFO] [FML/]: Forge Mod Loader has successfully loaded 330 mods
