@@ -1,117 +1,69 @@
-# GregTech: Industrial Renaissance — PRE-ALPHA (0.1.0)
+# ⚙️ GregTech: Industrial Renaissance
 
-Experimental add-on for Minecraft 1.7.10 / GTNH 2.9.0-RC-1. **Work in progress.** Many machines and recipes still require balance and in-game testing. Not recommended for production saves; back up your world. Community bug reports and contributions are welcome. Unofficial, not affiliated with GTNH. The existing project license is MIT; upstream dependencies have their own licenses. This is a source-only snapshot: build artifacts and local test logs are not included.
+**More industry. More possibilities. A new industrial age.**
 
----
+![Status](https://img.shields.io/badge/status-pre--alpha-orange) ![Minecraft](https://img.shields.io/badge/Minecraft-1.7.10-green) ![GTNH](https://img.shields.io/badge/GTNH-2.9.0--RC--1-blue) ![License](https://img.shields.io/badge/license-MIT-yellow)
 
-# Industrial Renaissance · Industry · GTNH 2.9.0-RC-1
+**English** · [Русский](README.ru.md) · [Full machine catalogue / Каталог](docs/CONTENT_CATALOG.md)
 
-Актуальна збірка міститься в `release/industry`. Архів релізу містить JAR, конфігурацію, патч Better Questing, таблиці машин та звіт QUALITY.md. Використовуйте лише один файл gtir-0.1.0.jar. Ідентифікатор і версію збережено для сумісності. Відрізнити цей білд можна за SHA256SUMS.txt.
+Industrial Renaissance (GTIR) is an independent, experimental industrial expansion for GregTech: New Horizons, developed by FallSinn. It aims to make the early and middle technological ages feel like an actual interconnected factory, not just a collection of isolated machines. Build processing complexes, connect oil and gas production to advanced chemistry, recover by-products, and expand your workshop all the way from LV to UIV.
 
-Додано 15 сімейств по 11 одноблочних машин LV–UIV. Їхні ID починаються з 31320. Усі 109 мультиблоків мають оновлені схеми, 27 підтримують котушки, 74 використовують скло. Контролер ставиться у стовпці з підказки. Усі 999 технологічних формул відокремлено від 646 рецептів виготовлення у складальнику. Книга містить 479 квестів GTIR, з них 15 у розділах базової гри.
+> **Pre-alpha 0.1.0 — experimental, not a stable release.** Some machines are incomplete or unbalanced, and multiplayer, world reload and full factory stress testing have not yet been completed. Use a separate test world and make backups. This is not an official GTNH release or a fork of GT Not Leisure.
 
-### Встановлення
+![Preview of the original controller art](docs/images/controller-preview.png)
 
-1. Закрийте гру і сервер. Зробіть резервну копію світу, config/betterquesting, config/gtir.cfg і старого JAR.
-2. Замініть файл у mods на клієнті та сервері. Наявний конфіг збережіть. Усі зображення вбудовані.
-3. Для оновлення попередньої версії GTIR дотримуйтесь quests/README.md. Для чистої книги використовуйте patch.py з архіву gtir-quests.zip. Не імпортуйте чисту базу поверх активної гри.
-4. Перед перебудовою старої установки збережіть її розкладку. Після повторного розміщення контролер вимагатиме нову схему.
+*Controller artwork from an earlier 100-controller development milestone; the current catalogue contains 109 multiblocks.*
 
-### Відтворення
+## What is inside?
 
-З кореня проєкту запустіть по черзі `python content/generate.py`, `python tools/expand.py`, `python quests/build.py`, `python tools/assets.py`, `gradlew.bat build -x spotlessCheck -x checkstyleMain --no-configuration-cache -PversionOverride=0.1.0`. Потрібні JDK 21, Python 3.11+, Pillow і залежності GTNH. Потім запустіть `python tools/audit.py path/to/GT5-Unofficial-sources.jar`, `python quests/test_patch.py`, `python tools/quality.py` і `python tools/report109.py`. Сценарії перевіряють файли каталогу й архіву. Перевірку запуску Minecraft проводять окремо.
+| Content | Current source catalogue |
+| :--- | ---: |
+| Multiblock controller designs (LV–EV) | **109** |
+| Single-block workshop families (LV–UIV) | **15 × 11 tiers** |
+| Processing and fabrication formulas | **1,645** |
+| Quest chapters | **22** |
+| Add-on quests + GTNH progression bridges | **464 + 15** |
+| New fluid definitions | **50** |
+| Materials/intermediates + fabrication part definitions | **73 + 287** |
 
----
+Counts are taken from the current checked-in data, not promises that every recipe or structure has been tested in survival. Optional integrations and runtime-generated recipes may change the number shown in NEI.
 
-## Попередні етапи
+## Industrial systems
 
-# GTIR · RC1 · промислове розширення
+| System | Examples and intended role |
+| :--- | :--- |
+| **Water, steam & utilities** | Fluid reservoirs, gas holders, steam accumulators, distribution stations, boilers, atmospheric water collection, water purification and cooling-water recovery. |
+| **Ores, rocks & biomass** | Quarries, crushing, washing, screening, flotation, gravity and magnetic separation; wood treatment, charcoal retorts and biomass fermentation. |
+| **Petroleum & fuels** | Mechanical and advanced drilling, oil sands and shale, crude separation, desalting, atmospheric and vacuum refining, cracking, hydrocracking, hydrotreatment, coking and integrated refinery complexes. |
+| **Atmospheric processing & industrial chemistry** | Humidity-dependent atmospheric installations, gas separation and liquefaction, oxygen/nitrogen/argon/carbon-dioxide collection, hydrogen/chlorine generators, ammonia, acids, solvents, catalysts, plastics and synthetic fuels (in-game mechanics). |
+| **Metallurgy & manufacturing** | Casting, rolling, wire drawing, pipe production, heat treatment, powder metallurgy, alloy homogenization, precision extrusion and recovery of metal or slag. |
+| **High-tech materials** | Platinum-group and rare-earth processing, titanium and tungsten refining, high-purity silicon, crystal growth, semiconductors, ceramics, composites and circuit/component assembly. |
+| **Recycling & logistics** | Wastewater treatment, metal recovery, material buffers, thermal energy storage, fluid hubs and specialized pipes, valves, pumps, manifolds and regulators. |
 
-Оновлення зберігає ідентифікатор мода та версію 0.1.0 для сумісності. Артефакти поточного етапу в release/expansion. Замініть попередній JAR, не встановлюйте обидва. Графіка вже у JAR. Застарілий GTIR-GT32.zip з першої версії краще залишити вимкненим. Стандартний GTNH Faithful можна залишити активним. Для світу Final UPGRADE оновлення квестів уже застосовано. Інструкції для інших копій містить quests/README.md.
+## Workshop progression
 
-## Обсяг
+The single-block workshop families reuse a common interface across eleven voltage tiers, LV through UIV: ore classification, wet and dry separation, leaching, solvent extraction, crystallization, precipitation, gas purification, water treatment, slurry processing, alloy homogenization, thermal treatment, material recovery, evaporation and condensation.
 
-- 100 наявних контролерів отримали нові форми. Для раніше збереженого контролера з irCondition і без irLegacy код обирає стару схему. Нове розташування показують підказки й NEI. Збережіть копію світу перед перебудовою.
-- Industrial Assembler MV використовує карту GregTech Assembler. Відсікаються рецепти понад 128 EU/т та спеціальні умови mSpecialValue або mSpecialItems. Дві паралелі або три з модулем за достатнього живлення. Це не Assembly Line.
-- Вісім атмосферних установок із порогом 50% і тактом 60 тіків. Продуктивність наведено для 20 TPS без простоїв та дефектів. Додаткового зношування немає. Для формування потрібен штатний набір портів і сервісний люк. Кількість рідини на виході перевіряється перед стартом.
-- 109 контролерів, 48 логістичних пристроїв, 360 предметів і блоків замість 303. Додано 27 структурних блоків, 9 приводів, 1 модуль та 20 видів шаруватої заготовки. Нових елементів GregTech і нових рідин немає. Збережено 50 рідин GTIR, для атмосферного виходу використано вже наявні ресурси.
-- У файлах 989 → 1292 формули. Додано 166 складальних і 137 технологічних, включно з 48 маршрутами до звичайних металевих форм GT. 86 наявних складальних специфікацій змінено. Рецепти верстака не змінено. 89 маршрутів виготовляють осердя у відповідній машині, спільний принцип не слід рахувати за 89 незалежних механік.
-- Реєстрація клієнта підтвердила 1293 прийняті рецепти включно з fuelCoke та 0 відхилених. 48 рецептів логістики код додає окремо. Їх не враховано в лічильнику. Не перевірено кожний запис NEI після обробки іншими модами.
-- 567 → 642 різні PNG 32×32. 75 додаткових ресурсів. Попередній набір із 567 перероблено на етапі GT32. Стандартні порти GT зберігають штатний рендер.
-- 382 → 401 завдання у власних розділах. Ще по три нових завдання у Multiblock Goals, LV, MV, HV, EV. Разом 416 завдань GTIR у книзі з 4655 завданнями й 66 розділами. UUID наявних квестів збережено. Змінено описи етапів планування, конструкції й випробування 100 машин. Чимало завдань зберігають спільну структуру та тип перевірки. У перекладах замість видимих символів переносу використано розділювачі. Додаткових нагород не впроваджено.
-- Щоб відтворити каталог, після базових генераторів виконайте python tools/expand.py, python quests/build.py і python tools/assets.py. Далі запускайте Gradle, python tools/audit.py, python quests/test_patch.py, python tools/preview32.py, python tools/report109.py. Команди виконуються з кореня репозиторію. Потрібні Python 3.10+, Pillow і середовище GTNH.
+## Quests and visuals
 
-## Перевірки й обмеження
+The Better Questing payload contains 22 thematic chapters and 15 links into GTNH progression. It introduces steam infrastructure, ore processing, metallurgy, petroleum, chemistry, atmospheric industry, waste recovery, megaprojects and the industrial technology tiers. English and Ukrainian in-game language resources are present. Some entries still use English fallback.
 
-Gradle build --offline --no-configuration-cache із виключенням spotlessCheck і checkstyleMain завершився успішно. Обидва Java-тести пройшли, включно з 100 циклами NBT, межами потоків і 8 розрахунками атмосферного виходу. Перевірено розміри, положення контролерів, доступність портів, відсутність точних повторів схем, метадані, шляхи ресурсів, альфа-канали, граф квестів і точний граф рецептів каталогу. Перевірка циклів не охоплює всіх сторонніх модів. Раніше встановлений GTIR та нова збірка мають однакове ім’я JAR.
+The project includes dedicated 32×32 controller, casing, item and pipe textures, plus active and inactive overlays. The artwork is designed to sit naturally beside an industrial GTNH resource pack, but is not an official Faithful distribution.
 
-У машин 11, 41, 44, 47, 86, 93, 99, 101 окремі елементи робочої зони відділено повітряним зазором від рами. StructureLib перевіряє їх у визначених координатах. Перевірки формування у світі, сумісності зі старими заводами, навантаження, виділеного сервера, виконання квестів, поведінки переповнених виходів і продуктивності за секундоміром не проводилися. Структурні ілюстрації — проєкція масиву блоків.
+## Try it / build it
 
----
+- Target: **Minecraft 1.7.10 / Forge 10.13.4.1614 / GTNH 2.9.0-RC-1**. Later GTNH versions and other addons are not guaranteed compatible.
+- Requires JDK 21 and the Gradle wrapper; data generation uses Python 3.11+ and Pillow.
+- Build from the repository root with the included wrapper:
+  ```powershell
+  .\gradlew.bat build -x spotlessCheck -x checkstyleMain --no-configuration-cache -PversionOverride=0.1.0
+  ```
+- Test the resulting JAR in a disposable copy of your GTNH instance. See [quest installation](quests/README.md), [dependencies](docs/DEPENDENCIES.md), [assembly](docs/ASSEMBLY.md), [testing](TESTING.md), and [known issues](KNOWN_ISSUES.md).
 
-## Архів попереднього етапу
+This public repository is a source snapshot: generated release archives, local caches and logs are omitted. Build instructions and data-generation scripts are included.
 
-# GTNH · Industrial Renaissance 0.1.0
+## Contribute
 
-Експериментальний аддон для Minecraft 1.7.10, Forge 10.13.4.1614 і GTNH 2.9.0-RC-1. Встановлюйте на резервній копії інстансу. Стан перевірок наведено в [TESTING.md](TESTING.md), обмеження в [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+Found a broken multiblock, an absurd recipe, missing texture, or a progression problem? Open an issue with the machine name, GTNH version, reproduction steps and screenshots where helpful. Balance suggestions and pull requests are welcome. Please keep changes focused, test them in-game and respect upstream licenses.
 
-## Встановлення
-
-1. Зупиніть Minecraft та сервер. Скопіюйте світ, config і поточну базу BetterQuesting.
-2. Покладіть **gtir-0.1.0.jar** у папку mods окремої копії GTNH. Для мережевої гри використовуйте однаковий файл на сервері та всіх клієнтах. Не встановлюйте -dev або -sources. GT Not Leisure не є залежністю.
-3. Під час першого запуску з’явиться config/gtir.cfg. До релізу додано копію типових значень. Зміни застосовуються під час перезапуску. Не змінюйте префікси або номери вже встановленого контенту.
-4. Перевірте в журналі рядки `GTIR registered` та `GTIR recipe audit`. Якщо є `GTIR rejected recipe` або колізія MTE, припиніть тест і перевірте версії. Не відкривайте основний світ.
-5. Квестовий пакет окремий. Розпакуйте gtir-quests.zip і виконайте [інструкцію патча](quests/README.md). Він не змінює вихідні файли й не завантажується автоматично.
-
-Для відкату відновіть копію інстансу та світу, створену до встановлення. Якщо просто видалити мод, збережені блоки й предмети GTIR можуть зникнути.
-
-## Перший завод
-
-Відкрийте через NEI рецепти Atmospheric Water Collector і Industrial Water Purification Plant. Почніть з обшивки, осердя й ізоляції першої групи. Виготовте для кожного контролера по два відповідні виконавчі механізми. Установіть контролер у центрі передньої стінки, у другому ряду знизу. Використовуйте підказки StructureLib. Потрібні одна шина предметів і один рідинний люк у кожному напрямку, сервісний люк, від одного до чотирьох енергетичних люків рівно того самого тиру, що й машина. Для позначених установок додайте глушник. Щонайменше половину позицій обшивки залиште корпусами.
-
-Залиште над водозбірником відкрите небо. Пряма лінія витрачає 8 аркушів паперу й пил деревного вугілля на 6 000 мВ води за 360 тактів при 26 EU/t. Для маршруту через конденсат подайте ґніт, а потім освітлювач до очисної станції. Забезпечте окремий вихід осаду. Для росту паралельності додайте живлення, вхідні та вихідні порти й відповідний модуль у слот контролера.
-
-Розширювані установки приймають до чотирьох верхніх секцій. Кожна має розмір 3×3 з осердям у центрі й вісьмома блоками ізоляції. Для підказок використовуйте стос із 2–5 предметів. Модулі сховищ збільшують місткість. Резервуари приймають матеріал без сигналу й вивантажують за сигналом редстоуну. Перед розбиранням спорожніть їх. Хаб №99 обслуговує до чотирьох рідин по черзі.
-
-Бурові установки витрачають воду та звертаються до UndergroundOil. №26 працює зі звичайною та середньою нафтою. №51 додає важкі фракції. №52 приймає всі типи родовищ. №77 перевіряє лише завантажені чанки в межах 3×3. Кар’єр №11 видаляє звичайний камінь у своєму чанку нижче контролера. Не ставте його над будівлями.
-
-## Логістика
-
-Викрутка задає бік приймання насоса й розподільника, перемикає сім ступенів регулятора, інвертує полярність клапана, скидає фільтр або лічильник. Натисніть на фільтр заповненою ємністю для вибору рідини. Вхідна шина Interlock блокує автоматичне завантаження за сигналом, вихідна Dispatch потребує сигналу. Кріогенний трубопровід обмежений 260 К. Хімічний має межу 600 К. Трубопроводи використовують локальні з'єднання GT.
-
-## Довідники
-
-- [100 контролерів, розміри й кількість блоків](docs/MACHINES.md)
-- [Матеріали, компоненти й рідини](docs/MATERIALS.md)
-- [Виробничі лінії з кількостями, енергією та часом](docs/LINES.md)
-- [Рецепти складальника](docs/ASSEMBLY.md)
-- [Технічна база і джерела](docs/DEPENDENCIES.md)
-- [Зміни](CHANGELOG.md) та [журнал розробки](DEVELOPMENT_PROGRESS.md)
-
-## Відтворення збірки
-
-Потрібні Git, JDK 25 для Gradle 9.7.1, доступ до Maven і toolchain Java 8 та 17. Код мода компілюється у байткод Java 8. У PowerShell з кореня репозиторію виконайте
-
-```powershell
-$env:VERSION="0.1.0"
-.\gradlew.bat build -x spotlessCheck -x checkstyleMain --no-configuration-cache
-```
-
-Вихідний файл міститься у build/libs. Для повторення перевіреної збірки після кешування додайте --offline. Перевірки стилю потребують додаткових завантажень. Вихідні JSON, мовні файли й спрайти вже включені. Для зміни каталогу використовуйте Python 3.11 і Pillow, запускаючи генератори в зазначеному порядку.
-
-```powershell
-python content/generate.py
-python tools/layout.py
-python tools/fabrication.py
-python logistics/generate.py
-python quests/build.py
-python tools/assets.py
-python tools/docs.py
-python quests/test_patch.py
-.\gradlew.bat build -x spotlessCheck -x checkstyleMain --no-configuration-cache
-python tools/audit.py "C:\path\GT5-Unofficial-5.09.54.183-sources.jar"
-```
-
-## English quick start
-
-Test on a backup of GTNH 2.9.0-RC-1. Install only gtir-0.1.0.jar in mods on both sides, restart and review the GTIR registration and recipe audit log messages. Keep the generated config/gtir.cfg in sync. Follow quests/README.md to create and load a separate bilingual quest database. Consult NEI and StructureLib hints. Place the controller at the front centre one block above the floor. Fit one input and output bus, one input and output hatch, maintenance, one to four matching energy hatches and a muffler where required. Drain all stores before removal. The quarry removes stone in the controller chunk. Back up saves before any tests.
+**License:** [MIT](LICENSE) for this project's licensed source; third-party dependencies retain their own licenses.
