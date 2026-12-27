@@ -8,6 +8,12 @@ import gregtech.api.interfaces.ITexture;
 import gregtech.api.metatileentity.implementations.MTEBasicMachineWithRecipe;
 import gregtech.api.metatileentity.implementations.MTEBasicMachineWithRecipe.X;
 import gregtech.api.recipe.RecipeMap;
+import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
+import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
+import gregtech.api.objects.overclockdescriber.EUOverclockDescriber;
+import gregtech.api.objects.overclockdescriber.OverclockDescriber;
+import gregtech.api.util.GTRecipe;
+import gregtech.api.util.OverclockCalculator;
 import gregtech.api.render.TextureFactory;
 import gregtech.api.util.GTModHandler;
 import static gregtech.api.enums.GTValues.*;
@@ -42,14 +48,40 @@ final class Workshops {
             for(int t=1;t<=TIERS;t++){
                 String voltage=VN[t]+" ("+V[t]+" EU/t)";
                 String[] help={"Machine Type: "+l.name,l.description,"Operating and maximum voltage: "+voltage,
-                    "One operation at a time. Standard GT overclocking.","Base duration and power: 100%"};
-                l.machines[t-1]=new MTEBasicMachineWithRecipe(id++,"gtir."+l.key+"."+t,
+                    "One operation at a time. Up to two standard overclocks.","Never overclock below one tick. Base power and duration: 100%"};
+                l.machines[t-1]=new WorkshopMachine(id++,"gtir."+l.key+"."+t,
                     VN[t]+" Industrial "+l.name,t,help,l.map,io[0],io[1],io[2]>0,io[3]>0,
                     io[2]+io[3]==0?0:16000*Math.min(16,t),SoundResource.IC2_MACHINES_EXTRACTOR_OP,
                     MTEBasicMachineWithRecipe.SpecialEffects.NONE,l.skins==null?new ITexture[8]:l.skins,null);
             }
         }
         IndustrialRenaissance.log.info("GTIR workshops: 15 families, {} machines",id-FIRST);
+    }
+    /** Keep workshop overclocks economical; high-tier inputs remain available. */
+    static final class WorkshopMachine extends MTEBasicMachineWithRecipe {
+        WorkshopMachine(int id,String name,String regional,int tier,String[] description,RecipeMap<?> map,
+            int inputs,int outputs,boolean fluidIn,boolean fluidOut,int tank,SoundResource sound,
+            SpecialEffects effects,ITexture[] skins,Object[] recipe){
+            super(id,name,regional,tier,description,map,inputs,outputs,fluidIn,fluidOut,tank,sound,effects,skins,recipe);
+        }
+        WorkshopMachine(String name,int tier,String[] description,RecipeMap<?> map,int inputs,int outputs,
+            boolean fluidIn,boolean fluidOut,int tank,int amperage,ITexture[][][] textures,SoundResource sound,
+            SpecialEffects effects){
+            super(name,tier,description,map,inputs,outputs,fluidIn,fluidOut,tank,amperage,textures,sound,effects);
+        }
+        @Override protected OverclockDescriber createOverclockDescriber(){
+            return new EUOverclockDescriber(mTier,mAmperage){
+                @Override public OverclockCalculator createCalculator(OverclockCalculator template,GTRecipe recipe){
+                    return super.createCalculator(template,recipe).setMaxOverclocks(WorkshopOverclock.limit(recipe.mDuration));
+                }
+            };
+        }
+        @Override public IMetaTileEntity newMetaEntity(IGregTechTileEntity tile){
+            return new WorkshopMachine(mName,mTier,mDescriptionArray,mRecipes,mInputSlotCount,
+                mOutputItems==null?0:mOutputItems.length,hasInputFluidSlot,hasOutputFluidSlot,mTankCapacity,
+                mAmperage,mTextures,mSoundResource,mSpecialEffect).setProgressBarTexture(progressBarTexture)
+                .setRecipeCatalystPriority(recipeCatalystPriority);
+        }
     }
     static Object component(char key,int t){
         switch(key){

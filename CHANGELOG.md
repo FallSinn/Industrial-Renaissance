@@ -1,3 +1,10 @@
+# 0.1.1 pre-alpha
+
+- Cap single-block workshop overclocks: two standard overclocks at most, never below one tick.
+- Java 8+ quest installer, using static data, for two supported languages and 479 quests; no Python for players and ordinary Gradle builds.
+- Main source tree separated from optional Python development utilities.
+- Regression checks for workshop overclock bounds and quest installer/reference parity. Full in-game and multiplayer validation pending.
+
 # Industry · 0.1.0 · RC1
 
 - Added 165 GregTech machines and 15 original active/idle face pairs. Existing IDs are unchanged.

@@ -7,7 +7,7 @@ import gtir.logistics.Logistics;
 import org.apache.logging.log4j.Logger;
 import java.io.File;
 
-@Mod(modid="gtir",name="GTNH: Industrial Renaissance",version="0.1.0",
+@Mod(modid="gtir",name="GTNH: Industrial Renaissance",version="0.1.1-pre-alpha",
     acceptedMinecraftVersions="[1.7.10]",dependencies="required-after:gregtech;required-after:structurelib;required-after:gtnhlib;after:betterquesting")
 public final class IndustrialRenaissance {
     public static final int FIRST=23640;

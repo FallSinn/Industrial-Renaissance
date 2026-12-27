@@ -8,7 +8,7 @@
 
 Industrial Renaissance (GTIR) is an independent, experimental industrial expansion for GregTech: New Horizons, developed by FallSinn. It aims to make the early and middle technological ages feel like an actual interconnected factory, not just a collection of isolated machines. Build processing complexes, connect oil and gas production to advanced chemistry, recover by-products, and expand your workshop all the way from LV to UIV.
 
-> **Pre-alpha 0.1.0 — experimental, not a stable release.** Some machines are incomplete or unbalanced, and multiplayer, world reload and full factory stress testing have not yet been completed. Use a separate test world and make backups. This is not an official GTNH release or a fork of GT Not Leisure.
+> **Pre-alpha 0.1.1 — experimental, not a stable release.** Some machines are incomplete or unbalanced, and multiplayer, world reload and full factory stress testing have not yet been completed. Use a separate test world and make backups. This is not an official GTNH release or a fork of GT Not Leisure.
 
 ![Preview of the original controller art](docs/images/controller-preview.png)
 
@@ -50,17 +50,23 @@ The Better Questing payload contains 22 thematic chapters and 15 links into GTNH
 
 The project includes dedicated 32×32 controller, casing, item and pipe textures, plus active and inactive overlays. The artwork is designed to sit naturally beside an industrial GTNH resource pack, but is not an official Faithful distribution.
 
-## Try it / build it
+## Download and install
 
-- Target: **Minecraft 1.7.10 / Forge 10.13.4.1614 / GTNH 2.9.0-RC-1**. Later GTNH versions and other addons are not guaranteed compatible.
-- Requires JDK 21 and the Gradle wrapper; data generation uses Python 3.11+ and Pillow.
-- Build from the repository root with the included wrapper:
-  ```powershell
-  .\gradlew.bat build -x spotlessCheck -x checkstyleMain --no-configuration-cache -PversionOverride=0.1.0
-  ```
-- Test the resulting JAR in a disposable copy of your GTNH instance. See [quest installation](quests/README.md), [dependencies](docs/DEPENDENCIES.md), [assembly](docs/ASSEMBLY.md), [testing](TESTING.md), and [known issues](KNOWN_ISSUES.md).
+Get the latest [pre-alpha release](https://github.com/FallSinn/Industrial-Renaissance/releases/tag/v0.1.1-pre-alpha). Place only the **mod JAR** in `mods` of a disposable GTNH 2.9.0-RC-1 instance. The optional `gtir-quest-installer.jar` is a standalone Java utility to prepare the quest book; never put it in `mods`. **No Python is required for playing, quest installation, or compiling the source.** See [quest installation](quests/installer/README.md).
 
-This public repository is a source snapshot: generated release archives, local caches and logs are omitted. Build instructions and data-generation scripts are included.
+### What changed in 0.1.1 pre-alpha?
+
+- Workshop overclocks are capped at two normal overclocks and never run below one tick. This prevents low-tier recipes wasting extreme amounts of power at higher tiers.
+- Standalone Java quest installer for 479 quests (464 new + 15 GTNH progression links), 22 chapters, English and Ukrainian. It creates a separate named book, does not touch world saves and refuses to overwrite an existing book.
+- Regression tests: Java workshop cap tested for 1,024 base durations; existing logistics/NBT checks pass; quest installer output matches the Python reference for both languages on an isolated fixture. Full in-game/multiplayer acceptance remains pending.
+
+### Build from source
+
+- Target: **Minecraft 1.7.10 / Forge 10.13.4.1614 / GTNH 2.9.0-RC-1**; use the repository's Java toolchain and Gradle wrapper.
+- `./gradlew build -x spotlessCheck -x checkstyleMain --no-configuration-cache`
+- `./gradlew questInstallerJar` builds the standalone Java utility from checked-in data.
+- Asset and recipe authoring scripts remain available separately in the [developer-tools branch](https://github.com/FallSinn/Industrial-Renaissance/tree/developer-tools). They are not needed for this build or runtime.
+- See [dependencies](docs/DEPENDENCIES.md), [testing](TESTING.md), and [known issues](KNOWN_ISSUES.md).
 
 ## Contribute
 

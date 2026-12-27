@@ -5,6 +5,13 @@ import net.minecraft.nbt.*;
 
 public final class JobStateTest {
     public static void main(String[] args)throws Exception{
+        for(int ticks=1;ticks<=1024;ticks++){
+            int cap=WorkshopOverclock.limit(ticks);
+            if(cap<0||cap>2||ticks/(1<<cap)<1)throw new AssertionError("Workshop overclock: "+ticks);
+        }
+        if(WorkshopOverclock.limit(1)!=0||WorkshopOverclock.limit(2)!=1||WorkshopOverclock.limit(260)!=2)
+            throw new AssertionError("Workshop overclock tiers");
+        System.out.println("Workshop overclock limits (1024 durations) OK");
         if(AirCycle.percent(Math.nextDown(.5f))>=50||AirCycle.percent(.5f)!=50||AirCycle.percent(.9f)<50)throw new AssertionError();
         for(int rate:new int[]{3000,6000,8000,12000,4000,1500,24000,18000})
             if(AirCycle.batch(rate)*1200/AirCycle.TICKS!=rate)throw new AssertionError();
