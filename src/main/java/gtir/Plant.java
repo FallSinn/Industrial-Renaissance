@@ -136,11 +136,11 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
             .addInfo(spec.id>101?"Fixed 60 t cycle · EU/t "+Config.energy+"%":
                 aux!=null?"Dedicated storage or extraction cycle":"Base speed "+Config.speed+"% · EU/t "+Config.energy+"%")
             .addInfo(tr("gtir.tip."+spec.id)).addInfo(tr("gtir.rule."+spec.mode))
-            .addInfo(spec.id>101?spec.l.power+" EU/t · "+spec.l.rate/20+" L / 60 t":tr("gtir.upgrade")+" "+new ItemStack(Catalog.items.get("module_"+spec.group)).getDisplayName())
+            .addInfo(spec.id>101?AirCycle.effectivePower(spec.l.power,Config.energy)+" EU/t (base "+spec.l.power+") · "+AirCycle.batch(spec.l.rate)+" L / 60 t":tr("gtir.upgrade")+" "+new ItemStack(Catalog.items.get("module_"+spec.group)).getDisplayName())
             .addInfo(tr("gtir.limit")+" "+l.parallel)
             .beginStructureBlock(l.width,l.height,l.depth,false)
             .addController(tr("gtir.structure.front")+" "+(l.front+1))
-            .addCasing((l.casings/2)+"–"+l.casings,new ItemStack(spec.block("frame")).getDisplayName(),false)
+            .addCasing((l.casings/2)+"–"+(l.casings-6-(l.muffler?1:0)),new ItemStack(spec.block("frame")).getDisplayName(),false)
             .addCasing(""+l.cores,new ItemStack(spec.block("core")).getDisplayName(),false)
             .addCasing(""+l.linings,new ItemStack(spec.block("lining")).getDisplayName(),false)
             .addEnergyHatch("1–4 "+GTValues.VN[spec.tier],loc,1)
@@ -185,7 +185,9 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
             case "catalyst":max=Math.min(max,1+mInputBusses.size()*spec.tier+extensions);break;
             default:throw new IllegalStateException(spec.mode);
         }
-        return Math.max(1,Math.min(Config.cap,Math.min(lanes,max)));
+        boolean warmup=spec.mode.equals("heat")||spec.mode.equals("pressure")||spec.mode.equals("rotary")||spec.mode.equals("vacuum");
+        int baseline=Bounds.baselineParallel(spec.tier,spec.l.parallel,conditioning,extensions,warmup);
+        return Math.max(1,Math.min(Config.cap,Math.max(baseline,Math.min(lanes,max))));
     }
     @Override protected ProcessingLogic createProcessingLogic(){
         return new ProcessingLogic(){
@@ -241,7 +243,7 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
             return CheckRecipeResultRegistry.FLUID_OUTPUT_FULL;
         mEfficiency=10000-(getIdealStatus()-getRepairStatus())*1000;
         mEfficiencyIncrease=10000;
-        lEUt=-Math.max(1L,spec.l.power*Config.energy/100L);
+        lEUt=-AirCycle.effectivePower(spec.l.power,Config.energy);
         mMaxProgresstime=AirCycle.TICKS;
         mOutputFluids=new net.minecraftforge.fluids.FluidStack[]{batch};
         mOutputItems=null;

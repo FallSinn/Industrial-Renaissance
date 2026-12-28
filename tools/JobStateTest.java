@@ -15,7 +15,9 @@ public final class JobStateTest {
         if(AirCycle.percent(Math.nextDown(.5f))>=50||AirCycle.percent(.5f)!=50||AirCycle.percent(.9f)<50)throw new AssertionError();
         for(int rate:new int[]{3000,6000,8000,12000,4000,1500,24000,18000})
             if(AirCycle.batch(rate)*1200/AirCycle.TICKS!=rate)throw new AssertionError();
-        System.out.println("Air thresholds and 8 rates OK");
+        int[] configured={50,100,150,200}, expectedPower={180,360,540,720};
+        for(int i=0;i<configured.length;i++)if(AirCycle.effectivePower(360,configured[i])!=expectedPower[i])throw new AssertionError("Air effective power");
+        System.out.println("Air thresholds, 8 rates and configured power OK");
 
         for(int level=0;level<=13;level++){
             for(int base:new int[]{1,2,10,11,19,100,9999,32767,Integer.MAX_VALUE}){
@@ -24,6 +26,15 @@ public final class JobStateTest {
             }
         }
         System.out.println("126 coil duration and rounding checks OK");
+        int[] industrialBaseline={2,3,4,6};
+        for(int tier=1;tier<=4;tier++){
+            int expected=industrialBaseline[tier-1];
+            if(Bounds.baselineParallel(tier,10,0,0,false)!=expected)throw new AssertionError("baseline parallel");
+            if(Bounds.baselineParallel(tier,10,0,0,true)!=1)throw new AssertionError("cold start");
+            if(Bounds.baselineParallel(tier,10,100,0,true)!=expected)throw new AssertionError("warm baseline");
+            if(Bounds.baselineParallel(tier,1,100,0,true)!=1)throw new AssertionError("nominal cap");
+        }
+        System.out.println("4 industrial parallel floors and warmup checks OK");
         int count=0;
         for(int stock:new int[]{0,1,64,16000,320000000})
             for(int job=0;job<=4;job++)

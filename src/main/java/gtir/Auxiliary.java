@@ -25,6 +25,9 @@ final class Auxiliary extends JobState {
     final int id;
     final FluidStack[] tanks=new FluidStack[4];
     ItemStack stored;
+    // Extracted batches are already paid for. Keep them until the output accepts them.
+    ItemStack pendingItem;
+    FluidStack pendingFluid;
 
     static final int STORE=1, RELEASE=2, DRILL=3, QUARRY=4;
     Auxiliary(Plant p){this.p=p;id=p.spec.id;}
@@ -54,13 +57,11 @@ final class Auxiliary extends JobState {
         if(p.spec.field())return field();
         IGregTechTileEntity t=p.getBaseMetaTileEntity();
         boolean release=t.getWorld().isBlockIndirectlyGettingPowered(t.getXCoord(),t.getYCoord(),t.getZCoord());
-        if(release||id==99&&total()>0&&action!=RELEASE){
-            if(id==25&&stock>0)return run(RELEASE,12);
-            for(int j=0;j<tanks.length;j++){
-                int k=(cursor+j)%4;
-                if(tanks[k]!=null){channel=k;return run(RELEASE,10);}
-            }
-            if(release)return NO_RECIPE;
+        if(release)return startRelease();
+        if(id==99&&total()>0&&action!=RELEASE){
+            CheckRecipeResult result=startRelease();
+            if(result.wasSuccessful())return result;
+            // Automatic release must not prevent filling another available channel.
         }
         if(id==25){
             int space=capacity()-stock;
@@ -87,8 +88,32 @@ final class Auxiliary extends JobState {
             if(f==null){take.amount=drained;tanks[k]=take;}else f.amount+=drained;
             return run(STORE,id==2?10+pressure()/50:10);
         }
-        if(id==99&&total()>0){action=STORE;return start();}
+        if(id==99&&total()>0)return startRelease();
         return NO_RECIPE;
+    }
+    private int dischargeAmount(FluidStack f){
+        return Math.min(f.amount,id==2?pressure()*10:8000*(1+p.extensions));
+    }
+    private CheckRecipeResult startRelease(){
+        if(id==25){
+            if(stock<=0||stored==null)return NO_RECIPE;
+            ItemStack out=stored.copy();
+            out.stackSize=Math.min(stock,out.getMaxStackSize());
+            return p.canFit(new ItemStack[]{out})?run(RELEASE,12):ITEM_OUTPUT_FULL;
+        }
+        boolean hasFluid=false;
+        for(int j=0;j<tanks.length;j++){
+            int k=(cursor+j)%4;
+            FluidStack f=tanks[k];
+            if(f==null||f.amount<=0)continue;
+            hasFluid=true;
+            FluidStack out=f.copy();
+            out.amount=dischargeAmount(f);
+            if(!p.canFit(new FluidStack[]{out}))continue;
+            channel=k;
+            return run(RELEASE,10);
+        }
+        return hasFluid?FLUID_OUTPUT_FULL:NO_RECIPE;
     }
     int slot(FluidStack input){
         int empty=-1;
@@ -114,7 +139,7 @@ final class Auxiliary extends JobState {
                 if(p.addOutputAtomic(out)){stock-=n;if(stock==0)stored=null;}
             }else if(tanks[channel]!=null){
                 FluidStack f=tanks[channel], out=f.copy();
-                int n=out.amount=Math.min(f.amount,id==2?pressure()*10:8000*(1+p.extensions));
+                int n=out.amount=dischargeAmount(f);
                 if(p.addOutputAtomic(out)){f.amount-=n;if(f.amount==0)tanks[channel]=null;}
                 cursor=(channel+1)%4;
             }
@@ -122,14 +147,34 @@ final class Auxiliary extends JobState {
         else if(action==DRILL && p.spec.field() && id!=11) pump(true);
         p.markDirty();
     }
+    private CheckRecipeResult flushPending(){
+        if(pendingItem!=null){
+            if(!p.canFit(new ItemStack[]{pendingItem.copy()})||!p.addOutputAtomic(pendingItem.copy()))return ITEM_OUTPUT_FULL;
+            pendingItem=null;
+            p.markDirty();
+        }
+        if(pendingFluid!=null){
+            if(!p.canFit(new FluidStack[]{pendingFluid.copy()})||!p.addOutputAtomic(pendingFluid.copy()))return FLUID_OUTPUT_FULL;
+            pendingFluid=null;
+            p.markDirty();
+        }
+        return SUCCESSFUL;
+    }
     CheckRecipeResult field(){
+        // A pending batch must be delivered before probing/depleting a new deposit.
+        if(pendingItem!=null||pendingFluid!=null){
+            CheckRecipeResult result=flushPending();
+            if(!result.wasSuccessful())return result;
+            return NO_RECIPE;
+        }
         if(Config.extraction==0)return NO_RECIPE;
+        FluidStack water=Materials.Water.getFluid(id==11?100:250*p.spec.tier);
+        if(!p.depleteInput(water,true))return NO_DRILLING_FLUID;
         if(id==11){
             if(!p.canFit(new ItemStack[]{new ItemStack(Blocks.cobblestone)}))return ITEM_OUTPUT_FULL;
             if(!stone())return NO_RECIPE;
         }else if(!pump(false))return NO_RECIPE;
-        FluidStack water=Materials.Water.getFluid(id==11?100:250*p.spec.tier);
-        if(!p.depleteInput(water,true)||!p.depleteInput(water))return NO_DRILLING_FLUID;
+        if(!p.depleteInput(water))return NO_DRILLING_FLUID;
         return run(id==11?QUARRY:DRILL,(id==11?160:240)*100/Config.extraction);
     }
     boolean pump(boolean commit){
@@ -151,7 +196,10 @@ final class Auxiliary extends JobState {
                 FluidStack real=UndergroundOil.undergroundOil(w,x,z,rate);
                 if(real==null||real.amount<=0)return false;
                 cursor=(k+1)%range;
-                return p.addOutputAtomic(real);
+                pendingFluid=real.copy();
+                p.markDirty();
+                flushPending();
+                return true;
             }
             return true;
         }
@@ -180,18 +228,28 @@ final class Auxiliary extends JobState {
         if(!w.canMineBlock(actor,x,y,z))return;
         if(MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(x,y,z,w,Blocks.stone,w.getBlockMetadata(x,y,z),actor)))return;
         ItemStack out=new ItemStack(Blocks.cobblestone);
-        if(w.getBlock(x,y,z)==Blocks.stone&&p.canFit(new ItemStack[]{out})&&w.setBlockToAir(x,y,z))p.addOutputAtomic(out);
+        if(w.getBlock(x,y,z)==Blocks.stone&&p.canFit(new ItemStack[]{out})&&w.setBlockToAir(x,y,z)){
+            pendingItem=out.copy();
+            p.markDirty();
+            flushPending();
+        }
     }
     void write(NBTTagCompound root){
         NBTTagCompound n=new NBTTagCompound();
         writeCounters(n);
         if(stored!=null)n.setTag("sample",stored.writeToNBT(new NBTTagCompound()));
+        if(pendingItem!=null)n.setTag("pendingItem",pendingItem.writeToNBT(new NBTTagCompound()));
+        if(pendingFluid!=null)n.setTag("pendingFluid",pendingFluid.writeToNBT(new NBTTagCompound()));
         for(int j=0;j<tanks.length;j++)if(tanks[j]!=null)n.setTag("tank"+j,tanks[j].writeToNBT(new NBTTagCompound()));
         root.setTag("gtirStore",n);
     }
     void read(NBTTagCompound root){
         NBTTagCompound n=root.getCompoundTag("gtirStore");
         stored=ItemStack.loadItemStackFromNBT(n.getCompoundTag("sample"));
+        pendingItem=ItemStack.loadItemStackFromNBT(n.getCompoundTag("pendingItem"));
+        if(pendingItem!=null&&pendingItem.stackSize<=0)pendingItem=null;
+        pendingFluid=FluidStack.loadFluidStackFromNBT(n.getCompoundTag("pendingFluid"));
+        if(pendingFluid!=null&&pendingFluid.amount<=0)pendingFluid=null;
         loadCounters(n,stored!=null);
         if(stock==0)stored=null;
         for(int j=0;j<tanks.length;j++){

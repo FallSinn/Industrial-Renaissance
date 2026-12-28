@@ -34,7 +34,7 @@ public final class IndustrialRenaissance {
         if(!Config.recipes)return;
         for(Catalog.Spec s:Catalog.data.machines)if(s.id>101){
             net.minecraftforge.fluids.FluidStack stack=Recipes.fluid(s.l.gas,AirCycle.batch(s.l.rate));
-            if(s.enabled())gregtech.api.enums.GTValues.RA.stdBuilder().fake().ignoreCollision().fluidOutputs(stack.copy()).duration(AirCycle.TICKS).eut((int)Math.max(1L,s.l.power*Config.energy/100L)).setNEIDesc("Biome humidity >= 50%").addTo(s.map);
+            if(s.enabled())gregtech.api.enums.GTValues.RA.stdBuilder().fake().ignoreCollision().fluidOutputs(stack.copy()).duration(AirCycle.TICKS).eut(AirCycle.effectivePower(s.l.power,Config.energy)).setNEIDesc("Biome humidity >= 50%").addTo(s.map);
             log.info("GTIR atmosphere {} -> {} {} L/60t",s.id,stack.getFluid().getName(),stack.amount);
         }
         Recipes.install();
