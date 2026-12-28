@@ -17,7 +17,19 @@ public final class IndustrialRenaissance {
         log=e.getModLog();
         Config.read(new File(e.getModConfigurationDirectory(),"gtir.cfg"));
         Catalog.load();
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(this);
         if(e.getSide().isClient()) {ClientTextures.bind();Workshops.client();}
+    }
+    @cpw.mods.fml.common.eventhandler.SubscribeEvent
+    public void protectStock(net.minecraftforge.event.world.BlockEvent.BreakEvent event){
+        net.minecraft.tileentity.TileEntity tile=event.world.getTileEntity(event.x,event.y,event.z);
+        if(!(tile instanceof gregtech.api.interfaces.tileentity.IGregTechTileEntity))return;
+        Object meta=((gregtech.api.interfaces.tileentity.IGregTechTileEntity)tile).getMetaTileEntity();
+        if(!(meta instanceof Plant))return;
+        Auxiliary job=((Plant)meta).aux;
+        if(job==null||!job.occupied())return;
+        event.setCanceled(true);
+        event.getPlayer().addChatMessage(new net.minecraft.util.ChatComponentTranslation("gtir.drain_first"));
     }
     @Mod.EventHandler public void init(FMLInitializationEvent e){
         for(int id=FIRST;id<FIRST+109+Logistics.COUNT;id++)

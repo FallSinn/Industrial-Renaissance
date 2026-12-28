@@ -5,6 +5,21 @@ import net.minecraft.nbt.*;
 
 public final class JobStateTest {
     public static void main(String[] args)throws Exception{
+        for(int reserve:new int[]{4999,5000,5001}){
+            for(int chunk=0;chunk<9;chunk++){
+                if(Balance.yieldLitres(reserve,5,1,5000)!=(reserve<5000?0:1))throw new AssertionError("oil boundary");
+                if(Balance.yieldLitres(reserve,5,6,5000)!=(reserve<5000?5:6))throw new AssertionError("regional oil");
+            }
+        }
+        if(Balance.yieldLitres(5000,5000,1,5000)!=0)throw new AssertionError("exhausted vein");
+        java.util.Set<String> cells=new java.util.HashSet<>();
+        for(int i=0;i<144;i++){
+            int x=Balance.quarryX(-16,i),z=Balance.quarryZ(15,i),y=Balance.quarryY(40,i);
+            if(Math.abs(x+16)>1||Math.abs(z-15)>1||y<22||y>37||!cells.add(x+","+y+","+z))throw new AssertionError("cut");
+        }
+        if(Balance.capacity(256000,4,4,true,false)!=20480000
+            ||Balance.capacity(32000000,4,4,true,false)!=320000000
+            ||Balance.capacity(256000,1,0,false,true)!=16000)throw new AssertionError("stock limit");
         for(int ticks=1;ticks<=1024;ticks++){
             int cap=WorkshopOverclock.limit(ticks);
             if(cap<0||cap>2||ticks/(1<<cap)<1)throw new AssertionError("Workshop overclock: "+ticks);

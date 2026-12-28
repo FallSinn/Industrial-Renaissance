@@ -159,8 +159,23 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
         t.toolTipFinisher();
         return t;
     }
-    boolean canFit(ItemStack[] stacks){return canOutputAll(stacks);}
-    boolean canFit(net.minecraftforge.fluids.FluidStack[] stacks){return canOutputAll(stacks);}
+    // Simulate the same GT transactions used for delivery even in void mode.
+    boolean transfer(ItemStack stack,boolean commit){
+        gregtech.api.util.ItemEjectionHelper tx=new gregtech.api.util.ItemEjectionHelper(getOutputBusses(),true,!commit);
+        ItemStack copy=stack.copy();
+        tx.ejectStack(copy);
+        if(copy.stackSize!=0)return false;
+        if(commit)tx.commit();
+        return true;
+    }
+    boolean transfer(net.minecraftforge.fluids.FluidStack stack,boolean commit){
+        gregtech.api.util.FluidEjectionHelper tx=new gregtech.api.util.FluidEjectionHelper(getOutputHatches(),true,!commit);
+        net.minecraftforge.fluids.FluidStack copy=stack.copy();
+        tx.ejectStack(copy);
+        if(copy.amount!=0)return false;
+        if(commit)tx.commit();
+        return true;
+    }
     boolean upgrade(){
         ItemStack slot=getControllerSlot();
         return slot!=null&&slot.getItem()==Catalog.items.get("module_"+spec.group)&&slot.stackSize>0;
@@ -206,7 +221,10 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
             .setEuModifierSupplier(()->Config.energy/100.0);
     }
     @Override public CheckRecipeResult checkProcessing(){
-        if(!Config.recipes||!spec.enabled())return CheckRecipeResultRegistry.NO_RECIPE;
+        if(!Config.recipes||!spec.enabled()){
+            if(aux!=null&&aux.occupied())return aux.recover();
+            return CheckRecipeResultRegistry.NO_RECIPE;
+        }
         if(spec.id>101)return collectAir();
         if(aux!=null)return aux.start();
         if(spec.id==3){
@@ -239,7 +257,7 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
         net.minecraftforge.fluids.FluidStack batch=Recipes.fluid(spec.l.gas,AirCycle.batch(spec.l.rate));
         long space=0;
         for(MTEHatchOutput h:mOutputHatches)if(h!=null)space+=Math.max(0,h.fill(batch.copy(),false));
-        if(space<batch.amount||!canFit(new net.minecraftforge.fluids.FluidStack[]{batch}))
+        if(space<batch.amount||!transfer(batch,false))
             return CheckRecipeResultRegistry.FLUID_OUTPUT_FULL;
         mEfficiency=10000-(getIdealStatus()-getRepairStatus())*1000;
         mEfficiencyIncrease=10000;
@@ -259,6 +277,11 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
         super.onPostTick(base,tick);
         if(base.isServerSide()&&spec.id>101&&tick%100==0)humidity=moisture();
         if(base.isServerSide()&&tick%40==0&&mMaxProgresstime<=0&&conditioning>0)conditioning=Math.max(0,conditioning-5);
+    }
+    @Override public void setItemNBT(NBTTagCompound n){
+        super.setItemNBT(n);
+        // Fallback for non-player dismantlers that honour GT drops but bypass BreakEvent.
+        if(aux!=null&&aux.occupied())aux.write(n);
     }
     @Override public void saveNBTData(NBTTagCompound n){
         super.saveNBTData(n);n.setBoolean("irLegacy",legacy);n.setBoolean("irPrevious",previous);n.setInteger("irCondition",conditioning);n.setInteger("irParallel",runningParallel);

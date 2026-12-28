@@ -1,7 +1,6 @@
 package gtir;
 
 import static gregtech.api.recipe.check.CheckRecipeResultRegistry.*;
-import java.util.UUID;
 import com.mojang.authlib.GameProfile;
 import gregtech.api.enums.*;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
@@ -32,8 +31,11 @@ final class Auxiliary extends JobState {
     static final int STORE=1, RELEASE=2, DRILL=3, QUARRY=4;
     Auxiliary(Plant p){this.p=p;id=p.spec.id;}
     int capacity(){
-        int amount=id==25?Math.max(64,Config.tank/16):Config.tank;
-        return Bounds.clamp((long)amount*(1+p.extensions)*(p.upgrade()?2:1),1,320000000);
+        return Balance.capacity(Config.tank,p.spec.tier,p.extensions,p.upgrade(),id==25);
+    }
+    boolean occupied(){return total()>0||pendingItem!=null||pendingFluid!=null;}
+    CheckRecipeResult recover(){
+        return p.spec.storage()?startRelease():field();
     }
     int total(){
         long count=stock;
@@ -99,7 +101,7 @@ final class Auxiliary extends JobState {
             if(stock<=0||stored==null)return NO_RECIPE;
             ItemStack out=stored.copy();
             out.stackSize=Math.min(stock,out.getMaxStackSize());
-            return p.canFit(new ItemStack[]{out})?run(RELEASE,12):ITEM_OUTPUT_FULL;
+            return p.transfer(out,false)?run(RELEASE,12):ITEM_OUTPUT_FULL;
         }
         boolean hasFluid=false;
         for(int j=0;j<tanks.length;j++){
@@ -109,7 +111,7 @@ final class Auxiliary extends JobState {
             hasFluid=true;
             FluidStack out=f.copy();
             out.amount=dischargeAmount(f);
-            if(!p.canFit(new FluidStack[]{out}))continue;
+            if(!p.transfer(out,false))continue;
             channel=k;
             return run(RELEASE,10);
         }
@@ -136,11 +138,11 @@ final class Auxiliary extends JobState {
         if(action==RELEASE && p.spec.storage()){
             if(id==25&&stored!=null&&stock>0){
                 ItemStack out=stored.copy();int n=Math.min(stock,out.getMaxStackSize());out.stackSize=n;
-                if(p.addOutputAtomic(out)){stock-=n;if(stock==0)stored=null;}
+                if(p.transfer(out,true)){stock-=n;if(stock==0)stored=null;}
             }else if(tanks[channel]!=null){
                 FluidStack f=tanks[channel], out=f.copy();
                 int n=out.amount=dischargeAmount(f);
-                if(p.addOutputAtomic(out)){f.amount-=n;if(f.amount==0)tanks[channel]=null;}
+                if(p.transfer(out,true)){f.amount-=n;if(f.amount==0)tanks[channel]=null;}
                 cursor=(channel+1)%4;
             }
         }else if(action==QUARRY && id==11) mine();
@@ -149,12 +151,12 @@ final class Auxiliary extends JobState {
     }
     private CheckRecipeResult flushPending(){
         if(pendingItem!=null){
-            if(!p.canFit(new ItemStack[]{pendingItem.copy()})||!p.addOutputAtomic(pendingItem.copy()))return ITEM_OUTPUT_FULL;
+            if(!p.transfer(pendingItem.copy(),false)||!p.transfer(pendingItem,true))return ITEM_OUTPUT_FULL;
             pendingItem=null;
             p.markDirty();
         }
         if(pendingFluid!=null){
-            if(!p.canFit(new FluidStack[]{pendingFluid.copy()})||!p.addOutputAtomic(pendingFluid.copy()))return FLUID_OUTPUT_FULL;
+            if(!p.transfer(pendingFluid.copy(),false)||!p.transfer(pendingFluid,true))return FLUID_OUTPUT_FULL;
             pendingFluid=null;
             p.markDirty();
         }
@@ -171,8 +173,8 @@ final class Auxiliary extends JobState {
         FluidStack water=Materials.Water.getFluid(id==11?100:250*p.spec.tier);
         if(!p.depleteInput(water,true))return NO_DRILLING_FLUID;
         if(id==11){
-            if(!p.canFit(new ItemStack[]{new ItemStack(Blocks.cobblestone)}))return ITEM_OUTPUT_FULL;
-            if(!stone())return NO_RECIPE;
+            if(!p.transfer(new ItemStack(Blocks.cobblestone),false))return ITEM_OUTPUT_FULL;
+            if(!armed(t())||!stone())return NO_RECIPE;
         }else if(!pump(false))return NO_RECIPE;
         if(!p.depleteInput(water))return NO_DRILLING_FLUID;
         return run(id==11?QUARRY:DRILL,(id==11?160:240)*100/Config.extraction);
@@ -186,12 +188,12 @@ final class Auxiliary extends JobState {
             int k=(cursor+j)%range;
             int x=(t.getXCoord()>>4)+(range==1?0:k%3-1), z=(t.getZCoord()>>4)+(range==1?0:k/3-1);
             if(!w.getChunkProvider().chunkExists(x,z))continue;
-            FluidStack f=UndergroundOil.undergroundOil(w,x,z,-rate);
+            FluidStack f=OilProbe.read(w,x,z,rate);
             if(f==null||f.amount<=0)continue;
             boolean oil=f.isFluidEqual(Materials.Oil.getFluid(1))||f.isFluidEqual(Materials.OilMedium.getFluid(1));
             if(id==26&&!oil)continue;
             if(id==51&&!oil&&!f.isFluidEqual(Materials.OilHeavy.getFluid(1))&&!f.isFluidEqual(Materials.OilExtraHeavy.getFluid(1)))continue;
-            if(!p.canFit(new FluidStack[]{f}))continue;
+            if(!p.transfer(f,false))continue;
             if(commit){
                 FluidStack real=UndergroundOil.undergroundOil(w,x,z,rate);
                 if(real==null||real.amount<=0)return false;
@@ -205,30 +207,46 @@ final class Auxiliary extends JobState {
         }
         return false;
     }
-    // Only the controller's own loaded chunk. Never harvest ores, TE blocks or protected space.
+    // Obsidian marks the centre ABOVE the cut. The marker and live signal must
+    // still be present at commit. Never retarget a paid operation to another block.
+    private IGregTechTileEntity t(){return p.getBaseMetaTileEntity();}
+    private boolean armed(IGregTechTileEntity t){
+        World w=t.getWorld();
+        int x=t.getXCoord(),y=t.getYCoord(),z=t.getZCoord();
+        return t.getOwnerUuid()!=null&&y>=4&&w.isBlockIndirectlyGettingPowered(x,y,z)
+            &&w.getBlock(x,y-2,z)==Blocks.obsidian;
+    }
+    private boolean valid(World w,int x,int y,int z){
+        return y>0&&w.getChunkProvider().chunkExists(x>>4,z>>4)&&w.getBlock(x,y,z)==Blocks.stone
+            &&w.getBlockMetadata(x,y,z)==0&&w.getTileEntity(x,y,z)==null;
+    }
     boolean stone(){
-        IGregTechTileEntity t=p.getBaseMetaTileEntity();
-        int limit=(t.getYCoord()-2)*256;
-        for(int step=0;cursor<limit&&step<128;step++){
-            int x=(t.getXCoord()&~15)+(cursor&15), z=(t.getZCoord()&~15)+((cursor>>4)&15), y=t.getYCoord()-2-(cursor>>8);
-            if(t.getWorld().getBlock(x,y,z)==Blocks.stone&&t.getWorld().getTileEntity(x,y,z)==null)return true;
+        IGregTechTileEntity t=t();
+        while(cursor<144){
+            int x=Balance.quarryX(t.getXCoord(),cursor),z=Balance.quarryZ(t.getZCoord(),cursor);
+            if(!t.getWorld().getChunkProvider().chunkExists(x>>4,z>>4))return false;
+            if(valid(t.getWorld(),x,Balance.quarryY(t.getYCoord(),cursor),z))return true;
             cursor++;
         }
         return false;
     }
     void mine(){
-        IGregTechTileEntity t=p.getBaseMetaTileEntity();
+        IGregTechTileEntity t=t();
+        if(!armed(t)||cursor>=144)return;
         WorldServer w=(WorldServer)t.getWorld();
-        UUID owner=t.getOwnerUuid();
-        if(owner==null||!stone())return;
-        int x=(t.getXCoord()&~15)+(cursor&15), z=(t.getZCoord()&~15)+((cursor>>4)&15), y=t.getYCoord()-2-(cursor>>8);
-        cursor++;
-        FakePlayer actor=FakePlayerFactory.get(w,new GameProfile(owner,t.getOwnerName()));
+        int x=Balance.quarryX(t.getXCoord(),cursor),z=Balance.quarryZ(t.getZCoord(),cursor);
+        int y=Balance.quarryY(t.getYCoord(),cursor);
+        if(!valid(w,x,y,z))return;
+        FakePlayer actor=FakePlayerFactory.get(w,new GameProfile(t.getOwnerUuid(),t.getOwnerName()));
         actor.setPosition(x+.5,y+1,z+.5);
-        if(!w.canMineBlock(actor,x,y,z))return;
-        if(MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(x,y,z,w,Blocks.stone,w.getBlockMetadata(x,y,z),actor)))return;
+        if(!w.canMineBlock(actor,x,y,z)
+            ||MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(x,y,z,w,Blocks.stone,0,actor))){
+            cursor++;
+            return;
+        }
         ItemStack out=new ItemStack(Blocks.cobblestone);
-        if(w.getBlock(x,y,z)==Blocks.stone&&p.canFit(new ItemStack[]{out})&&w.setBlockToAir(x,y,z)){
+        if(armed(t)&&valid(w,x,y,z)&&p.transfer(out,false)&&w.setBlockToAir(x,y,z)){
+            cursor++;
             pendingItem=out.copy();
             p.markDirty();
             flushPending();
@@ -237,6 +255,7 @@ final class Auxiliary extends JobState {
     void write(NBTTagCompound root){
         NBTTagCompound n=new NBTTagCompound();
         writeCounters(n);
+        if(id==11)n.setBoolean("markedCut",true);
         if(stored!=null)n.setTag("sample",stored.writeToNBT(new NBTTagCompound()));
         if(pendingItem!=null)n.setTag("pendingItem",pendingItem.writeToNBT(new NBTTagCompound()));
         if(pendingFluid!=null)n.setTag("pendingFluid",pendingFluid.writeToNBT(new NBTTagCompound()));
@@ -251,6 +270,7 @@ final class Auxiliary extends JobState {
         pendingFluid=FluidStack.loadFluidStackFromNBT(n.getCompoundTag("pendingFluid"));
         if(pendingFluid!=null&&pendingFluid.amount<=0)pendingFluid=null;
         loadCounters(n,stored!=null);
+        if(id==11&&!n.getBoolean("markedCut")){cursor=0;action=0;}
         if(stock==0)stored=null;
         for(int j=0;j<tanks.length;j++){
             FluidStack f=FluidStack.loadFluidStackFromNBT(n.getCompoundTag("tank"+j));
