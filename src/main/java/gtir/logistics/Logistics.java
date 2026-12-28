@@ -90,12 +90,12 @@ public final class Logistics {
             if (input == null || input.getItem() == null)
                 throw new IllegalStateException("Missing GTIR logistics ingredient for MTE " + id);
         }
-        GTValues.RA.stdBuilder()
+        gtir.Registration.record("logistics MTE "+id,RecipeMaps.assemblerRecipes,GTValues.RA.stdBuilder()
             .itemInputs(ingredients)
             .itemOutputs(stack(id, count))
             .duration(seconds * 20)
             .eut(ENERGY[tier])
-            .addTo(RecipeMaps.assemblerRecipes);
+            .addTo(RecipeMaps.assemblerRecipes));
     }
 
     public static void recipes(int base) {

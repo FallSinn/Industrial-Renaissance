@@ -4,6 +4,8 @@ import static gregtech.api.enums.HatchElement.*;
 import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.*;
 import java.util.List;
+import gregtech.api.interfaces.IHatchElement;
+import static gtir.Catalog.Spec.*;
 import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
 import com.gtnewhorizon.structurelib.structure.*;
 import gregtech.api.casing.Casings;
@@ -83,11 +85,16 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
                     ofBlock(spec.block("lining"),0)),heating):heating);
             }
             if(spec.l.legacy!=null)b.addShape("legacy",spec.l.legacy);
-            if(spec.l.muffler)b.addElement('F',buildHatchAdder(Plant.class)
-                .atLeast(InputBus,OutputBus,InputHatch,OutputHatch,Energy,Maintenance,Muffler)
-                .casingIndex(Casings.SolidSteelMachineCasing.textureId).hint(1).buildAndChain(shell));
-            else b.addElement('F',buildHatchAdder(Plant.class)
-                .atLeast(InputBus,OutputBus,InputHatch,OutputHatch,Energy,Maintenance)
+            // Zero counts allow old ports without asking the survival builder to place them.
+            java.util.Map<IHatchElement<? super Plant>,Integer> ports=new java.util.LinkedHashMap<>();
+            ports.put(InputBus,spec.uses(IN)?1:0);
+            ports.put(OutputBus,spec.uses(OUT)?1:0);
+            ports.put(InputHatch,spec.uses(FILL)?1:0);
+            ports.put(OutputHatch,spec.uses(DRAIN)?1:0);
+            ports.put(Energy,1);
+            ports.put(Maintenance,1);
+            if(spec.l.muffler)ports.put(Muffler,1);
+            b.addElement('F',buildHatchAdder(Plant.class).atLeast(ports)
                 .casingIndex(Casings.SolidSteelMachineCasing.textureId).hint(1).buildAndChain(shell));
             if(spec.l.expandable)b.addShape("bank",new String[][]{{"LLL"},{"LCL"},{"LLL"}});
             spec.shape=b.build();
@@ -115,7 +122,10 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
         if(!checkPiece(design(),offset(),l.height-2,0,errors))return;
         if(plainHearth>0&&coil!=HeatingCoilLevel.None)errors.add(StructureErrorRegistry.UNKNOWN_TIER);
         checkCasingMin(errors,shells,legacy?l.legacyMin:previous?l.previousMin:l.casings/2);
-        checkHasInputBus(errors);checkHasOutputBus(errors);checkHasInputHatch(errors);checkHasOutputHatch(errors);
+        if(spec.uses(IN))checkHasInputBus(errors);
+        if(spec.uses(OUT))checkHasOutputBus(errors);
+        if(spec.uses(FILL))checkHasInputHatch(errors);
+        if(spec.uses(DRAIN))checkHasOutputHatch(errors);
         checkOneMaintenanceHatch(errors);checkHasEnergyHatch(errors);checkHatchMax(errors,Energy,4);
         for(MTEHatchEnergy h:mEnergyHatches)if(h.mTier!=spec.tier){
             errors.add(StructureErrorRegistry.UNKNOWN_TIER);break;
@@ -126,6 +136,7 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
             extensions++;
         }
     }
+    @Override public boolean shouldCheckMaintenance(){return false;}
     static String tr(String key){return StatCollector.translateToLocal(key);}
     @Override protected MultiblockTooltipBuilder createTooltip(){
         Catalog.Layout l=spec.l;
@@ -140,12 +151,18 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
             .addInfo(tr("gtir.limit")+" "+l.parallel)
             .beginStructureBlock(l.width,l.height,l.depth,false)
             .addController(tr("gtir.structure.front")+" "+(l.front+1))
-            .addCasing((l.casings/2)+"–"+(l.casings-6-(l.muffler?1:0)),new ItemStack(spec.block("frame")).getDisplayName(),false)
+            .addCasing((l.casings/2)+"–"+(l.casings-spec.requiredPorts()),new ItemStack(spec.block("frame")).getDisplayName(),false)
             .addCasing(""+l.cores,new ItemStack(spec.block("core")).getDisplayName(),false)
             .addCasing(""+l.linings,new ItemStack(spec.block("lining")).getDisplayName(),false)
             .addEnergyHatch("1–4 "+GTValues.VN[spec.tier],loc,1)
-            .addMaintenanceHatch("1",loc,1).addInputAny("1+1",loc,1).addOutputAny("1+1",loc,1)
-            .addStructureInfo(tr("gtir.structure.ports"));
+            .addMaintenanceHatch("1",loc,1);
+        if(spec.uses(IN))t.addInputBus("1+",loc,1);
+        if(spec.uses(OUT))t.addOutputBus("1+",loc,1);
+        if(spec.uses(FILL))t.addInputHatch("1+",loc,1);
+        if(spec.uses(DRAIN))t.addOutputHatch("1+",loc,1);
+        // GT caches the item tooltip per MTE, never cache an individual world's active design.
+        oldShape(t,l.previous,l.previousMin,"previous");
+        if(l.legacy!=null)oldShape(t,l.legacy,l.legacyMin,"legacy");
         if(l.gt>0)t.addCasing(""+l.gt,new ItemStack(foundation().getBlock(),1,foundation().meta).getDisplayName(),false);
         if(l.frames>0)t.addCasing(""+l.frames,support().mDefaultLocalName+" Frame Box",false);
         if(l.glass>0)t.addCasing(""+l.glass,"Glass, stained or borosilicate · any tier",false);
@@ -159,6 +176,12 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
         t.toolTipFinisher();
         return t;
     }
+    private void oldShape(MultiblockTooltipBuilder t,String[][] shape,int minimum,String key){
+        int shells=0;
+        for(String[] layer:shape)for(String row:layer)for(int i=0;i<row.length();i++)if(row.charAt(i)=='F')shells++;
+        t.addStructureInfo(tr("gtir.layout."+key)+" "+(spec.l.width/2+1)+" · "+minimum+"–"+(shells-spec.requiredPorts()));
+    }
+    int column(){return offset()+1;}
     // Simulate the same GT transactions used for delivery even in void mode.
     boolean transfer(ItemStack stack,boolean commit){
         gregtech.api.util.ItemEjectionHelper tx=new gregtech.api.util.ItemEjectionHelper(getOutputBusses(),true,!commit);
@@ -187,22 +210,12 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
     @Override public boolean supportsInputSeparation(){return spec!=null&&spec.map!=null;}
     @Override public int getMaxParallelRecipes(){
         if(spec==null||aux!=null||spec.id>101)return 1;
-        if(spec.id==101)return Math.min(Config.cap,upgrade()?3:2);
-        int max=spec.l.parallel+extensions*2+(upgrade()?spec.tier:0);
-        int feed=Math.max(1,Math.min(mInputBusses.size()+mInputHatches.size(),mOutputBusses.size()+mOutputHatches.size()));
-        int lanes=feed*spec.tier+extensions;
-        switch(spec.mode){
-            case "heat":case "pressure":case "rotary":case "vacuum":max=Math.min(max,1+conditioning/10+extensions);break;
-            case "cooling":max=Math.min(max,2*mInputHatches.size()+extensions+(upgrade()?2:0));break;
-            case "filter":max=Math.min(max,1+mOutputBusses.size()*spec.tier+extensions);break;
-            case "settling":max=Math.min(max,1+mOutputHatches.size()*spec.tier+extensions);break;
-            case "chemical":max=Math.min(max,1+mInputHatches.size()*spec.tier+extensions);break;
-            case "catalyst":max=Math.min(max,1+mInputBusses.size()*spec.tier+extensions);break;
-            default:throw new IllegalStateException(spec.mode);
-        }
-        boolean warmup=spec.mode.equals("heat")||spec.mode.equals("pressure")||spec.mode.equals("rotary")||spec.mode.equals("vacuum");
-        int baseline=Bounds.baselineParallel(spec.tier,spec.l.parallel,conditioning,extensions,warmup);
-        return Math.max(1,Math.min(Config.cap,Math.max(baseline,Math.min(lanes,max))));
+        if(spec.id==101)return Math.min(Config.cap,4+(upgrade()?2:0));
+        int extra=Math.max(0,mInputBusses.size()+mInputHatches.size()+mOutputBusses.size()
+            +mOutputHatches.size()-Integer.bitCount(spec.ports));
+        boolean warm=spec.mode.equals("heat")||spec.mode.equals("pressure")
+            ||spec.mode.equals("rotary")||spec.mode.equals("vacuum");
+        return Balance.lanes(spec.tier,spec.l.parallel,Config.cap,extra,extensions,upgrade(),warm,conditioning);
     }
     @Override protected ProcessingLogic createProcessingLogic(){
         return new ProcessingLogic(){
@@ -212,13 +225,13 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
                 return coil.getTier()>0?Bounds.duration(base,coil.getTier()):base;
             }
             @Override protected CheckRecipeResult validateRecipe(gregtech.api.util.GTRecipe r){
-                if(spec.id==101&&(r.mEUt>128||r.mSpecialValue!=0||r.mSpecialItems!=null))
+                if(r.mEUt>GTValues.V[spec.tier]||(spec.id==101&&!Registration.assembly(r)))
                     return CheckRecipeResultRegistry.NO_RECIPE;
                 return super.validateRecipe(r);
             }
         }.setMaxParallelSupplier(this::getTrueParallel)
-            .setSpeedBonusSupplier(()->100.0/Config.speed*(upgrade()?0.85:1.0))
-            .setEuModifierSupplier(()->Config.energy/100.0);
+            .setSpeedBonusSupplier(()->(spec.id==101?75.0:70.0)/Config.speed*(upgrade()?0.85:1.0))
+            .setEuModifierSupplier(()->Config.energy*(spec.id==101?0.95:0.90)/100.0);
     }
     @Override public CheckRecipeResult checkProcessing(){
         if(!Config.recipes||!spec.enabled()){

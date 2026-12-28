@@ -86,7 +86,8 @@ final class Workshops {
     static Object component(char key,int t){
         switch(key){
             case 'H':return ItemList.MACHINE_HULLS[t];
-            case 'C':return X.CIRCUIT;
+            case 'C':return t==11?OrePrefixes.circuit.get(Materials.UIV):
+                t==10?OrePrefixes.circuit.get(Materials.UEV):X.CIRCUIT;
             case 'P':return X.PUMP;
             case 'M':return X.MOTOR;
             case 'B':return X.CONVEYOR;
@@ -110,7 +111,7 @@ final class Workshops {
                 GTModHandler.addMachineCraftingRecipe(l.machines[t-1].getStackForm(1),grid.toArray(),t);
             }
             int before=Recipes.registered;
-            for(Catalog.Formula f:l.recipes)Recipes.add(l.map,f);
+            for(int i=0;i<l.recipes.length;i++)Recipes.add(l.map,l.recipes[i],l.key+"/"+(i+1));
             IndustrialRenaissance.log.info("GTIR workshop {}: {}/{} formulas accepted",l.key,Recipes.registered-before,l.recipes.length);
         }
     }

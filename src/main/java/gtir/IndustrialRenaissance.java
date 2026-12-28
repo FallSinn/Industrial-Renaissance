@@ -42,11 +42,12 @@ public final class IndustrialRenaissance {
         log.info("GTIR registered 109 controllers, {} components and casings, {} fluids and {} logistics devices",
             Catalog.items.size(),Catalog.liquids.size(),Logistics.COUNT);
     }
+    @Mod.EventHandler public void complete(FMLLoadCompleteEvent e){Registration.finish();}
     @Mod.EventHandler public void postInit(FMLPostInitializationEvent e){
         if(!Config.recipes)return;
         for(Catalog.Spec s:Catalog.data.machines)if(s.id>101){
             net.minecraftforge.fluids.FluidStack stack=Recipes.fluid(s.l.gas,AirCycle.batch(s.l.rate));
-            if(s.enabled())gregtech.api.enums.GTValues.RA.stdBuilder().fake().ignoreCollision().fluidOutputs(stack.copy()).duration(AirCycle.TICKS).eut(AirCycle.effectivePower(s.l.power,Config.energy)).setNEIDesc("Biome humidity >= 50%").addTo(s.map);
+            if(s.enabled())Registration.record("atmosphere MTE "+s.l.meta,s.map,gregtech.api.enums.GTValues.RA.stdBuilder().fake().ignoreCollision().fluidOutputs(stack.copy()).duration(AirCycle.TICKS).eut(AirCycle.effectivePower(s.l.power,Config.energy)).setNEIDesc("Biome humidity >= 50%").addTo(s.map));
             log.info("GTIR atmosphere {} -> {} {} L/60t",s.id,stack.getFluid().getName(),stack.amount);
         }
         Recipes.install();

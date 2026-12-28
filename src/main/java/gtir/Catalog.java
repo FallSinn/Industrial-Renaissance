@@ -46,6 +46,21 @@ final class Catalog {
         transient Plant prototype;
         transient IIconContainer front,active;
         transient IStructureDefinition<Plant> shape;
+        transient int ports;
+        static final int IN=1,OUT=2,FILL=4,DRAIN=8;
+        boolean uses(int bit){return (ports&bit)!=0;}
+        int requiredPorts(){return 2+Integer.bitCount(ports)+(l.muffler?1:0);}
+        int portMask(){
+            if(id==25)return IN|OUT;
+            if(id==11)return FILL|OUT;
+            if(storage()||field())return FILL|DRAIN;
+            if(id==101)return IN|FILL|OUT;
+            if(id>101)return DRAIN;
+            int mask=0;
+            int[] limits=ProcessFrontend.limits(recipes);
+            for(int i=0;i<4;i++)if(limits[i]>0)mask|=1<<i;
+            return mask;
+        }
         boolean storage(){ return id==1||id==2||id==5||id==25||id==98||id==99; }
         boolean field(){ return id==11||id==26||id==51||id==52||id==77; }
         boolean enabled(){return Config.modes.get(storage()?"storage":field()?"mining":mode);}
@@ -76,14 +91,20 @@ final class Catalog {
             liquids.put(p.key,f);
         }
         for(int i=0;i<layouts.length;i++){
-            Spec s=data.machines[i]; s.l=layouts[i]; s.tier=s.l.tier; s.group=s.l.group;
+            Spec s=data.machines[i]; s.l=layouts[i]; s.tier=s.l.tier; s.group=s.l.group;s.ports=s.portMask();
             if(s.id!=i+1||s.id!=s.l.id||s.l.meta!=IndustrialRenaissance.FIRST+i+(i>=100?48:0))
                 throw new IllegalStateException("GTIR catalog order");
         }
     }
     static void maps(){
         for(Spec s:data.machines) if(!s.field()&&!s.storage()){
-            if(s.id==101){s.map=gregtech.api.recipe.RecipeMaps.assemblerRecipes;continue;}
+            if(s.id==101){
+                s.map=RecipeMapBuilder.of(s.recipeKey(),gregtech.api.recipe.maps.AssemblerBackend::new)
+                    .maxIO(9,1,1,0).minInputs(1,0)
+                    .progressBar(gregtech.api.gui.modularui.GTUITextures.PROGRESSBAR_ASSEMBLE)
+                    .neiHandlerInfo(b->b.setDisplayStack(s.prototype.getStackForm(1))).build();
+                continue;
+            }
             int[] io=s.id>101?new int[]{0,0,0,1}:ProcessFrontend.limits(s.recipes);
             s.map=ProcessFrontend.create(s.recipeKey(),s.style,io,()->s.prototype.getStackForm(1));
         }

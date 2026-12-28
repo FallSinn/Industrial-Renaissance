@@ -23,6 +23,7 @@ final class PlantGui extends MTEMultiBlockBaseGui<Plant> {
         view.child(IKey.lang("gtir.mode."+p.spec.mode).asWidget().fullWidth());
         row(view,manager,"parallel",()->p.mMaxProgresstime>0?p.runningParallel:0);
         row(view,manager,"eu",()->p.mMaxProgresstime>0?(int)Math.abs(p.lEUt):0);
+        row(view,manager,"column",p::column);
         row(view,manager,"banks",()->p.extensions);
         if(p.spec.l.coils>0){
             IntSyncValue winding=new IntSyncValue(()->p.coil.ordinal());
