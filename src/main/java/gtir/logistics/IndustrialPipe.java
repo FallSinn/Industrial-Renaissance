@@ -50,13 +50,20 @@ final class IndustrialPipe extends MTEFluidPipe {
         line = kind;
         used = new int[channels];
         inlets = new byte[channels];
-        badge = FMLCommonHandler.instance().getSide().isClient()
-            ? TextureFactory.of(GTCustomBlockIconContainer.create("gtir", "gtir_pipe/" + kind.key)) : null;
+        badge = FMLCommonHandler.instance()
+            .getSide()
+            .isClient() ? TextureFactory.of(GTCustomBlockIconContainer.create("gtir", "gtir_pipe/" + kind.key)) : null;
     }
 
     private IndustrialPipe(IndustrialPipe prototype) {
-        super(prototype.mName, prototype.mThickNess, prototype.mMaterial, prototype.mCapacity,
-            prototype.mHeatResistance, true, prototype.mPipeAmount);
+        super(
+            prototype.mName,
+            prototype.mThickNess,
+            prototype.mMaterial,
+            prototype.mCapacity,
+            prototype.mHeatResistance,
+            true,
+            prototype.mPipeAmount);
         line = prototype.line;
         used = new int[mPipeAmount];
         inlets = new byte[mPipeAmount];
@@ -104,14 +111,22 @@ final class IndustrialPipe extends MTEFluidPipe {
     }
 
     private boolean accepts(FluidStack fluid) {
-        int temp = fluid.getFluid().getTemperature(fluid);
+        int temp = fluid.getFluid()
+            .getTemperature(fluid);
         if (temp > mHeatResistance) return false;
         switch (line) {
-            case BULK: return !fluid.getFluid().isGaseous(fluid);
-            case STEAM: return GTModHandler.isAnySteam(fluid) || GTModHandler.isSuperHeatedSteam(fluid);
-            case GAS: return fluid.getFluid().isGaseous(fluid);
-            case FILTER: return sample == null || sample.isFluidEqual(fluid);
-            default: return true;
+            case BULK:
+                return !fluid.getFluid()
+                    .isGaseous(fluid);
+            case STEAM:
+                return GTModHandler.isAnySteam(fluid) || GTModHandler.isSuperHeatedSteam(fluid);
+            case GAS:
+                return fluid.getFluid()
+                    .isGaseous(fluid);
+            case FILTER:
+                return sample == null || sample.isFluidEqual(fluid);
+            default:
+                return true;
         }
     }
 
@@ -121,8 +136,14 @@ final class IndustrialPipe extends MTEFluidPipe {
 
     @Override
     public int fill(ForgeDirection side, FluidStack fluid, boolean commit) {
-        if (moving || fluid == null || fluid.amount <= 0 || fluid.getFluid() == null || side == null
-            || isInputDisabledAtSide(side) || (directional() && side != inlet) || !open() || !accepts(fluid)) return 0;
+        if (moving || fluid == null
+            || fluid.amount <= 0
+            || fluid.getFluid() == null
+            || side == null
+            || isInputDisabledAtSide(side)
+            || (directional() && side != inlet)
+            || !open()
+            || !accepts(fluid)) return 0;
         int target = -1;
         for (int i = 0; i < mPipeAmount; i++) {
             if (mFluids[i] == null) {
@@ -219,7 +240,8 @@ final class IndustrialPipe extends MTEFluidPipe {
                 if ((outputs & side.flag) == 0) continue;
                 int offer = line == Line.MANIFOLD ? FlowMath.nextShare(budget, branches) : budget;
                 branches--;
-                if (!base.getCoverAtSide(side).letsFluidOut(stock.getFluid())) continue;
+                if (!base.getCoverAtSide(side)
+                    .letsFluidOut(stock.getFluid())) continue;
                 IFluidHandler target = base.getITankContainerAtSide(side);
                 if (target == null || target == base) continue;
                 FluidStack packet = stock.copy();
@@ -242,8 +264,8 @@ final class IndustrialPipe extends MTEFluidPipe {
     }
 
     @Override
-    public boolean onRightclick(IGregTechTileEntity base, EntityPlayer player, ForgeDirection side,
-        float x, float y, float z) {
+    public boolean onRightclick(IGregTechTileEntity base, EntityPlayer player, ForgeDirection side, float x, float y,
+        float z) {
         if (base.isServerSide()) {
             if (line == Line.FILTER) {
                 FluidStack held = GTUtility.getFluidForFilledItem(player.inventory.getCurrentItem(), true);
@@ -258,8 +280,8 @@ final class IndustrialPipe extends MTEFluidPipe {
     }
 
     @Override
-    public void onScrewdriverRightClick(ForgeDirection side, EntityPlayer player,
-        float x, float y, float z, ItemStack tool) {
+    public void onScrewdriverRightClick(ForgeDirection side, EntityPlayer player, float x, float y, float z,
+        ItemStack tool) {
         IGregTechTileEntity base = getBaseMetaTileEntity();
         if (!base.isServerSide() || base.hasCoverAtSide(side)) return;
         switch (line) {
@@ -267,11 +289,20 @@ final class IndustrialPipe extends MTEFluidPipe {
             case MANIFOLD:
                 if (side != ForgeDirection.UNKNOWN) inlet = side;
                 break;
-            case REGULATOR: setting = (setting + 1) % 7; break;
-            case VALVE: setting ^= 1; break;
-            case FILTER: setSample(null); break;
-            case METER: total = 0; break;
-            default: break;
+            case REGULATOR:
+                setting = (setting + 1) % 7;
+                break;
+            case VALVE:
+                setting ^= 1;
+                break;
+            case FILTER:
+                setSample(null);
+                break;
+            case METER:
+                total = 0;
+                break;
+            default:
+                break;
         }
         base.markDirty();
         showStatus(player);
@@ -280,21 +311,32 @@ final class IndustrialPipe extends MTEFluidPipe {
     private void showStatus(EntityPlayer player) {
         GTUtility.sendChatTrans(player, "gtir.pipe.status", getFluidAmount(), getCapacity());
         for (FluidStack part : mFluids) {
-            if (part != null) GTUtility.sendChatTrans(player, "gtir.pipe.fluid", new ChatComponentFluidName(part), part.amount);
+            if (part != null)
+                GTUtility.sendChatTrans(player, "gtir.pipe.fluid", new ChatComponentFluidName(part), part.amount);
         }
         switch (line) {
             case PUMP:
             case MANIFOLD:
-                GTUtility.sendChatTrans(player, "gtir.pipe.inlet", new ChatComponentTranslation("gtir.side." + inlet.ordinal()));
+                GTUtility.sendChatTrans(
+                    player,
+                    "gtir.pipe.inlet",
+                    new ChatComponentTranslation("gtir.side." + inlet.ordinal()));
                 break;
-            case REGULATOR: GTUtility.sendChatTrans(player, "gtir.pipe.limit", quota()); break;
-            case VALVE: GTUtility.sendChatTrans(player, "gtir.pipe.polarity." + setting); break;
+            case REGULATOR:
+                GTUtility.sendChatTrans(player, "gtir.pipe.limit", quota());
+                break;
+            case VALVE:
+                GTUtility.sendChatTrans(player, "gtir.pipe.polarity." + setting);
+                break;
             case FILTER:
                 if (sample == null) GTUtility.sendChatTrans(player, "gtir.pipe.unset");
                 else GTUtility.sendChatTrans(player, "gtir.pipe.locked", new ChatComponentFluidName(sample));
                 break;
-            case METER: GTUtility.sendChatTrans(player, "gtir.pipe.reading", previous, total); break;
-            default: break;
+            case METER:
+                GTUtility.sendChatTrans(player, "gtir.pipe.reading", previous, total);
+                break;
+            default:
+                break;
         }
     }
 
