@@ -143,11 +143,11 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
         MultiblockTooltipBuilder t=new MultiblockTooltipBuilder();
         String loc=tr("gtir.structure.shell");
         t.addMachineType(tr(spec.recipeKey()))
-            .addInfo("Voltage: "+GTValues.VN[spec.tier]+" ("+GTValues.V[spec.tier]+" EU/t) · 1–4 matching hatches")
-            .addInfo(spec.id>101?"Fixed 60 t cycle · EU/t "+Config.energy+"%":
-                aux!=null?"Dedicated storage or extraction cycle":"Base speed "+Config.speed+"% · EU/t "+Config.energy+"%")
+            .addInfo(tr("gtir.voltage")+" "+GTValues.VN[spec.tier]+" ("+GTValues.V[spec.tier]+" EU/t) · 1–4 "+tr("gtir.matched"))
+            .addInfo(spec.id>101?tr("gtir.fixed")+" 60 t":
+                aux!=null?tr("gtir.auxiliary"):tr("gtir.duration")+" "+(spec.id==101?7500:7000)/Config.speed+"% · EU/t "+Config.energy*(spec.id==101?95:90)/100+"%")
             .addInfo(tr("gtir.tip."+spec.id)).addInfo(tr("gtir.rule."+spec.mode))
-            .addInfo(spec.id>101?AirCycle.effectivePower(spec.l.power,Config.energy)+" EU/t (base "+spec.l.power+") · "+AirCycle.batch(spec.l.rate)+" L / 60 t":tr("gtir.upgrade")+" "+new ItemStack(Catalog.items.get("module_"+spec.group)).getDisplayName())
+            .addInfo(spec.id>101?AirCycle.effectivePower(spec.l.power,Config.energy)+" EU/t ("+tr("gtir.base")+" "+spec.l.power+") · "+AirCycle.batch(spec.l.rate)+" L / 60 t":tr("gtir.upgrade")+" "+new ItemStack(Catalog.items.get("module_"+spec.group)).getDisplayName())
             .addInfo(tr("gtir.limit")+" "+l.parallel)
             .beginStructureBlock(l.width,l.height,l.depth,false)
             .addController(tr("gtir.structure.front")+" "+(l.front+1))
@@ -164,12 +164,12 @@ public final class Plant extends MTEExtendedPowerMultiBlockBase<Plant> implement
         oldShape(t,l.previous,l.previousMin,"previous");
         if(l.legacy!=null)oldShape(t,l.legacy,l.legacyMin,"legacy");
         if(l.gt>0)t.addCasing(""+l.gt,new ItemStack(foundation().getBlock(),1,foundation().meta).getDisplayName(),false);
-        if(l.frames>0)t.addCasing(""+l.frames,support().mDefaultLocalName+" Frame Box",false);
-        if(l.glass>0)t.addCasing(""+l.glass,"Glass, stained or borosilicate · any tier",false);
+        if(l.frames>0)t.addCasing(""+l.frames,support().mDefaultLocalName+" "+tr("gtir.frame"),false);
+        if(l.glass>0)t.addCasing(""+l.glass,tr("gtir.glass"),false);
         if(l.coils>0){
-            t.addCasing(""+l.coils,"Uniform heating coils · Cupronickel or higher",false);
-            if(spec.tier==1)t.addStructureInfo("Or replace all coils with process lining.");
-            t.addStructureInfo("Speed only: +10% per tier above Cupronickel.");
+            t.addCasing(""+l.coils,tr("gtir.coil"),false);
+            if(spec.tier==1)t.addStructureInfo(tr("gtir.passive"));
+            t.addStructureInfo(tr("gtir.boost"));
         }
         if(l.muffler)t.addMufflerHatch("1+",loc,1);
         if(l.expandable)t.addStructureInfo(tr("gtir.structure.bank"));

@@ -30,7 +30,7 @@ final class PlantGui extends MTEMultiBlockBaseGui<Plant> {
             manager.syncValue("ir_coil",winding);
             view.child(IKey.dynamic(()->{
                 gregtech.api.enums.HeatingCoilLevel level=gregtech.api.enums.HeatingCoilLevel.values()[winding.getValue()];
-                return level.getTier()<0?"Passive hearth · +0%":level.getName()+" · +"+(level.getTier()*10)+"%";
+                return level.getTier()<0?Plant.tr("gtir.hearth")+" · +0%":level.getName()+" · +"+(level.getTier()*10)+"%";
             }).asWidget().fullWidth());
         }
         if(p.spec.id>101){

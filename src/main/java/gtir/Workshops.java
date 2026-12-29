@@ -47,8 +47,8 @@ final class Workshops {
             l.map=ProcessFrontend.create("gtir.line."+l.key,l.style,io,()->l.machines[0].getStackForm(1));
             for(int t=1;t<=TIERS;t++){
                 String voltage=VN[t]+" ("+V[t]+" EU/t)";
-                String[] help={"Machine Type: "+l.name,l.description,"Operating and maximum voltage: "+voltage,
-                    "One operation at a time. Up to two standard overclocks.","Never overclock below one tick. Base power and duration: 100%"};
+                String[] help={Plant.tr("gtir.line."+l.key),Plant.tr("gtir.operation."+l.key),
+                    Plant.tr("gtir.voltage")+" "+voltage,Plant.tr("gtir.single")};
                 l.machines[t-1]=new WorkshopMachine(id++,"gtir."+l.key+"."+t,
                     VN[t]+" Industrial "+l.name,t,help,l.map,io[0],io[1],io[2]>0,io[3]>0,
                     io[2]+io[3]==0?0:16000*Math.min(16,t),SoundResource.IC2_MACHINES_EXTRACTOR_OP,
