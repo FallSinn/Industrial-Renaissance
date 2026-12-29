@@ -3,6 +3,9 @@ package gtir;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.OrePrefixes;
+import gregtech.api.recipe.check.CheckRecipeResultRegistry;
+import net.minecraftforge.oredict.OreDictionary;
 import gregtech.api.util.GTRecipe;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -57,6 +60,7 @@ public final class RuntimeChecks {
         check(!b.recover().wasSuccessful()&&b.stock==a.stock,"no item outputs");
         for(int id:new int[]{11,26,51,52,77}){
             a=fresh(id).aux;
+            check(a.field()==CheckRecipeResultRegistry.NO_DRILLING_FLUID,"missing water "+id);
             a.cursor=8;
             if(id==11)a.pendingItem=new ItemStack(Blocks.cobblestone);
             else a.pendingFluid=Materials.Oil.getFluid(312);
@@ -76,6 +80,11 @@ public final class RuntimeChecks {
             }
             check((bits&4094)==4094,"missing voltage tier "+line.key);
         }
+        for(Materials tier:new Materials[]{Materials.UEV,Materials.UIV}){
+            String key=OrePrefixes.circuit.get(tier).toString();
+            check(!OreDictionary.getOres(key,false).isEmpty(),"empty OreDict "+key);
+        }
+        FlowExport.write();
         IndustrialRenaissance.log.info("GTIR QA PASS: 6 stores, 5 blocked batches, compressed NBT, MV map, 165 recipe tiers");
     }
 }
