@@ -2,7 +2,8 @@ package gtir;
 
 import static gregtech.api.gui.modularui.GTUITextures.*;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 import net.minecraft.item.ItemStack;
@@ -10,7 +11,11 @@ import net.minecraft.item.ItemStack;
 import com.gtnewhorizons.modularui.api.drawable.UITexture;
 import com.gtnewhorizons.modularui.api.math.Pos2d;
 
-import gregtech.api.recipe.*;
+import gregtech.api.recipe.BasicUIPropertiesBuilder;
+import gregtech.api.recipe.NEIRecipePropertiesBuilder;
+import gregtech.api.recipe.RecipeMap;
+import gregtech.api.recipe.RecipeMapBuilder;
+import gregtech.api.recipe.RecipeMapFrontend;
 
 /** One NEI template per map. Basic machines have at most one tank per direction. */
 final class ProcessFrontend extends RecipeMapFrontend {

@@ -15,7 +15,8 @@ import net.minecraftforge.fluids.FluidStack;
 
 import com.mojang.authlib.GameProfile;
 
-import gregtech.api.enums.*;
+import gregtech.api.enums.GTValues;
+import gregtech.api.enums.Materials;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import gregtech.api.recipe.check.CheckRecipeResult;
 import gregtech.api.util.GTUtility;

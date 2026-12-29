@@ -222,11 +222,12 @@ public final class Logistics {
             assemble(node + 5, 1, tier, 10, stack(body, 1), sensors[tier].get(1), plate(frame, 2));
             assemble(hatch, 1, tier, 18, ItemList.HATCHES_INPUT[tier].get(2), stack(node, 1), plate(frame, 4));
             assemble(hatch + 1, 1, tier, 18, ItemList.HATCHES_OUTPUT[tier].get(2), stack(node + 1, 1), plate(frame, 4));
+            // Retain native bus slot indices. Faster assembly offsets the extra gating hardware.
             assemble(
                 hatch + 2,
                 1,
                 tier,
-                14,
+                14 - 2 * tier,
                 ItemList.HATCHES_INPUT_BUS[tier].get(1),
                 conveyors[tier].get(1),
                 pistons[tier].get(1),
@@ -235,7 +236,7 @@ public final class Logistics {
                 hatch + 3,
                 1,
                 tier,
-                14,
+                14 - 2 * tier,
                 ItemList.HATCHES_OUTPUT_BUS[tier].get(1),
                 conveyors[tier].get(1),
                 pistons[tier].get(1),
