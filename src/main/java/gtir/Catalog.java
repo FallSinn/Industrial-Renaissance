@@ -20,7 +20,7 @@ final class Catalog {
     static final Map<String,Block> blocks = new HashMap<>();
     static final Map<String,Fluid> liquids = new LinkedHashMap<>();
     static class Part {
-        String key, name, kind;
+        String key, name, kind, icon;
         int temp;
         boolean gas;
     }
@@ -117,7 +117,7 @@ final class Catalog {
             GameRegistry.registerBlock(b,p.key); blocks.put(p.key,b);
             items.put(p.key,Item.getItemFromBlock(b));
         }else{
-            Item item=new Item().setUnlocalizedName(n).setTextureName("gtir:"+p.key).setCreativeTab(CreativeTabs.tabMaterials);
+            Item item=new Item().setUnlocalizedName(n).setTextureName("gtir:"+(p.icon==null?p.key:p.icon)).setCreativeTab(CreativeTabs.tabMaterials);
             GameRegistry.registerItem(item,p.key); items.put(p.key,item); if("catalyst".equals(p.kind))catalysts.add(item);
         }
     }

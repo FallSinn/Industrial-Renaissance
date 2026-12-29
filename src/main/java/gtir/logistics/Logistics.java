@@ -17,7 +17,7 @@ public final class Logistics {
 
     public static final int COUNT = 48;
     private static final int[] ENERGY = { 0, 24, 96, 384, 1536 };
-    private static final int[] RATE = { 0, 960, 1920, 3840, 7680 };
+    private static final int[] RATE = { 0, 1600, 3200, 6400, 12800 };
     private static final int[] TEMP = { 0, 1500, 2100, 3000, 5000 };
     static final String[] TIER = { "", "lv", "mv", "hv", "ev" };
 
@@ -50,14 +50,14 @@ public final class Logistics {
         }
 
         // Distinct GT-compatible fluid lines, ordered independently of enum declaration.
-        trunk(base,     Line.BULK,     Materials.Steel,                1600,  650, 1, throughputPercent);
-        trunk(base + 1, Line.STEAM,    Materials.Bronze,               1280, 1200, 1, throughputPercent);
-        trunk(base + 2, Line.GAS,      Materials.Aluminium,            2200,  850, 1, throughputPercent);
-        trunk(base + 3, Line.HOT,      Materials.StainlessSteel,       1800, 4500, 1, throughputPercent);
-        trunk(base + 4, Line.CRYO,     Materials.Silver,               3200,  260, 1, throughputPercent);
-        trunk(base + 5, Line.CHEMICAL, Materials.Polytetrafluoroethylene, 2700, 600, 1, throughputPercent);
-        trunk(base + 6, Line.PRESSURE, Materials.Titanium,             7600, 4200, 1, throughputPercent);
-        trunk(base + 7, Line.MULTI,    Materials.StainlessSteel,       1200, 2400, 4, throughputPercent);
+        trunk(base,     Line.BULK,     Materials.Steel,                2400,  650, 1, throughputPercent);
+        trunk(base + 1, Line.STEAM,    Materials.Bronze,               3200, 1200, 1, throughputPercent);
+        trunk(base + 2, Line.GAS,      Materials.Aluminium,            3600,  850, 1, throughputPercent);
+        trunk(base + 3, Line.HOT,      Materials.StainlessSteel,       4800, 4500, 1, throughputPercent);
+        trunk(base + 4, Line.CRYO,     Materials.Silver,               6400,  260, 1, throughputPercent);
+        trunk(base + 5, Line.CHEMICAL, Materials.Polytetrafluoroethylene, 5400, 600, 1, throughputPercent);
+        trunk(base + 6, Line.PRESSURE, Materials.Titanium,             12800, 4200, 1, throughputPercent);
+        trunk(base + 7, Line.MULTI,    Materials.StainlessSteel,       3200, 2400, 4, throughputPercent);
 
         Line[] fittings = { Line.PUMP, Line.REGULATOR, Line.MANIFOLD, Line.FILTER, Line.VALVE, Line.METER };
         for (int tier = 1; tier <= 4; tier++) {

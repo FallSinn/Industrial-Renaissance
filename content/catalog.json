@@ -902,8 +902,8 @@
    "name": "Mechanical Quarry",
    "uk": "Механічний кар’єр",
    "mode": "rotary",
-   "feature": "Consumes water while cutting natural stone below.",
-   "featureUk": "Витрачає воду на видобуток природного каменю внизу.",
+   "feature": "Place obsidian two blocks below the controller and power it with redstone. Clears plain stone in the 3×3×16 cut below the marker, including placed stone. Keep buildings outside.",
+   "featureUk": "Поставте обсидіан на два блоки нижче контролера й подайте сигнал червоного каменю. Під міткою в зоні 3×3×16 видобувається звичайний камінь, зокрема встановлений гравцем. Залиште зону вільною від споруд.",
    "recipes": [],
    "style": "ORE"
   },
@@ -13246,8 +13246,8 @@
    "name": "Industrial Modular Manufacturing Complex",
    "uk": "Промисловий модульний виробничий комплекс",
    "mode": "rotary",
-   "feature": "Feed independent fabrication batches with precision jigs.",
-   "featureUk": "Забезпечте окремі виробничі партії прецизійними оправками.",
+   "feature": "Banks increase parallel batches of one recipe. They do not run separate queues.",
+   "featureUk": "Секції збільшують кількість одночасних партій одного рецепта. Черга спільна.",
    "recipes": [
     {
      "items": {
@@ -13347,8 +13347,8 @@
    "name": "Industrial Assembler",
    "uk": "Промисловий складальник",
    "mode": "assembly",
-   "feature": "Standard GT assembler recipes up to 128 EU/t without special conditions. Two lanes, three with a module.",
-   "featureUk": "Рецепти складальника GT до 128 EU/т без спеціальних умов. Дві лінії, три з модулем.",
+   "feature": "MV assembler · 4 lanes, 6 with module. Up to 128 EU/t, no special value or special items.",
+   "featureUk": "Складальник MV · 4 партії, 6 з модулем. До 128 EU/т, без спеціального значення та спеціальних предметів.",
    "recipes": [],
    "style": "CHEM"
   },
@@ -13944,6 +13944,78 @@
    "uk": "Стабілізатор фторполімерів",
    "tier": 4,
    "kind": "catalyst"
+  },
+  {
+   "key": "billet_3",
+   "name": "StainlessSteel calibrated billet",
+   "uk": "Нержавіюча сталь · калібрована заготовка",
+   "kind": "mixture",
+   "tier": 3,
+   "icon": "steel_blank"
+  },
+  {
+   "key": "billet_4",
+   "name": "Titanium calibrated billet",
+   "uk": "Титан · калібрована заготовка",
+   "kind": "mixture",
+   "tier": 4,
+   "icon": "steel_blank"
+  },
+  {
+   "key": "billet_5",
+   "name": "TungstenSteel calibrated billet",
+   "uk": "Вольфрамова сталь · калібрована заготовка",
+   "kind": "mixture",
+   "tier": 5,
+   "icon": "steel_blank"
+  },
+  {
+   "key": "billet_6",
+   "name": "HSSS calibrated billet",
+   "uk": "HSSS · калібрована заготовка",
+   "kind": "mixture",
+   "tier": 6,
+   "icon": "steel_blank"
+  },
+  {
+   "key": "billet_7",
+   "name": "NaquadahAlloy calibrated billet",
+   "uk": "Сплав накаваду · калібрована заготовка",
+   "kind": "mixture",
+   "tier": 7,
+   "icon": "steel_blank"
+  },
+  {
+   "key": "billet_8",
+   "name": "Neutronium calibrated billet",
+   "uk": "Нейтроній · калібрована заготовка",
+   "kind": "mixture",
+   "tier": 8,
+   "icon": "steel_blank"
+  },
+  {
+   "key": "billet_9",
+   "name": "CosmicNeutronium calibrated billet",
+   "uk": "Космічний нейтроній · калібрована заготовка",
+   "kind": "mixture",
+   "tier": 9,
+   "icon": "steel_blank"
+  },
+  {
+   "key": "billet_10",
+   "name": "Infinity calibrated billet",
+   "uk": "Нескінченність · калібрована заготовка",
+   "kind": "mixture",
+   "tier": 10,
+   "icon": "steel_blank"
+  },
+  {
+   "key": "billet_11",
+   "name": "TranscendentMetal calibrated billet",
+   "uk": "Трансцендентний метал · калібрована заготовка",
+   "kind": "mixture",
+   "tier": 11,
+   "icon": "steel_blank"
   }
  ],
  "fluids": [
@@ -14345,6 +14417,206 @@
    "uk": "Концентрат ізотопів водню",
    "tier": 4,
    "temp": 86,
+   "gas": true
+  },
+  {
+   "key": "plating_3",
+   "name": "StainlessSteel plating bath",
+   "uk": "Нержавіюча сталь · гальванічна ванна",
+   "tier": 3,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "plating_4",
+   "name": "Titanium plating bath",
+   "uk": "Титан · гальванічна ванна",
+   "tier": 4,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "rinse_4",
+   "name": "Titanium filter rinse",
+   "uk": "Титан · промивний розчин",
+   "tier": 4,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "aerosol_4",
+   "name": "Titanium deposition mist",
+   "uk": "Титан · аерозоль для осадження",
+   "tier": 4,
+   "temp": 380,
+   "gas": true
+  },
+  {
+   "key": "plating_5",
+   "name": "TungstenSteel plating bath",
+   "uk": "Вольфрамова сталь · гальванічна ванна",
+   "tier": 5,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "rinse_5",
+   "name": "TungstenSteel filter rinse",
+   "uk": "Вольфрамова сталь · промивний розчин",
+   "tier": 5,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "aerosol_5",
+   "name": "TungstenSteel deposition mist",
+   "uk": "Вольфрамова сталь · аерозоль для осадження",
+   "tier": 5,
+   "temp": 380,
+   "gas": true
+  },
+  {
+   "key": "plating_6",
+   "name": "HSSS plating bath",
+   "uk": "HSSS · гальванічна ванна",
+   "tier": 6,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "rinse_6",
+   "name": "HSSS filter rinse",
+   "uk": "HSSS · промивний розчин",
+   "tier": 6,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "aerosol_6",
+   "name": "HSSS deposition mist",
+   "uk": "HSSS · аерозоль для осадження",
+   "tier": 6,
+   "temp": 380,
+   "gas": true
+  },
+  {
+   "key": "plating_7",
+   "name": "NaquadahAlloy plating bath",
+   "uk": "Сплав накаваду · гальванічна ванна",
+   "tier": 7,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "rinse_7",
+   "name": "NaquadahAlloy filter rinse",
+   "uk": "Сплав накаваду · промивний розчин",
+   "tier": 7,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "aerosol_7",
+   "name": "NaquadahAlloy deposition mist",
+   "uk": "Сплав накаваду · аерозоль для осадження",
+   "tier": 7,
+   "temp": 380,
+   "gas": true
+  },
+  {
+   "key": "plating_8",
+   "name": "Neutronium plating bath",
+   "uk": "Нейтроній · гальванічна ванна",
+   "tier": 8,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "rinse_8",
+   "name": "Neutronium filter rinse",
+   "uk": "Нейтроній · промивний розчин",
+   "tier": 8,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "aerosol_8",
+   "name": "Neutronium deposition mist",
+   "uk": "Нейтроній · аерозоль для осадження",
+   "tier": 8,
+   "temp": 380,
+   "gas": true
+  },
+  {
+   "key": "plating_9",
+   "name": "CosmicNeutronium plating bath",
+   "uk": "Космічний нейтроній · гальванічна ванна",
+   "tier": 9,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "rinse_9",
+   "name": "CosmicNeutronium filter rinse",
+   "uk": "Космічний нейтроній · промивний розчин",
+   "tier": 9,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "aerosol_9",
+   "name": "CosmicNeutronium deposition mist",
+   "uk": "Космічний нейтроній · аерозоль для осадження",
+   "tier": 9,
+   "temp": 380,
+   "gas": true
+  },
+  {
+   "key": "plating_10",
+   "name": "Infinity plating bath",
+   "uk": "Нескінченність · гальванічна ванна",
+   "tier": 10,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "rinse_10",
+   "name": "Infinity filter rinse",
+   "uk": "Нескінченність · промивний розчин",
+   "tier": 10,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "aerosol_10",
+   "name": "Infinity deposition mist",
+   "uk": "Нескінченність · аерозоль для осадження",
+   "tier": 10,
+   "temp": 380,
+   "gas": true
+  },
+  {
+   "key": "plating_11",
+   "name": "TranscendentMetal plating bath",
+   "uk": "Трансцендентний метал · гальванічна ванна",
+   "tier": 11,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "rinse_11",
+   "name": "TranscendentMetal filter rinse",
+   "uk": "Трансцендентний метал · промивний розчин",
+   "tier": 11,
+   "temp": 310,
+   "gas": false
+  },
+  {
+   "key": "aerosol_11",
+   "name": "TranscendentMetal deposition mist",
+   "uk": "Трансцендентний метал · аерозоль для осадження",
+   "tier": 11,
+   "temp": 380,
    "gas": true
   }
  ],
@@ -15021,6 +15293,123 @@
       10000,
       2300
      ]
+    },
+    {
+     "items": {
+      "ingot:StainlessSteel": 32
+     },
+     "fluids": {},
+     "out": {
+      "i:billet_3": 32
+     },
+     "liquids": {},
+     "eu": 174,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "ingot:Titanium": 32
+     },
+     "fluids": {},
+     "out": {
+      "i:billet_4": 32
+     },
+     "liquids": {},
+     "eu": 696,
+     "ticks": 10,
+     "industry": true
+    },
+    {
+     "items": {
+      "ingot:TungstenSteel": 32
+     },
+     "fluids": {},
+     "out": {
+      "i:billet_5": 32
+     },
+     "liquids": {},
+     "eu": 2785,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "ingot:HSSS": 32
+     },
+     "fluids": {},
+     "out": {
+      "i:billet_6": 32
+     },
+     "liquids": {},
+     "eu": 11141,
+     "ticks": 8,
+     "industry": true
+    },
+    {
+     "items": {
+      "ingot:NaquadahAlloy": 32
+     },
+     "fluids": {},
+     "out": {
+      "i:billet_7": 32
+     },
+     "liquids": {},
+     "eu": 44564,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "ingot:Neutronium": 32
+     },
+     "fluids": {},
+     "out": {
+      "i:billet_8": 32
+     },
+     "liquids": {},
+     "eu": 178257,
+     "ticks": 6,
+     "industry": true
+    },
+    {
+     "items": {
+      "ingot:CosmicNeutronium": 32
+     },
+     "fluids": {},
+     "out": {
+      "i:billet_9": 32
+     },
+     "liquids": {},
+     "eu": 713031,
+     "ticks": 5,
+     "industry": true
+    },
+    {
+     "items": {
+      "ingot:Infinity": 32
+     },
+     "fluids": {},
+     "out": {
+      "i:billet_10": 32
+     },
+     "liquids": {},
+     "eu": 2852126,
+     "ticks": 4,
+     "industry": true
+    },
+    {
+     "items": {
+      "ingot:TranscendentMetal": 32
+     },
+     "fluids": {},
+     "out": {
+      "i:billet_11": 32
+     },
+     "liquids": {},
+     "eu": 11408506,
+     "ticks": 4,
+     "industry": true
     }
    ]
   },
@@ -15659,6 +16048,159 @@
      "eu": 110,
      "ticks": 480,
      "industry": true
+    },
+    {
+     "items": {
+      "i:billet_3": 32
+     },
+     "fluids": {
+      "f:cutting": 500
+     },
+     "out": {
+      "plate:StainlessSteel": 32
+     },
+     "liquids": {
+      "f:spent_cutting": 400
+     },
+     "eu": 174,
+     "ticks": 18,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_4": 32
+     },
+     "fluids": {
+      "f:cutting": 500
+     },
+     "out": {
+      "plate:Titanium": 32
+     },
+     "liquids": {
+      "f:spent_cutting": 400
+     },
+     "eu": 696,
+     "ticks": 16,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_5": 32
+     },
+     "fluids": {
+      "f:cutting": 500
+     },
+     "out": {
+      "plate:TungstenSteel": 32
+     },
+     "liquids": {
+      "f:spent_cutting": 400
+     },
+     "eu": 2785,
+     "ticks": 15,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_6": 32
+     },
+     "fluids": {
+      "f:cutting": 500
+     },
+     "out": {
+      "plate:HSSS": 32
+     },
+     "liquids": {
+      "f:spent_cutting": 400
+     },
+     "eu": 11141,
+     "ticks": 13,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_7": 32
+     },
+     "fluids": {
+      "f:cutting": 500
+     },
+     "out": {
+      "plate:NaquadahAlloy": 32
+     },
+     "liquids": {
+      "f:spent_cutting": 400
+     },
+     "eu": 44564,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_8": 32
+     },
+     "fluids": {
+      "f:cutting": 500
+     },
+     "out": {
+      "plate:Neutronium": 32
+     },
+     "liquids": {
+      "f:spent_cutting": 400
+     },
+     "eu": 178257,
+     "ticks": 10,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_9": 32
+     },
+     "fluids": {
+      "f:cutting": 500
+     },
+     "out": {
+      "plate:CosmicNeutronium": 32
+     },
+     "liquids": {
+      "f:spent_cutting": 400
+     },
+     "eu": 713031,
+     "ticks": 8,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_10": 32
+     },
+     "fluids": {
+      "f:cutting": 500
+     },
+     "out": {
+      "plate:Infinity": 32
+     },
+     "liquids": {
+      "f:spent_cutting": 400
+     },
+     "eu": 2852126,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_11": 32
+     },
+     "fluids": {
+      "f:cutting": 500
+     },
+     "out": {
+      "plate:TranscendentMetal": 32
+     },
+     "liquids": {
+      "f:spent_cutting": 400
+     },
+     "eu": 11408506,
+     "ticks": 5,
+     "industry": true
     }
    ]
   },
@@ -16186,6 +16728,123 @@
      "eu": 110,
      "ticks": 290,
      "industry": true
+    },
+    {
+     "items": {
+      "i:billet_3": 32
+     },
+     "fluids": {},
+     "out": {
+      "stick:StainlessSteel": 64
+     },
+     "liquids": {},
+     "eu": 174,
+     "ticks": 20,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_4": 32
+     },
+     "fluids": {},
+     "out": {
+      "stick:Titanium": 64
+     },
+     "liquids": {},
+     "eu": 696,
+     "ticks": 18,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_5": 32
+     },
+     "fluids": {},
+     "out": {
+      "stick:TungstenSteel": 64
+     },
+     "liquids": {},
+     "eu": 2785,
+     "ticks": 16,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_6": 32
+     },
+     "fluids": {},
+     "out": {
+      "stick:HSSS": 64
+     },
+     "liquids": {},
+     "eu": 11141,
+     "ticks": 15,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_7": 32
+     },
+     "fluids": {},
+     "out": {
+      "stick:NaquadahAlloy": 64
+     },
+     "liquids": {},
+     "eu": 44564,
+     "ticks": 13,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_8": 32
+     },
+     "fluids": {},
+     "out": {
+      "stick:Neutronium": 64
+     },
+     "liquids": {},
+     "eu": 178257,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_9": 32
+     },
+     "fluids": {},
+     "out": {
+      "stick:CosmicNeutronium": 64
+     },
+     "liquids": {},
+     "eu": 713031,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_10": 32
+     },
+     "fluids": {},
+     "out": {
+      "stick:Infinity": 64
+     },
+     "liquids": {},
+     "eu": 2852126,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_11": 32
+     },
+     "fluids": {},
+     "out": {
+      "stick:TranscendentMetal": 64
+     },
+     "liquids": {},
+     "eu": 11408506,
+     "ticks": 6,
+     "industry": true
     }
    ]
   },
@@ -16346,6 +17005,141 @@
      "eu": 116,
      "ticks": 480,
      "industry": true
+    },
+    {
+     "items": {
+      "i:billet_3": 16
+     },
+     "fluids": {
+      "SulfuricAcid": 1000
+     },
+     "out": {},
+     "liquids": {
+      "f:plating_3": 1600
+     },
+     "eu": 174,
+     "ticks": 13,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_4": 16
+     },
+     "fluids": {
+      "SulfuricAcid": 1000
+     },
+     "out": {},
+     "liquids": {
+      "f:plating_4": 1600
+     },
+     "eu": 696,
+     "ticks": 12,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_5": 16
+     },
+     "fluids": {
+      "SulfuricAcid": 1000
+     },
+     "out": {},
+     "liquids": {
+      "f:plating_5": 1600
+     },
+     "eu": 2785,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_6": 16
+     },
+     "fluids": {
+      "SulfuricAcid": 1000
+     },
+     "out": {},
+     "liquids": {
+      "f:plating_6": 1600
+     },
+     "eu": 11141,
+     "ticks": 10,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_7": 16
+     },
+     "fluids": {
+      "SulfuricAcid": 1000
+     },
+     "out": {},
+     "liquids": {
+      "f:plating_7": 1600
+     },
+     "eu": 44564,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_8": 16
+     },
+     "fluids": {
+      "SulfuricAcid": 1000
+     },
+     "out": {},
+     "liquids": {
+      "f:plating_8": 1600
+     },
+     "eu": 178257,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_9": 16
+     },
+     "fluids": {
+      "SulfuricAcid": 1000
+     },
+     "out": {},
+     "liquids": {
+      "f:plating_9": 1600
+     },
+     "eu": 713031,
+     "ticks": 6,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_10": 16
+     },
+     "fluids": {
+      "SulfuricAcid": 1000
+     },
+     "out": {},
+     "liquids": {
+      "f:plating_10": 1600
+     },
+     "eu": 2852126,
+     "ticks": 5,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_11": 16
+     },
+     "fluids": {
+      "SulfuricAcid": 1000
+     },
+     "out": {},
+     "liquids": {
+      "f:plating_11": 1600
+     },
+     "eu": 11408506,
+     "ticks": 4,
+     "industry": true
     }
    ]
   },
@@ -16487,6 +17281,142 @@
      "eu": 395,
      "ticks": 405,
      "industry": true
+    },
+    {
+     "items": {
+      "plate:Titanium": 16
+     },
+     "fluids": {
+      "Acetone": 500
+     },
+     "out": {
+      "foil:Titanium": 64
+     },
+     "liquids": {
+      "f:dirty_solvent": 400
+     },
+     "eu": 696,
+     "ticks": 14,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:TungstenSteel": 16
+     },
+     "fluids": {
+      "Acetone": 500
+     },
+     "out": {
+      "foil:TungstenSteel": 64
+     },
+     "liquids": {
+      "f:dirty_solvent": 400
+     },
+     "eu": 2785,
+     "ticks": 13,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:HSSS": 16
+     },
+     "fluids": {
+      "Acetone": 500
+     },
+     "out": {
+      "foil:HSSS": 64
+     },
+     "liquids": {
+      "f:dirty_solvent": 400
+     },
+     "eu": 11141,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:NaquadahAlloy": 16
+     },
+     "fluids": {
+      "Acetone": 500
+     },
+     "out": {
+      "foil:NaquadahAlloy": 64
+     },
+     "liquids": {
+      "f:dirty_solvent": 400
+     },
+     "eu": 44564,
+     "ticks": 10,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:Neutronium": 16
+     },
+     "fluids": {
+      "Acetone": 500
+     },
+     "out": {
+      "foil:Neutronium": 64
+     },
+     "liquids": {
+      "f:dirty_solvent": 400
+     },
+     "eu": 178257,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:CosmicNeutronium": 16
+     },
+     "fluids": {
+      "Acetone": 500
+     },
+     "out": {
+      "foil:CosmicNeutronium": 64
+     },
+     "liquids": {
+      "f:dirty_solvent": 400
+     },
+     "eu": 713031,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:Infinity": 16
+     },
+     "fluids": {
+      "Acetone": 500
+     },
+     "out": {
+      "foil:Infinity": 64
+     },
+     "liquids": {
+      "f:dirty_solvent": 400
+     },
+     "eu": 2852126,
+     "ticks": 6,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:TranscendentMetal": 16
+     },
+     "fluids": {
+      "Acetone": 500
+     },
+     "out": {
+      "foil:TranscendentMetal": 64
+     },
+     "liquids": {
+      "f:dirty_solvent": 400
+     },
+     "eu": 11408506,
+     "ticks": 4,
+     "industry": true
     }
    ]
   },
@@ -16621,6 +17551,166 @@
      "liquids": {},
      "eu": 1650,
      "ticks": 790,
+     "industry": true
+    },
+    {
+     "items": {
+      "dust:Quartzite": 4,
+      "i:nucleator": 1
+     },
+     "fluids": {
+      "f:soft": 1500
+     },
+     "out": {
+      "gem:Quartzite": 3
+     },
+     "liquids": {},
+     "eu": 104,
+     "ticks": 210,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_3": 32,
+      "i:nucleator": 1
+     },
+     "fluids": {
+      "f:cool": 500
+     },
+     "out": {
+      "gearGt:StainlessSteel": 8
+     },
+     "liquids": {},
+     "eu": 235,
+     "ticks": 20,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_4": 32,
+      "i:nucleator": 1
+     },
+     "fluids": {
+      "f:cool": 500
+     },
+     "out": {
+      "gearGt:Titanium": 8
+     },
+     "liquids": {},
+     "eu": 942,
+     "ticks": 18,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_5": 32,
+      "i:nucleator": 1
+     },
+     "fluids": {
+      "f:cool": 500
+     },
+     "out": {
+      "gearGt:TungstenSteel": 8
+     },
+     "liquids": {},
+     "eu": 3768,
+     "ticks": 16,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_6": 32,
+      "i:nucleator": 1
+     },
+     "fluids": {
+      "f:cool": 500
+     },
+     "out": {
+      "gearGt:HSSS": 8
+     },
+     "liquids": {},
+     "eu": 15073,
+     "ticks": 15,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_7": 32,
+      "i:nucleator": 1
+     },
+     "fluids": {
+      "f:cool": 500
+     },
+     "out": {
+      "gearGt:NaquadahAlloy": 8
+     },
+     "liquids": {},
+     "eu": 60293,
+     "ticks": 13,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_8": 32,
+      "i:nucleator": 1
+     },
+     "fluids": {
+      "f:cool": 500
+     },
+     "out": {
+      "gearGt:Neutronium": 8
+     },
+     "liquids": {},
+     "eu": 241172,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_9": 32,
+      "i:nucleator": 1
+     },
+     "fluids": {
+      "f:cool": 500
+     },
+     "out": {
+      "gearGt:CosmicNeutronium": 8
+     },
+     "liquids": {},
+     "eu": 964689,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_10": 32,
+      "i:nucleator": 1
+     },
+     "fluids": {
+      "f:cool": 500
+     },
+     "out": {
+      "gearGt:Infinity": 8
+     },
+     "liquids": {},
+     "eu": 3858759,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_11": 32,
+      "i:nucleator": 1
+     },
+     "fluids": {
+      "f:cool": 500
+     },
+     "out": {
+      "gearGt:TranscendentMetal": 8
+     },
+     "liquids": {},
+     "eu": 15435038,
+     "ticks": 6,
      "industry": true
     }
    ]
@@ -16768,6 +17858,159 @@
      "eu": 96,
      "ticks": 280,
      "industry": true
+    },
+    {
+     "items": {
+      "i:promoter": 1
+     },
+     "fluids": {
+      "f:plating_4": 1600
+     },
+     "out": {
+      "ring:Titanium": 64
+     },
+     "liquids": {
+      "f:waste": 850
+     },
+     "eu": 696,
+     "ticks": 12,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:promoter": 1
+     },
+     "fluids": {
+      "f:plating_5": 1600
+     },
+     "out": {
+      "ring:TungstenSteel": 64
+     },
+     "liquids": {
+      "f:waste": 850
+     },
+     "eu": 2785,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:promoter": 1
+     },
+     "fluids": {
+      "f:plating_6": 1600
+     },
+     "out": {
+      "ring:HSSS": 64
+     },
+     "liquids": {
+      "f:waste": 850
+     },
+     "eu": 11141,
+     "ticks": 10,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:promoter": 1
+     },
+     "fluids": {
+      "f:plating_7": 1600
+     },
+     "out": {
+      "ring:NaquadahAlloy": 64
+     },
+     "liquids": {
+      "f:waste": 850
+     },
+     "eu": 44564,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:promoter": 1
+     },
+     "fluids": {
+      "f:plating_8": 1600
+     },
+     "out": {
+      "ring:Neutronium": 64
+     },
+     "liquids": {
+      "f:waste": 850
+     },
+     "eu": 178257,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:promoter": 1
+     },
+     "fluids": {
+      "f:plating_9": 1600
+     },
+     "out": {
+      "ring:CosmicNeutronium": 64
+     },
+     "liquids": {
+      "f:waste": 850
+     },
+     "eu": 713031,
+     "ticks": 6,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:promoter": 1
+     },
+     "fluids": {
+      "f:plating_10": 1600
+     },
+     "out": {
+      "ring:Infinity": 64
+     },
+     "liquids": {
+      "f:waste": 850
+     },
+     "eu": 2852126,
+     "ticks": 5,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:promoter": 1
+     },
+     "fluids": {
+      "f:plating_11": 1600
+     },
+     "out": {
+      "ring:TranscendentMetal": 64
+     },
+     "liquids": {
+      "f:waste": 850
+     },
+     "eu": 11408506,
+     "ticks": 4,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:promoter": 1
+     },
+     "fluids": {
+      "f:plating_3": 1600
+     },
+     "out": {
+      "ring:StainlessSteel": 64
+     },
+     "liquids": {
+      "f:waste": 850
+     },
+     "eu": 200,
+     "ticks": 22,
+     "industry": true
     }
    ]
   },
@@ -16904,6 +18147,142 @@
      },
      "eu": 407,
      "ticks": 340,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_4": 32
+     },
+     "fluids": {
+      "Nitrogen": 1000
+     },
+     "out": {
+      "stickLong:Titanium": 32
+     },
+     "liquids": {
+      "Nitrogen": 600
+     },
+     "eu": 696,
+     "ticks": 18,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_5": 32
+     },
+     "fluids": {
+      "Nitrogen": 1000
+     },
+     "out": {
+      "stickLong:TungstenSteel": 32
+     },
+     "liquids": {
+      "Nitrogen": 600
+     },
+     "eu": 2785,
+     "ticks": 16,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_6": 32
+     },
+     "fluids": {
+      "Nitrogen": 1000
+     },
+     "out": {
+      "stickLong:HSSS": 32
+     },
+     "liquids": {
+      "Nitrogen": 600
+     },
+     "eu": 11141,
+     "ticks": 15,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_7": 32
+     },
+     "fluids": {
+      "Nitrogen": 1000
+     },
+     "out": {
+      "stickLong:NaquadahAlloy": 32
+     },
+     "liquids": {
+      "Nitrogen": 600
+     },
+     "eu": 44564,
+     "ticks": 13,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_8": 32
+     },
+     "fluids": {
+      "Nitrogen": 1000
+     },
+     "out": {
+      "stickLong:Neutronium": 32
+     },
+     "liquids": {
+      "Nitrogen": 600
+     },
+     "eu": 178257,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_9": 32
+     },
+     "fluids": {
+      "Nitrogen": 1000
+     },
+     "out": {
+      "stickLong:CosmicNeutronium": 32
+     },
+     "liquids": {
+      "Nitrogen": 600
+     },
+     "eu": 713031,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_10": 32
+     },
+     "fluids": {
+      "Nitrogen": 1000
+     },
+     "out": {
+      "stickLong:Infinity": 32
+     },
+     "liquids": {
+      "Nitrogen": 600
+     },
+     "eu": 2852126,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_11": 32
+     },
+     "fluids": {
+      "Nitrogen": 1000
+     },
+     "out": {
+      "stickLong:TranscendentMetal": 32
+     },
+     "liquids": {
+      "Nitrogen": 600
+     },
+     "eu": 11408506,
+     "ticks": 6,
      "industry": true
     }
    ]
@@ -17043,6 +18422,142 @@
      },
      "eu": 1380,
      "ticks": 300,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:sieve": 1
+     },
+     "fluids": {
+      "f:rinse_4": 4000
+     },
+     "out": {
+      "screw:Titanium": 64
+     },
+     "liquids": {
+      "f:soft": 500
+     },
+     "eu": 696,
+     "ticks": 12,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:membrane": 1
+     },
+     "fluids": {
+      "f:rinse_5": 4000
+     },
+     "out": {
+      "screw:TungstenSteel": 64
+     },
+     "liquids": {
+      "f:soft": 500
+     },
+     "eu": 2785,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:membrane": 1
+     },
+     "fluids": {
+      "f:rinse_6": 4000
+     },
+     "out": {
+      "screw:HSSS": 64
+     },
+     "liquids": {
+      "f:soft": 500
+     },
+     "eu": 11141,
+     "ticks": 8,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:membrane": 1
+     },
+     "fluids": {
+      "f:rinse_7": 4000
+     },
+     "out": {
+      "screw:NaquadahAlloy": 64
+     },
+     "liquids": {
+      "f:soft": 500
+     },
+     "eu": 44564,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:membrane": 1
+     },
+     "fluids": {
+      "f:rinse_8": 4000
+     },
+     "out": {
+      "screw:Neutronium": 64
+     },
+     "liquids": {
+      "f:soft": 500
+     },
+     "eu": 178257,
+     "ticks": 6,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:membrane": 1
+     },
+     "fluids": {
+      "f:rinse_9": 4000
+     },
+     "out": {
+      "screw:CosmicNeutronium": 64
+     },
+     "liquids": {
+      "f:soft": 500
+     },
+     "eu": 713031,
+     "ticks": 5,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:membrane": 1
+     },
+     "fluids": {
+      "f:rinse_10": 4000
+     },
+     "out": {
+      "screw:Infinity": 64
+     },
+     "liquids": {
+      "f:soft": 500
+     },
+     "eu": 2852126,
+     "ticks": 4,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:membrane": 1
+     },
+     "fluids": {
+      "f:rinse_11": 4000
+     },
+     "out": {
+      "screw:TranscendentMetal": 64
+     },
+     "liquids": {
+      "f:soft": 500
+     },
+     "eu": 11408506,
+     "ticks": 4,
      "industry": true
     }
    ]
@@ -17188,6 +18703,142 @@
      "eu": 350,
      "ticks": 380,
      "industry": true
+    },
+    {
+     "items": {
+      "i:billet_4": 36
+     },
+     "fluids": {
+      "f:soft": 2500
+     },
+     "out": {
+      "gearGtSmall:Titanium": 32
+     },
+     "liquids": {
+      "f:rinse_4": 2000
+     },
+     "eu": 696,
+     "ticks": 14,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_5": 36
+     },
+     "fluids": {
+      "f:soft": 2500
+     },
+     "out": {
+      "gearGtSmall:TungstenSteel": 32
+     },
+     "liquids": {
+      "f:rinse_5": 2000
+     },
+     "eu": 2785,
+     "ticks": 13,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_6": 36
+     },
+     "fluids": {
+      "f:soft": 2500
+     },
+     "out": {
+      "gearGtSmall:HSSS": 32
+     },
+     "liquids": {
+      "f:rinse_6": 2000
+     },
+     "eu": 11141,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_7": 36
+     },
+     "fluids": {
+      "f:soft": 2500
+     },
+     "out": {
+      "gearGtSmall:NaquadahAlloy": 32
+     },
+     "liquids": {
+      "f:rinse_7": 2000
+     },
+     "eu": 44564,
+     "ticks": 10,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_8": 36
+     },
+     "fluids": {
+      "f:soft": 2500
+     },
+     "out": {
+      "gearGtSmall:Neutronium": 32
+     },
+     "liquids": {
+      "f:rinse_8": 2000
+     },
+     "eu": 178257,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_9": 36
+     },
+     "fluids": {
+      "f:soft": 2500
+     },
+     "out": {
+      "gearGtSmall:CosmicNeutronium": 32
+     },
+     "liquids": {
+      "f:rinse_9": 2000
+     },
+     "eu": 713031,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_10": 36
+     },
+     "fluids": {
+      "f:soft": 2500
+     },
+     "out": {
+      "gearGtSmall:Infinity": 32
+     },
+     "liquids": {
+      "f:rinse_10": 2000
+     },
+     "eu": 2852126,
+     "ticks": 6,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_11": 36
+     },
+     "fluids": {
+      "f:soft": 2500
+     },
+     "out": {
+      "gearGtSmall:TranscendentMetal": 32
+     },
+     "liquids": {
+      "f:rinse_11": 2000
+     },
+     "eu": 11408506,
+     "ticks": 4,
+     "industry": true
     }
    ]
   },
@@ -17308,6 +18959,118 @@
      "liquids": {},
      "eu": 6000,
      "ticks": 400,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:StainlessSteel": 32,
+      "i:jig": 1
+     },
+     "fluids": {},
+     "out": {
+      "plateDouble:StainlessSteel": 16
+     },
+     "liquids": {},
+     "eu": 174,
+     "ticks": 20,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:Titanium": 32,
+      "i:jig": 1
+     },
+     "fluids": {},
+     "out": {
+      "plateDouble:Titanium": 16
+     },
+     "liquids": {},
+     "eu": 696,
+     "ticks": 18,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:HSSS": 32,
+      "i:jig": 1
+     },
+     "fluids": {},
+     "out": {
+      "plateDouble:HSSS": 16
+     },
+     "liquids": {},
+     "eu": 11141,
+     "ticks": 15,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:NaquadahAlloy": 32,
+      "i:jig": 1
+     },
+     "fluids": {},
+     "out": {
+      "plateDouble:NaquadahAlloy": 16
+     },
+     "liquids": {},
+     "eu": 44564,
+     "ticks": 13,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:Neutronium": 32,
+      "i:jig": 1
+     },
+     "fluids": {},
+     "out": {
+      "plateDouble:Neutronium": 16
+     },
+     "liquids": {},
+     "eu": 178257,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:CosmicNeutronium": 32,
+      "i:jig": 1
+     },
+     "fluids": {},
+     "out": {
+      "plateDouble:CosmicNeutronium": 16
+     },
+     "liquids": {},
+     "eu": 713031,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:Infinity": 32,
+      "i:jig": 1
+     },
+     "fluids": {},
+     "out": {
+      "plateDouble:Infinity": 16
+     },
+     "liquids": {},
+     "eu": 2852126,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {
+      "plate:TranscendentMetal": 32,
+      "i:jig": 1
+     },
+     "fluids": {},
+     "out": {
+      "plateDouble:TranscendentMetal": 16
+     },
+     "liquids": {},
+     "eu": 11408506,
+     "ticks": 6,
      "industry": true
     }
    ]
@@ -17442,6 +19205,126 @@
      "liquids": {},
      "eu": 1590,
      "ticks": 450,
+     "industry": true
+    },
+    {
+     "items": {
+      "ingot:Aluminium": 16
+     },
+     "fluids": {
+      "Nitrogen": 500
+     },
+     "out": {
+      "plate:Aluminium": 16
+     },
+     "liquids": {},
+     "eu": 104,
+     "ticks": 96,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_5": 36
+     },
+     "fluids": {
+      "Argon": 200
+     },
+     "out": {
+      "plateDense:TungstenSteel": 4
+     },
+     "liquids": {},
+     "eu": 3686,
+     "ticks": 20,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_6": 36
+     },
+     "fluids": {
+      "Argon": 200
+     },
+     "out": {
+      "plateDense:HSSS": 4
+     },
+     "liquids": {},
+     "eu": 14745,
+     "ticks": 18,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_7": 36
+     },
+     "fluids": {
+      "Argon": 200
+     },
+     "out": {
+      "plateDense:NaquadahAlloy": 4
+     },
+     "liquids": {},
+     "eu": 58982,
+     "ticks": 16,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_8": 36
+     },
+     "fluids": {
+      "Argon": 200
+     },
+     "out": {
+      "plateDense:Neutronium": 4
+     },
+     "liquids": {},
+     "eu": 235929,
+     "ticks": 13,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_9": 36
+     },
+     "fluids": {
+      "Argon": 200
+     },
+     "out": {
+      "plateDense:CosmicNeutronium": 4
+     },
+     "liquids": {},
+     "eu": 943718,
+     "ticks": 11,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_10": 36
+     },
+     "fluids": {
+      "Argon": 200
+     },
+     "out": {
+      "plateDense:Infinity": 4
+     },
+     "liquids": {},
+     "eu": 3774873,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {
+      "i:billet_11": 36
+     },
+     "fluids": {
+      "Argon": 200
+     },
+     "out": {
+      "plateDense:TranscendentMetal": 4
+     },
+     "liquids": {},
+     "eu": 15099494,
+     "ticks": 7,
      "industry": true
     }
    ]
@@ -18149,6 +20032,110 @@
      "eu": 384,
      "ticks": 750,
      "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:plating_4": 1600
+     },
+     "out": {},
+     "liquids": {
+      "f:aerosol_4": 1600
+     },
+     "eu": 696,
+     "ticks": 8,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:plating_5": 1600
+     },
+     "out": {},
+     "liquids": {
+      "f:aerosol_5": 1600
+     },
+     "eu": 2785,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:plating_6": 1600
+     },
+     "out": {},
+     "liquids": {
+      "f:aerosol_6": 1600
+     },
+     "eu": 11141,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:plating_7": 1600
+     },
+     "out": {},
+     "liquids": {
+      "f:aerosol_7": 1600
+     },
+     "eu": 44564,
+     "ticks": 6,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:plating_8": 1600
+     },
+     "out": {},
+     "liquids": {
+      "f:aerosol_8": 1600
+     },
+     "eu": 178257,
+     "ticks": 5,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:plating_9": 1600
+     },
+     "out": {},
+     "liquids": {
+      "f:aerosol_9": 1600
+     },
+     "eu": 713031,
+     "ticks": 4,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:plating_10": 1600
+     },
+     "out": {},
+     "liquids": {
+      "f:aerosol_10": 1600
+     },
+     "eu": 2852126,
+     "ticks": 4,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:plating_11": 1600
+     },
+     "out": {},
+     "liquids": {
+      "f:aerosol_11": 1600
+     },
+     "eu": 11408506,
+     "ticks": 4,
+     "industry": true
     }
    ]
   },
@@ -18263,6 +20250,126 @@
      },
      "eu": 450,
      "ticks": 3900,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:aerosol_4": 1600
+     },
+     "out": {
+      "bolt:Titanium": 64
+     },
+     "liquids": {
+      "f:rinse_4": 4000
+     },
+     "eu": 696,
+     "ticks": 9,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:aerosol_5": 1600
+     },
+     "out": {
+      "bolt:TungstenSteel": 64
+     },
+     "liquids": {
+      "f:rinse_5": 4000
+     },
+     "eu": 2785,
+     "ticks": 8,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:aerosol_6": 1600
+     },
+     "out": {
+      "bolt:HSSS": 64
+     },
+     "liquids": {
+      "f:rinse_6": 4000
+     },
+     "eu": 11141,
+     "ticks": 7,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:aerosol_7": 1600
+     },
+     "out": {
+      "bolt:NaquadahAlloy": 64
+     },
+     "liquids": {
+      "f:rinse_7": 4000
+     },
+     "eu": 44564,
+     "ticks": 6,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:aerosol_8": 1600
+     },
+     "out": {
+      "bolt:Neutronium": 64
+     },
+     "liquids": {
+      "f:rinse_8": 4000
+     },
+     "eu": 178257,
+     "ticks": 6,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:aerosol_9": 1600
+     },
+     "out": {
+      "bolt:CosmicNeutronium": 64
+     },
+     "liquids": {
+      "f:rinse_9": 4000
+     },
+     "eu": 713031,
+     "ticks": 5,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:aerosol_10": 1600
+     },
+     "out": {
+      "bolt:Infinity": 64
+     },
+     "liquids": {
+      "f:rinse_10": 4000
+     },
+     "eu": 2852126,
+     "ticks": 4,
+     "industry": true
+    },
+    {
+     "items": {},
+     "fluids": {
+      "f:aerosol_11": 1600
+     },
+     "out": {
+      "bolt:TranscendentMetal": 64
+     },
+     "liquids": {
+      "f:rinse_11": 4000
+     },
+     "eu": 11408506,
+     "ticks": 4,
      "industry": true
     }
    ]

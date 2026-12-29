@@ -8,7 +8,7 @@
 8|Ferments wort and presses still bottoms into meal.|Зброджує сусло й пресує кубовий залишок у барду.
 9|Retains wood vinegar and pitch during carbonisation.|Збирає деревний оцет і пек під час вуглевипалювання.
 10|Recovers bark fibre and mills grist for fermentation.|Вилучає волокно кори й меле сировину для бродіння.
-11|Consumes water while cutting natural stone below.|Витрачає воду на видобуток природного каменю внизу.
+11|Place obsidian two blocks below the controller and power it with redstone. Clears plain stone in the 3×3×16 cut below the marker, including placed stone. Keep buildings outside.|Поставте обсидіан на два блоки нижче контролера й подайте сигнал червоного каменю. Під міткою в зоні 3×3×16 видобувається звичайний камінь, зокрема встановлений гравцем. Залиште зону вільною від споруд.
 12|Crush stone into grit or gravel into fine aggregate.|Дробіть камінь на крихту, а гравій на пісок.
 13|Washes grit and separates clay slip from sluice fines.|Промиває крихту та виділяє глиняний шлікер зі шліху.
 14|Trades a small ore loss for low wash water demand.|Заощаджує воду ціною невеликої втрати руди.
@@ -97,4 +97,4 @@
 97|Charge thermal oil with residue heat, then raise steam.|Нагрійте термооливу теплом залишків, тоді отримайте пару.
 98|Stores a hot fluid at 400 K or above. Signal to release.|Зберігає гарячу рідину від 400 К. Сигнал відкриває випуск.
 99|Routes up to four segregated fluid streams.|Розподіляє до чотирьох окремих потоків рідин.
-100|Feed independent fabrication batches with precision jigs.|Забезпечте окремі виробничі партії прецизійними оправками.
+100|Banks increase parallel batches of one recipe. They do not run separate queues.|Секції збільшують кількість одночасних партій одного рецепта. Черга спільна.
