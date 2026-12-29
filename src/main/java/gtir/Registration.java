@@ -12,12 +12,15 @@ import net.minecraft.item.crafting.IRecipe;
 public final class Registration {
     private static final Map<RecipeMap<?>,Map<GTRecipe,String>> accepted=new LinkedHashMap<>();
     private static int rejected;
+    private static final Set<String> logistics=new HashSet<>(),atmosphere=new HashSet<>();
     public static void record(String id,RecipeMap<?> map,Collection<GTRecipe> added){
         if(added.isEmpty()){
             rejected++;
             IndustrialRenaissance.log.error("GTIR rejected {} on {}",id,map.unlocalizedName);
             return;
         }
+        if(id.startsWith("logistics MTE"))logistics.add(id);
+        if(id.startsWith("atmosphere MTE"))atmosphere.add(id);
         for(GTRecipe recipe:added)accepted.computeIfAbsent(map,k->new IdentityHashMap<>()).put(recipe,id);
     }
     static void rejected(String id,RuntimeException error){
@@ -80,6 +83,8 @@ public final class Registration {
             IndustrialRenaissance.log.info("GTIR map {} retained {}/{}",map.unlocalizedName,planned-pending.size(),planned);
         }
         accepted.clear();
+        IndustrialRenaissance.log.info("GTIR builders: logistics={} atmosphere={}",logistics.size(),atmosphere.size());
+        if(Config.recipes&&Config.logistics&&logistics.size()!=48)IndustrialRenaissance.log.error("GTIR incomplete logistics map");
         Set<Integer> crafted=new HashSet<>();
         if(Config.recipes){
             ItemStack sample=Catalog.data.workshops[0].machines[0].getStackForm(1);

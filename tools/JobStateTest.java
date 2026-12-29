@@ -50,6 +50,14 @@ public final class JobStateTest {
             if(Bounds.baselineParallel(tier,1,100,0,true)!=1)throw new AssertionError("nominal cap");
         }
         System.out.println("4 industrial parallel floors and warmup checks OK");
+        for(int tier=1;tier<=4;tier++)for(int cap=1;cap<=64;cap++)for(int ports=0;ports<=6;ports++)
+            for(int heat=0;heat<=100;heat++){
+                int lanes=Balance.lanes(tier,10,cap,ports,0,false,true,heat);
+                if(lanes<1||lanes>Math.min(10,cap)||heat==0&&lanes!=1)throw new AssertionError("lane limits");
+                if(heat==100&&lanes<Math.min(cap,industrialBaseline[tier-1]))throw new AssertionError("warm floor");
+            }
+        if(Balance.lanes(4,10,16,0,0,false,false,0)!=6||Balance.lanes(4,10,16,2,0,false,false,0)!=10)
+            throw new AssertionError("EV cooling expansion");
         int count=0;
         for(int stock:new int[]{0,1,64,16000,320000000})
             for(int job=0;job<=4;job++)

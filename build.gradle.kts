@@ -5,6 +5,13 @@ plugins {
 repositories.withType<org.gradle.api.artifacts.repositories.MavenArtifactRepository>().configureEach {
     if (url.host == "gregtech.overminddl1.com") content { excludeGroupByRegex(".*") }
 }
+// Never include integration probes in normal builds.
+if (providers.gradleProperty("gtirRuntimeTests").isPresent) {
+    sourceSets.main.get().java.srcDir("tools/qa")
+}
+tasks.named<Jar>("jar") {
+    archiveVersion.set("0.2.0" + if (providers.gradleProperty("gtirRuntimeTests").isPresent) "-qa" else "")
+}
 tasks.processResources {
     from("content") {
         include("catalog.json", "fabrication.json", "layout.json")
