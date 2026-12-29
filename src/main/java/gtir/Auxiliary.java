@@ -27,6 +27,8 @@ final class Auxiliary extends JobState {
     // Extracted batches are already paid for. Keep them until the output accepts them.
     ItemStack pendingItem;
     FluidStack pendingFluid;
+    // Jobs saved before 0.2 paid up front. Absent tag therefore means already paid.
+    private boolean waterDue;
 
     static final int STORE=1, RELEASE=2, DRILL=3, QUARRY=4;
     Auxiliary(Plant p){this.p=p;id=p.spec.id;}
@@ -145,8 +147,14 @@ final class Auxiliary extends JobState {
                 if(p.transfer(out,true)){f.amount-=n;if(f.amount==0)tanks[channel]=null;}
                 cursor=(channel+1)%4;
             }
-        }else if(action==QUARRY && id==11) mine();
-        else if(action==DRILL && p.spec.field() && id!=11) pump(true);
+        }else if(p.spec.field()){
+            int paidJob=action;
+            action=0;
+            if(pendingItem==null&&pendingFluid==null&&Config.extraction>0&&p.spec.enabled()&&Config.recipes){
+                if(paidJob==QUARRY&&id==11)mine();
+                else if(paidJob==DRILL&&id!=11)pump(true);
+            }
+        }
         p.markDirty();
     }
     private CheckRecipeResult flushPending(){
@@ -176,8 +184,16 @@ final class Auxiliary extends JobState {
             if(!p.transfer(new ItemStack(Blocks.cobblestone),false))return ITEM_OUTPUT_FULL;
             if(!armed(t())||!stone())return NO_RECIPE;
         }else if(!pump(false))return NO_RECIPE;
-        if(!p.depleteInput(water))return NO_DRILLING_FLUID;
+        waterDue=true;
         return run(id==11?QUARRY:DRILL,(id==11?160:240)*100/Config.extraction);
+    }
+    private boolean payWater(){
+        if(!waterDue)return true;
+        FluidStack water=Materials.Water.getFluid(id==11?100:250*p.spec.tier);
+        if(!p.depleteInput(water,true)||!p.depleteInput(water))return false;
+        waterDue=false;
+        p.updateSlots();
+        return true;
     }
     boolean pump(boolean commit){
         IGregTechTileEntity t=p.getBaseMetaTileEntity();
@@ -195,6 +211,7 @@ final class Auxiliary extends JobState {
             if(id==51&&!oil&&!f.isFluidEqual(Materials.OilHeavy.getFluid(1))&&!f.isFluidEqual(Materials.OilExtraHeavy.getFluid(1)))continue;
             if(!p.transfer(f,false))continue;
             if(commit){
+                if(!payWater())return false;
                 FluidStack real=UndergroundOil.undergroundOil(w,x,z,rate);
                 if(real==null||real.amount<=0)return false;
                 cursor=(k+1)%range;
@@ -245,7 +262,7 @@ final class Auxiliary extends JobState {
             return;
         }
         ItemStack out=new ItemStack(Blocks.cobblestone);
-        if(armed(t)&&valid(w,x,y,z)&&p.transfer(out,false)&&w.setBlockToAir(x,y,z)){
+        if(armed(t)&&valid(w,x,y,z)&&p.transfer(out,false)&&payWater()&&w.setBlockToAir(x,y,z)){
             cursor++;
             pendingItem=out.copy();
             p.markDirty();
@@ -255,6 +272,7 @@ final class Auxiliary extends JobState {
     void write(NBTTagCompound root){
         NBTTagCompound n=new NBTTagCompound();
         writeCounters(n);
+        n.setBoolean("waterDue",waterDue);
         if(id==11)n.setBoolean("markedCut",true);
         if(stored!=null)n.setTag("sample",stored.writeToNBT(new NBTTagCompound()));
         if(pendingItem!=null)n.setTag("pendingItem",pendingItem.writeToNBT(new NBTTagCompound()));
@@ -270,6 +288,7 @@ final class Auxiliary extends JobState {
         pendingFluid=FluidStack.loadFluidStackFromNBT(n.getCompoundTag("pendingFluid"));
         if(pendingFluid!=null&&pendingFluid.amount<=0)pendingFluid=null;
         loadCounters(n,stored!=null);
+        waterDue=n.getBoolean("waterDue");
         if(id==11&&!n.getBoolean("markedCut")){cursor=0;action=0;}
         if(stock==0)stored=null;
         for(int j=0;j<tanks.length;j++){

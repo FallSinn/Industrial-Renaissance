@@ -11999,6 +11999,22 @@
      },
      "eu": 1370,
      "ticks": 270
+    },
+    {
+     "items": {
+      "i:membrane": 1
+     },
+     "fluids": {
+      "f:purge": 16000,
+      "LiquidNitrogen": 500
+     },
+     "out": {},
+     "liquids": {
+      "Hydrogen": 10400,
+      "Nitrogen": 450
+     },
+     "ticks": 260,
+     "eu": 1240
     }
    ],
    "style": "GAS"
@@ -17556,7 +17572,7 @@
     {
      "items": {
       "dust:Quartzite": 4,
-      "i:nucleator": 1
+      "dust:Salt": 1
      },
      "fluids": {
       "f:soft": 1500
@@ -17572,7 +17588,7 @@
     {
      "items": {
       "i:billet_3": 32,
-      "i:nucleator": 1
+      "dust:Quartzite": 1
      },
      "fluids": {
       "f:cool": 500
@@ -18964,7 +18980,7 @@
     {
      "items": {
       "plate:StainlessSteel": 32,
-      "i:jig": 1
+      "i:flux": 1
      },
      "fluids": {},
      "out": {
