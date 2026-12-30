@@ -33,11 +33,25 @@ public final class QuestInstaller {
             }
         }throw new IOException("No vacant bridge position");
     }
+    static void profile(Path cfg)throws IOException{
+        if(!Files.isRegularFile(cfg))return;
+        Set<String> required=new HashSet<>(Arrays.asList("quests","recipes","logistics","heat","pressure",
+            "rotary","cooling","settling","filter","chemical","catalyst","vacuum","storage","mining","atmosphere","assembly"));
+        List<String> disabled=new ArrayList<>();
+        for(String line:Files.readAllLines(cfg,StandardCharsets.UTF_8)){
+            String[] kv=line.trim().split("\\s*=\\s*",2);
+            if(kv.length!=2)continue;
+            if(kv[0].startsWith("B:")&&required.contains(kv[0].substring(2))&&"false".equalsIgnoreCase(kv[1]))
+                disabled.add(kv[0]);
+            if(kv[0].equals("I:extractionPercent")&&kv[1].equals("0"))disabled.add(kv[0]);
+        }
+        require(disabled.isEmpty(),"Full GTIR quest book has unreachable tasks in "+cfg+" (disabled: "+disabled+")");
+    }
     static void install(Path source,Path out,String lang,boolean check)throws IOException{
         source=source.toRealPath();out=out.toAbsolutePath().normalize();
         require(!Files.exists(out,LinkOption.NOFOLLOW_LINKS)&&!out.startsWith(source),"Choose new, separate output folder");
         require(Files.isDirectory(source.resolve("QuestLines"))&&Files.isDirectory(source.resolve("Quests")),"Expected split DefaultQuests folder");
-        Path cfg=source.getParent().getParent().resolve("gtir.cfg");if(Files.isRegularFile(cfg))require(text(Files.readAllBytes(cfg)).matches("(?s).*(?m:^\\s*B:quests\\s*=\\s*true\\s*$).*"),"Enable B:quests=true in gtir.cfg");
+        profile(source.getParent().getParent().resolve("gtir.cfg"));
         JsonObject payload;try(InputStream in=QuestInstaller.class.getResourceAsStream("/book-"+lang+".json")){
             require(in!=null,"Supported languages: en_US, uk_UA");payload=JsonParser.parseReader(new InputStreamReader(in,StandardCharsets.UTF_8)).getAsJsonObject();
         }

@@ -5,11 +5,11 @@
     "key": "primer-0",
     "name": {
      "en_US": "Read the process map",
-     "uk_UA": "Read the process map"
+     "uk_UA": "Як читати карту процесу"
     },
     "desc": {
      "en_US": "Use R on a product for its recipes and U on a feed for its uses. Item slots sit above fluid tanks on mixed maps. The arrow separates feed from products.",
-     "uk_UA": "Use R on a product for its recipes and U on a feed for its uses. Item slots sit above fluid tanks on mixed maps. The arrow separates feed from products."
+     "uk_UA": "Натисніть R на продукті для перегляду рецептів або U на сировині для перегляду її застосувань. На змішаних картах предмети розташовані над рідинами."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -27,11 +27,11 @@
     "key": "primer-1",
     "name": {
      "en_US": "Budget a production lane",
-     "uk_UA": "Budget a production lane"
+     "uk_UA": "Запас потужності"
     },
     "desc": {
      "en_US": "Multiply base EU/t by the target parallel count before adding overclocks. Reserve a separate output for every fluid. A full destination can hold up the entire line.",
-     "uk_UA": "Multiply base EU/t by the target parallel count before adding overclocks. Reserve a separate output for every fluid. A full destination can hold up the entire line."
+     "uk_UA": "Помножте витрату EU/т на кількість одночасних партій. Залиште запас для розгону та окремий вихід для кожної рідини."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -49,11 +49,11 @@
     "key": "primer-2",
     "name": {
      "en_US": "Plan a service aisle",
-     "uk_UA": "Plan a service aisle"
+     "uk_UA": "Доступ до люків"
     },
     "desc": {
      "en_US": "Use the front column stated in the controller tooltip. Leave access to maintenance and muffler hatches. Replace only shell panels at the highlighted port positions.",
-     "uk_UA": "Use the front column stated in the controller tooltip. Leave access to maintenance and muffler hatches. Replace only shell panels at the highlighted port positions."
+     "uk_UA": "Відлічуйте стовпець контролера зліва, дивлячись на фасад. Ставте люки лише в позначені позиції обшивки. Залиште доступ до глушника."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -71,11 +71,11 @@
     "key": "primer-3",
     "name": {
      "en_US": "Choose heating coils",
-     "uk_UA": "Choose heating coils"
+     "uk_UA": "Нагрівальні котушки"
     },
     "desc": {
      "en_US": "Cupronickel gives base speed. Each tier above it adds ten percentage points. A 100 tick run takes 91 ticks at 110% speed. Power per tick, voltage and parallel limit stay fixed.",
-     "uk_UA": "Cupronickel gives base speed. Each tier above it adds ten percentage points. A 100 tick run takes 91 ticks at 110% speed. Power per tick, voltage and parallel limit stay fixed."
+     "uk_UA": "Мельхіор дає базову швидкість. Кожен наступний рівень додає 10%. Після поправки на швидкість 100 тіків перетворяться на 91 тік при 110%."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -93,11 +93,11 @@
     "key": "primer-4",
     "name": {
      "en_US": "Sight glass and frames",
-     "uk_UA": "Sight glass and frames"
+     "uk_UA": "Оглядові вікна й рами"
     },
     "desc": {
      "en_US": "Check the frame material in the controller tooltip. Ordinary, stained and borosilicate glass share one window position. Changing the glass tier leaves throughput unchanged.",
-     "uk_UA": "Check the frame material in the controller tooltip. Ordinary, stained and borosilicate glass share one window position. Changing the glass tier leaves throughput unchanged."
+     "uk_UA": "Перевірте матеріал рам у підказці. Для вікон підходять звичайні, кольорові та боросилікатні скляні блоки. Тип скла не впливає на продуктивність."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -119,11 +119,11 @@
     "key": "lab-classifier",
     "name": {
      "en_US": "LV · Ore Classifier",
-     "uk_UA": "LV · Ore Classifier"
+     "uk_UA": "LV · Класифікатор руди"
     },
     "desc": {
      "en_US": "Screen crushed ore into impure dust and a separate gangue stream.\n\n4× Gold Crushed → 4× Gold Dust Impure + 1× Washed gangue (23%). 24 EU/t for 8 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Screen crushed ore into impure dust and a separate gangue stream.\n\n4× Gold Crushed → 4× Gold Dust Impure + 1× Washed gangue (23%). 24 EU/t for 8 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Просійте подрібнену руду. Зважте нечистий пил і пусту породу окремо. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -139,19 +139,19 @@
       31320
      ]
     ],
-    "x": 0,
-    "y": 10,
+    "x": 12,
+    "y": 4,
     "main": true
    },
    {
     "key": "lab-classifier-trial",
     "name": {
      "en_US": "Trial · Ore Classifier",
-     "uk_UA": "Trial · Ore Classifier"
+     "uk_UA": "Випробування · Класифікатор руди"
     },
     "desc": {
      "en_US": "Run ten batches into two empty chests. Treat gangue as a chance output when sizing the second chest.\n\n4× Gold Crushed → 4× Gold Dust Impure + 1× Washed gangue (23%). 24 EU/t for 8 s at base speed.",
-     "uk_UA": "Run ten batches into two empty chests. Treat gangue as a chance output when sizing the second chest.\n\n4× Gold Crushed → 4× Gold Dust Impure + 1× Washed gangue (23%). 24 EU/t for 8 s at base speed."
+     "uk_UA": "Просійте подрібнену руду. Зважте нечистий пил і пусту породу окремо. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -161,19 +161,19 @@
      "lab-classifier"
     ],
     "needs": [],
-    "x": 1,
-    "y": 10,
+    "x": 13,
+    "y": 4,
     "main": false
    },
    {
     "key": "lab-wet",
     "name": {
      "en_US": "LV · Wet Separator",
-     "uk_UA": "LV · Wet Separator"
+     "uk_UA": "LV · Мокрий сепаратор"
     },
     "desc": {
      "en_US": "Wash crushed feed with water. Return the wash liquor to water treatment.\n\n4× Gold Crushed + 2000 L Water → 4× Gold Crushed Purified + 1600 L Turbid wash water. 28 EU/t for 24 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Wash crushed feed with water. Return the wash liquor to water treatment.\n\n4× Gold Crushed + 2000 L Water → 4× Gold Crushed Purified + 1600 L Turbid wash water. 28 EU/t for 24 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Промийте подрібнену руду й поверніть промивну воду на очищення. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -189,19 +189,19 @@
       31331
      ]
     ],
-    "x": 4,
-    "y": 10,
+    "x": 12,
+    "y": 5,
     "main": true
    },
    {
     "key": "lab-wet-trial",
     "name": {
      "en_US": "Trial · Wet Separator",
-     "uk_UA": "Trial · Wet Separator"
+     "uk_UA": "Випробування · Мокрий сепаратор"
     },
     "desc": {
      "en_US": "Send the wash liquor back to treatment and compare the amount recovered with the water drawn at the inlet.\n\n4× Gold Crushed + 2000 L Water → 4× Gold Crushed Purified + 1600 L Turbid wash water. 28 EU/t for 24 s at base speed.",
-     "uk_UA": "Send the wash liquor back to treatment and compare the amount recovered with the water drawn at the inlet.\n\n4× Gold Crushed + 2000 L Water → 4× Gold Crushed Purified + 1600 L Turbid wash water. 28 EU/t for 24 s at base speed."
+     "uk_UA": "Промийте подрібнену руду й поверніть промивну воду на очищення. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -211,19 +211,19 @@
      "lab-wet"
     ],
     "needs": [],
-    "x": 5,
-    "y": 10,
+    "x": 13,
+    "y": 5,
     "main": false
    },
    {
     "key": "lab-dry",
     "name": {
      "en_US": "LV · Dry Separator",
-     "uk_UA": "LV · Dry Separator"
+     "uk_UA": "LV · Сухий сепаратор"
     },
     "desc": {
      "en_US": "Clean impure dust without a water supply. Collect the dry residue.\n\n8× Gold Dust Impure → 7× Gold Dust + 1× Sluice fines. 28 EU/t for 14.5 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Clean impure dust without a water supply. Collect the dry residue.\n\n8× Gold Dust Impure → 7× Gold Dust + 1× Sluice fines. 28 EU/t for 14.5 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Відділіть домішки від пилу без води. Зберіть дрібну фракцію. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -239,19 +239,19 @@
       31342
      ]
     ],
-    "x": 8,
-    "y": 10,
+    "x": 12,
+    "y": 6,
     "main": true
    },
    {
     "key": "lab-dry-trial",
     "name": {
      "en_US": "Trial · Dry Separator",
-     "uk_UA": "Trial · Dry Separator"
+     "uk_UA": "Випробування · Сухий сепаратор"
     },
     "desc": {
      "en_US": "Compare the powder yield with wet processing. Count the lost dust before choosing a water-free outpost.\n\n8× Gold Dust Impure → 7× Gold Dust + 1× Sluice fines. 28 EU/t for 14.5 s at base speed.",
-     "uk_UA": "Compare the powder yield with wet processing. Count the lost dust before choosing a water-free outpost.\n\n8× Gold Dust Impure → 7× Gold Dust + 1× Sluice fines. 28 EU/t for 14.5 s at base speed."
+     "uk_UA": "Відділіть домішки від пилу без води. Зберіть дрібну фракцію. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -261,19 +261,19 @@
      "lab-dry"
     ],
     "needs": [],
-    "x": 9,
-    "y": 10,
+    "x": 13,
+    "y": 6,
     "main": false
    },
    {
     "key": "lab-water",
     "name": {
      "en_US": "LV · Water Treatment Unit",
-     "uk_UA": "LV · Water Treatment Unit"
+     "uk_UA": "LV · Установка водоочищення"
     },
     "desc": {
      "en_US": "Filter wastewater and boiler blowdown. Keep the solids outlet clear.\n\n1× Lime drying charge + 2000 L Soft boiler feed → 1600 L Distilled Water. 28 EU/t for 60 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Filter wastewater and boiler blowdown. Keep the solids outlet clear.\n\n1× Lime drying charge + 2000 L Soft boiler feed → 1600 L Distilled Water. 28 EU/t for 60 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Очистьте стічну воду. Залиште місце для осаду. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -289,19 +289,19 @@
       31408
      ]
     ],
-    "x": 0,
-    "y": 11,
+    "x": 8,
+    "y": 7,
     "main": true
    },
    {
     "key": "lab-water-trial",
     "name": {
      "en_US": "Trial · Water Treatment Unit",
-     "uk_UA": "Trial · Water Treatment Unit"
+     "uk_UA": "Випробування · Установка водоочищення"
     },
     "desc": {
      "en_US": "Collect the filter cake separately. Compare the clean water recovered with the incoming volume to size a makeup pump.\n\n1× Lime drying charge + 2000 L Soft boiler feed → 1600 L Distilled Water. 28 EU/t for 60 s at base speed.",
-     "uk_UA": "Collect the filter cake separately. Compare the clean water recovered with the incoming volume to size a makeup pump.\n\n1× Lime drying charge + 2000 L Soft boiler feed → 1600 L Distilled Water. 28 EU/t for 60 s at base speed."
+     "uk_UA": "Очистьте стічну воду. Залиште місце для осаду. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -311,19 +311,19 @@
      "lab-water"
     ],
     "needs": [],
-    "x": 1,
-    "y": 11,
+    "x": 9,
+    "y": 7,
     "main": false
    },
    {
     "key": "lab-slurry",
     "name": {
      "en_US": "LV · Slurry Processor",
-     "uk_UA": "LV · Slurry Processor"
+     "uk_UA": "LV · Обробник пульпи"
     },
     "desc": {
      "en_US": "Separate wet tailings into aggregate, filter cake and reusable process water.\n\n8× Graded stone grit + 750 L Water → 5× Gravel + 1× Sluice fines + 500 L Turbid wash water. 28 EU/t for 19 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Separate wet tailings into aggregate, filter cake and reusable process water.\n\n8× Graded stone grit + 750 L Water → 5× Gravel + 1× Sluice fines + 500 L Turbid wash water. 28 EU/t for 19 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Відокремте тверду фракцію пульпи від промивної води. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -339,19 +339,19 @@
       31419
      ]
     ],
-    "x": 4,
-    "y": 11,
+    "x": 10,
+    "y": 7,
     "main": true
    },
    {
     "key": "lab-slurry-trial",
     "name": {
      "en_US": "Trial · Slurry Processor",
-     "uk_UA": "Trial · Slurry Processor"
+     "uk_UA": "Випробування · Обробник пульпи"
     },
     "desc": {
      "en_US": "Set a limit on the solids buffer. Measure the liquid return and reserve fresh water for the next charge.\n\n8× Graded stone grit + 750 L Water → 5× Gravel + 1× Sluice fines + 500 L Turbid wash water. 28 EU/t for 19 s at base speed.",
-     "uk_UA": "Set a limit on the solids buffer. Measure the liquid return and reserve fresh water for the next charge.\n\n8× Graded stone grit + 750 L Water → 5× Gravel + 1× Sluice fines + 500 L Turbid wash water. 28 EU/t for 19 s at base speed."
+     "uk_UA": "Відокремте тверду фракцію пульпи від промивної води. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -361,19 +361,19 @@
      "lab-slurry"
     ],
     "needs": [],
-    "x": 5,
-    "y": 11,
+    "x": 11,
+    "y": 7,
     "main": false
    },
    {
     "key": "lab-evaporate",
     "name": {
      "en_US": "LV · Evaporation Chamber",
-     "uk_UA": "LV · Evaporation Chamber"
+     "uk_UA": "LV · Випарна камера"
     },
     "desc": {
      "en_US": "Concentrate brine and separate dissolved salts from process water.\n\n1800 L Concentrated salt liquor → 6× Salt Dust. 30 EU/t for 57.5 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Concentrate brine and separate dissolved salts from process water.\n\n1800 L Concentrated salt liquor → 6× Salt Dust. 30 EU/t for 57.5 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Випаріть воду та зберіть солі. Перевірте концентрацію розчину. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -389,19 +389,19 @@
       31463
      ]
     ],
-    "x": 8,
-    "y": 11,
+    "x": 12,
+    "y": 7,
     "main": true
    },
    {
     "key": "lab-evaporate-trial",
     "name": {
      "en_US": "Trial · Evaporation Chamber",
-     "uk_UA": "Trial · Evaporation Chamber"
+     "uk_UA": "Випробування · Випарна камера"
     },
     "desc": {
      "en_US": "Route the salt to storage and check whether the alternate brine route leaves enough liquid for a second stage.\n\n1800 L Concentrated salt liquor → 6× Salt Dust. 30 EU/t for 57.5 s at base speed.",
-     "uk_UA": "Route the salt to storage and check whether the alternate brine route leaves enough liquid for a second stage.\n\n1800 L Concentrated salt liquor → 6× Salt Dust. 30 EU/t for 57.5 s at base speed."
+     "uk_UA": "Випаріть воду та зберіть солі. Перевірте концентрацію розчину. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -411,8 +411,8 @@
      "lab-evaporate"
     ],
     "needs": [],
-    "x": 9,
-    "y": 11,
+    "x": 13,
+    "y": 7,
     "main": false
    }
   ]
@@ -432,11 +432,11 @@
     "key": "lab-leach",
     "name": {
      "en_US": "MV · Leaching Chamber",
-     "uk_UA": "MV · Leaching Chamber"
+     "uk_UA": "MV · Камера вилуговування"
     },
     "desc": {
      "en_US": "Dissolve copper-bearing feed in acid. Precipitate the copper from the liquor.\n\n12× Malachite Crushed Purified + 2200 L Sulfuric Acid → 2× Washed gangue + 2000 L Copper-bearing leachate. 116 EU/t for 24 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Dissolve copper-bearing feed in acid. Precipitate the copper from the liquor.\n\n12× Malachite Crushed Purified + 2200 L Sulfuric Acid → 2× Washed gangue + 2000 L Copper-bearing leachate. 116 EU/t for 24 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Розчиніть метал у кислоті. Збережіть розчин для осадження. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -453,18 +453,18 @@
      ]
     ],
     "x": 0,
-    "y": 6,
+    "y": 5,
     "main": true
    },
    {
     "key": "lab-leach-trial",
     "name": {
      "en_US": "Trial · Leaching Chamber",
-     "uk_UA": "Trial · Leaching Chamber"
+     "uk_UA": "Випробування · Камера вилуговування"
     },
     "desc": {
      "en_US": "Drain the product into a dedicated tank and check which precipitant accepts it. Keep acid out of the return line.\n\n12× Malachite Crushed Purified + 2200 L Sulfuric Acid → 2× Washed gangue + 2000 L Copper-bearing leachate. 116 EU/t for 24 s at base speed.",
-     "uk_UA": "Drain the product into a dedicated tank and check which precipitant accepts it. Keep acid out of the return line.\n\n12× Malachite Crushed Purified + 2200 L Sulfuric Acid → 2× Washed gangue + 2000 L Copper-bearing leachate. 116 EU/t for 24 s at base speed."
+     "uk_UA": "Розчиніть метал у кислоті. Збережіть розчин для осадження. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -475,18 +475,18 @@
     ],
     "needs": [],
     "x": 1,
-    "y": 6,
+    "y": 5,
     "main": false
    },
    {
     "key": "lab-solvent",
     "name": {
      "en_US": "MV · Solvent Extractor",
-     "uk_UA": "MV · Solvent Extractor"
+     "uk_UA": "MV · Екстрактор розчинників"
     },
     "desc": {
      "en_US": "Break emulsions and extract hydrocarbons and solvents from residues.\n\n1× Emulsion breaker + 2000 L De-gassed crude emulsion → 1650 L Desalted refinery feed. 102 EU/t for 21.25 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Break emulsions and extract hydrocarbons and solvents from residues.\n\n1× Emulsion breaker + 2000 L De-gassed crude emulsion → 1650 L Desalted refinery feed. 102 EU/t for 21.25 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Розділіть емульсію й поверніть відпрацьований розчинник на очищення. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -503,18 +503,18 @@
      ]
     ],
     "x": 4,
-    "y": 6,
+    "y": 5,
     "main": true
    },
    {
     "key": "lab-solvent-trial",
     "name": {
      "en_US": "Trial · Solvent Extractor",
-     "uk_UA": "Trial · Solvent Extractor"
+     "uk_UA": "Випробування · Екстрактор розчинників"
     },
     "desc": {
      "en_US": "Separate the residue before sending the liquid to a second stage. A filled solids slot can stall the next batch.\n\n1× Emulsion breaker + 2000 L De-gassed crude emulsion → 1650 L Desalted refinery feed. 102 EU/t for 21.25 s at base speed.",
-     "uk_UA": "Separate the residue before sending the liquid to a second stage. A filled solids slot can stall the next batch.\n\n1× Emulsion breaker + 2000 L De-gassed crude emulsion → 1650 L Desalted refinery feed. 102 EU/t for 21.25 s at base speed."
+     "uk_UA": "Розділіть емульсію й поверніть відпрацьований розчинник на очищення. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -525,18 +525,18 @@
     ],
     "needs": [],
     "x": 5,
-    "y": 6,
+    "y": 5,
     "main": false
    },
    {
     "key": "lab-precip",
     "name": {
      "en_US": "MV · Precipitation Chamber",
-     "uk_UA": "MV · Precipitation Chamber"
+     "uk_UA": "MV · Камера осадження"
     },
     "desc": {
      "en_US": "Recover suspended solids from process liquor with flocculants or displacement metals.\n\n1× Quicklime Dust + 3000 L Ammoniacal liquor → 1× Evaporator scale + 1250 L Turbid wash water. 112 EU/t for 17 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Recover suspended solids from process liquor with flocculants or displacement metals.\n\n1× Quicklime Dust + 3000 L Ammoniacal liquor → 1× Evaporator scale + 1250 L Turbid wash water. 112 EU/t for 17 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Осадіть тверду фракцію з розчину та відведіть залишок рідини. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -553,18 +553,18 @@
      ]
     ],
     "x": 8,
-    "y": 6,
+    "y": 5,
     "main": true
    },
    {
     "key": "lab-precip-trial",
     "name": {
      "en_US": "Trial · Precipitation Chamber",
-     "uk_UA": "Trial · Precipitation Chamber"
+     "uk_UA": "Випробування · Камера осадження"
     },
     "desc": {
      "en_US": "Isolate the cake outlet and check the returned water volume before connecting it to the next wash cycle.\n\n1× Quicklime Dust + 3000 L Ammoniacal liquor → 1× Evaporator scale + 1250 L Turbid wash water. 112 EU/t for 17 s at base speed.",
-     "uk_UA": "Isolate the cake outlet and check the returned water volume before connecting it to the next wash cycle.\n\n1× Quicklime Dust + 3000 L Ammoniacal liquor → 1× Evaporator scale + 1250 L Turbid wash water. 112 EU/t for 17 s at base speed."
+     "uk_UA": "Осадіть тверду фракцію з розчину та відведіть залишок рідини. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -575,18 +575,18 @@
     ],
     "needs": [],
     "x": 9,
-    "y": 6,
+    "y": 5,
     "main": false
    },
    {
     "key": "lab-alloy",
     "name": {
      "en_US": "MV · Alloy Homogenizer",
-     "uk_UA": "MV · Alloy Homogenizer"
+     "uk_UA": "MV · Гомогенізатор сплавів"
     },
     "desc": {
      "en_US": "Blend metal powders. Smelt the resulting dust in the appropriate furnace.\n\n2× Gold Dust + 2× Silver Dust → 4× Electrum Dust. 110 EU/t for 20 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Blend metal powders. Smelt the resulting dust in the appropriate furnace.\n\n2× Gold Dust + 2× Silver Dust → 4× Electrum Dust. 110 EU/t for 20 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Змішайте порошки у визначеному співвідношенні й переплавте сплав у відповідній печі. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -603,18 +603,18 @@
      ]
     ],
     "x": 0,
-    "y": 7,
+    "y": 6,
     "main": true
    },
    {
     "key": "lab-alloy-trial",
     "name": {
      "en_US": "Trial · Alloy Homogenizer",
-     "uk_UA": "Trial · Alloy Homogenizer"
+     "uk_UA": "Випробування · Гомогенізатор сплавів"
     },
     "desc": {
      "en_US": "Send the powder to the appropriate furnace. A mixed alloy still needs its normal smelting step.\n\n2× Gold Dust + 2× Silver Dust → 4× Electrum Dust. 110 EU/t for 20 s at base speed.",
-     "uk_UA": "Send the powder to the appropriate furnace. A mixed alloy still needs its normal smelting step.\n\n2× Gold Dust + 2× Silver Dust → 4× Electrum Dust. 110 EU/t for 20 s at base speed."
+     "uk_UA": "Змішайте порошки у визначеному співвідношенні й переплавте сплав у відповідній печі. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -625,18 +625,18 @@
     ],
     "needs": [],
     "x": 1,
-    "y": 7,
+    "y": 6,
     "main": false
    },
    {
     "key": "lab-reclaim",
     "name": {
      "en_US": "MV · Material Recovery Unit",
-     "uk_UA": "MV · Material Recovery Unit"
+     "uk_UA": "MV · Установка регенерації матеріалів"
     },
     "desc": {
      "en_US": "Dismantle offcuts and redundant metal parts. Recovery losses apply.\n\n8× Bronze Plate → 7× Bronze Dust. 96 EU/t for 11 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Dismantle offcuts and redundant metal parts. Recovery losses apply.\n\n8× Bronze Plate → 7× Bronze Dust. 96 EU/t for 11 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Переробіть обрізки. Порівняйте масу отриманого пилу з початковою масою металу. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -653,18 +653,18 @@
      ]
     ],
     "x": 4,
-    "y": 7,
+    "y": 6,
     "main": true
    },
    {
     "key": "lab-reclaim-trial",
     "name": {
      "en_US": "Trial · Material Recovery Unit",
-     "uk_UA": "Trial · Material Recovery Unit"
+     "uk_UA": "Випробування · Установка регенерації матеріалів"
     },
     "desc": {
      "en_US": "Recover one batch of rods and compare the dust obtained with the metal used to make them. Keep reusable parts intact.\n\n8× Bronze Plate → 7× Bronze Dust. 96 EU/t for 11 s at base speed.",
-     "uk_UA": "Recover one batch of rods and compare the dust obtained with the metal used to make them. Keep reusable parts intact.\n\n8× Bronze Plate → 7× Bronze Dust. 96 EU/t for 11 s at base speed."
+     "uk_UA": "Переробіть обрізки. Порівняйте масу отриманого пилу з початковою масою металу. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -675,7 +675,7 @@
     ],
     "needs": [],
     "x": 5,
-    "y": 7,
+    "y": 6,
     "main": false
    }
   ]
@@ -695,11 +695,11 @@
     "key": "lab-gas",
     "name": {
      "en_US": "HV · Gas Purifier",
-     "uk_UA": "HV · Gas Purifier"
+     "uk_UA": "HV · Газоочисник"
     },
     "desc": {
      "en_US": "Scrub sour gas and isolate gas fractions. Remove spent sorbent before restarting.\n\n1× Dry molecular sieve packing + 4000 L Cracker off-gas → 1× Saturated sieve packing + 920 L Methane. 444 EU/t for 25.5 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Scrub sour gas and isolate gas fractions. Remove spent sorbent before restarting.\n\n1× Dry molecular sieve packing + 4000 L Cracker off-gas → 1× Saturated sieve packing + 920 L Methane. 444 EU/t for 25.5 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Очистьте газову суміш і вивантажте відпрацьований сорбент. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -716,18 +716,18 @@
      ]
     ],
     "x": 0,
-    "y": 6,
+    "y": 5,
     "main": true
    },
    {
     "key": "lab-gas-trial",
     "name": {
      "en_US": "Trial · Gas Purifier",
-     "uk_UA": "Trial · Gas Purifier"
+     "uk_UA": "Випробування · Газоочисник"
     },
     "desc": {
      "en_US": "Keep the gas outlet separate from the spent sorbent. Check the GT fluid name before locking the destination tank.\n\n1× Dry molecular sieve packing + 4000 L Cracker off-gas → 1× Saturated sieve packing + 920 L Methane. 444 EU/t for 25.5 s at base speed.",
-     "uk_UA": "Keep the gas outlet separate from the spent sorbent. Check the GT fluid name before locking the destination tank.\n\n1× Dry molecular sieve packing + 4000 L Cracker off-gas → 1× Saturated sieve packing + 920 L Methane. 444 EU/t for 25.5 s at base speed."
+     "uk_UA": "Очистьте газову суміш і вивантажте відпрацьований сорбент. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -738,18 +738,18 @@
     ],
     "needs": [],
     "x": 1,
-    "y": 6,
+    "y": 5,
     "main": false
    },
    {
     "key": "lab-thermal",
     "name": {
      "en_US": "HV · Thermal Treatment Unit",
-     "uk_UA": "HV · Thermal Treatment Unit"
+     "uk_UA": "HV · Камера термообробки"
     },
     "desc": {
      "en_US": "Fire ceramic feed and anneal conductors in a controlled atmosphere.\n\n4× Green steel compact + 500 L Nitrogen → 4× Steel Plate. 432 EU/t for 28 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Fire ceramic feed and anneal conductors in a controlled atmosphere.\n\n4× Green steel compact + 500 L Nitrogen → 4× Steel Plate. 432 EU/t for 28 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Випаліть керамічну суміш або відпаліть провідники. Перевірте склад атмосфери. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -766,18 +766,18 @@
      ]
     ],
     "x": 4,
-    "y": 6,
+    "y": 5,
     "main": true
    },
    {
     "key": "lab-thermal-trial",
     "name": {
      "en_US": "Trial · Thermal Treatment Unit",
-     "uk_UA": "Trial · Thermal Treatment Unit"
+     "uk_UA": "Випробування · Камера термообробки"
     },
     "desc": {
      "en_US": "Compare a cold start with a continuous run. Verify that the output chest can accept a full firing batch.\n\n4× Green steel compact + 500 L Nitrogen → 4× Steel Plate. 432 EU/t for 28 s at base speed.",
-     "uk_UA": "Compare a cold start with a continuous run. Verify that the output chest can accept a full firing batch.\n\n4× Green steel compact + 500 L Nitrogen → 4× Steel Plate. 432 EU/t for 28 s at base speed."
+     "uk_UA": "Випаліть керамічну суміш або відпаліть провідники. Перевірте склад атмосфери. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -788,18 +788,18 @@
     ],
     "needs": [],
     "x": 5,
-    "y": 6,
+    "y": 5,
     "main": false
    },
    {
     "key": "lab-condense",
     "name": {
      "en_US": "HV · Condensation Chamber",
-     "uk_UA": "HV · Condensation Chamber"
+     "uk_UA": "HV · Конденсаційна камера"
     },
     "desc": {
      "en_US": "Condense steam or liquefy a clean gas. Drain the liquid before changing feed.\n\n12000 L Air → 4300 L Liquid Air. 450 EU/t for 195 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Condense steam or liquefy a clean gas. Drain the liquid before changing feed.\n\n12000 L Air → 4300 L Liquid Air. 450 EU/t for 195 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Зберіть конденсат. Спорожніть вихідний бак перед зміною газу. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -816,18 +816,18 @@
      ]
     ],
     "x": 8,
-    "y": 6,
+    "y": 5,
     "main": true
    },
    {
     "key": "lab-condense-trial",
     "name": {
      "en_US": "Trial · Condensation Chamber",
-     "uk_UA": "Trial · Condensation Chamber"
+     "uk_UA": "Випробування · Конденсаційна камера"
     },
     "desc": {
      "en_US": "Use a small receiving tank to measure condensate. Returned water covers only part of boiler demand.\n\n12000 L Air → 4300 L Liquid Air. 450 EU/t for 195 s at base speed.",
-     "uk_UA": "Use a small receiving tank to measure condensate. Returned water covers only part of boiler demand.\n\n12000 L Air → 4300 L Liquid Air. 450 EU/t for 195 s at base speed."
+     "uk_UA": "Зберіть конденсат. Спорожніть вихідний бак перед зміною газу. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -838,7 +838,7 @@
     ],
     "needs": [],
     "x": 9,
-    "y": 6,
+    "y": 5,
     "main": false
    }
   ]
@@ -852,11 +852,11 @@
     "key": "lab-crystal",
     "name": {
      "en_US": "EV · Crystallizer",
-     "uk_UA": "EV · Crystallizer"
+     "uk_UA": "EV · Кристалізатор"
     },
     "desc": {
      "en_US": "Grow crystals from clean concentrates with a controlled carrier fluid.\n\n8× Quartzite Dust + 1× Silicon nucleation paste + 3600 L Soft boiler feed → 6× Quartzite Gem. 1650 EU/t for 39.5 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating.",
-     "uk_UA": "Grow crystals from clean concentrates with a controlled carrier fluid.\n\n8× Quartzite Dust + 1× Silicon nucleation paste + 3600 L Soft boiler feed → 6× Quartzite Gem. 1650 EU/t for 39.5 s at base speed. Supply one batch at a time. Use a transformer if the supply exceeds the machine rating."
+     "uk_UA": "Виростіть кристали в чистому середовищі. Перевірте витрату затравок. Зберіть машину й під’єднайте живлення відповідної напруги. Для перегляду рецептів відкрийте NEI."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -880,11 +880,11 @@
     "key": "lab-crystal-trial",
     "name": {
      "en_US": "Trial · Crystallizer",
-     "uk_UA": "Trial · Crystallizer"
+     "uk_UA": "Випробування · Кристалізатор"
     },
     "desc": {
      "en_US": "Keep the carrier liquid isolated. Compare six recovered crystals with the eight dust units spent in a growth run.\n\n8× Quartzite Dust + 1× Silicon nucleation paste + 3600 L Soft boiler feed → 6× Quartzite Gem. 1650 EU/t for 39.5 s at base speed.",
-     "uk_UA": "Keep the carrier liquid isolated. Compare six recovered crystals with the eight dust units spent in a growth run.\n\n8× Quartzite Dust + 1× Silicon nucleation paste + 3600 L Soft boiler feed → 6× Quartzite Gem. 1650 EU/t for 39.5 s at base speed."
+     "uk_UA": "Виростіть кристали в чистому середовищі. Перевірте витрату затравок. Проведіть один цикл і звірте вхід, вихід та енерговитрати з NEI. Позначте вимір вручну."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -928,11 +928,11 @@
     "key": "tier-IV-unit",
     "name": {
      "en_US": "IV · Recovery bench",
-     "uk_UA": "IV · Recovery bench"
+     "uk_UA": "IV · Регенерація матеріалів"
     },
     "desc": {
-     "en_US": "IV reclamation handles Tungsten Steel offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 8,192 EU/t supply. This unit handles one batch at a time.",
-     "uk_UA": "IV reclamation handles Tungsten Steel offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 8,192 EU/t supply. This unit handles one batch at a time."
+     "en_US": "IV · Calibrate TungstenSteel ingots for bulk forming. Keep usable material separate from recovery scrap. Build the IV recovery bench for offcuts. Supply 8,192 EU/t maximum.",
+     "uk_UA": "IV · Вольфрамова сталь. Калібруйте зливки для серійного формування. Відокремте придатні деталі від обрізків. Зберіть установку регенерації IV. Гранична напруга 8,192 EU/т."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -954,21 +954,27 @@
    {
     "key": "tier-IV-plates",
     "name": {
-     "en_US": "Tungsten Steel plates",
-     "uk_UA": "Tungsten Steel plates"
+     "en_US": "IV · Billet grading",
+     "uk_UA": "IV · Калібрування заготовок"
     },
     "desc": {
-     "en_US": "Feed 8 Tungsten Steel plates to reclaim seven dust at 6,144 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 8 Tungsten Steel plates to reclaim seven dust at 6,144 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Run 32 TungstenSteel ingots through the IV classifier. Keep all 32 calibrated billets for the next step.",
+     "uk_UA": "Подайте 32 зливки в класифікатор IV. Матеріал — Вольфрамова сталь. Збережіть усі 32 заготовки для наступного етапу."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31456
+     31324
     ],
     "req": [
      "tier-IV-unit"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gtir:billet_5",
+      0,
+      32
+     ]
+    ],
     "x": 1,
     "y": 1,
     "main": false
@@ -976,21 +982,26 @@
    {
     "key": "tier-IV-rods",
     "name": {
-     "en_US": "Tungsten Steel rods",
-     "uk_UA": "Tungsten Steel rods"
+     "en_US": "IV · Rod forming",
+     "uk_UA": "IV · Формування стрижнів"
     },
     "desc": {
-     "en_US": "Feed 16 Tungsten Steel rods to reclaim seven dust at 6,144 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 16 Tungsten Steel rods to reclaim seven dust at 6,144 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Build the IV dry separator. Form 64 rods from 32 calibrated billets. For gears, use the crystallizer with a nucleator and coolant.",
+     "uk_UA": "Зберіть сухий сепаратор IV. Отримайте 64 стрижні з 32 заготовок. Для шестерень використайте кристалізатор із затравкою й теплоносієм."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31456
+     31346
     ],
     "req": [
-     "tier-IV-unit"
+     "tier-IV-plates"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gregtech:gt.blockmachines",
+      31346
+     ]
+    ],
     "x": 3,
     "y": 1,
     "main": false
@@ -999,11 +1010,11 @@
     "key": "tier-IV-audit",
     "name": {
      "en_US": "IV · Material balance",
-     "uk_UA": "IV · Material balance"
+     "uk_UA": "IV · Баланс металу"
     },
     "desc": {
-     "en_US": "Compare both Tungsten Steel batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 2,949,120 EU for the two full base cycles. Disable automatic recrafting of recovered stock.",
-     "uk_UA": "Compare both Tungsten Steel batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 2,949,120 EU for the two full base cycles. Disable automatic recrafting of recovered stock."
+     "en_US": "Manual measurement. Compare 32 TungstenSteel billets with 64 rods or eight gears. Meter the entire line including the classifier. Reclaim only scrap.",
+     "uk_UA": "Ручний вимір. Порівняйте 32 заготовки з 64 стрижнями або 8 шестернями. Врахуйте живлення класифікатора. На регенерацію відправляйте лише обрізки."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1039,11 +1050,11 @@
     "key": "tier-LuV-unit",
     "name": {
      "en_US": "LuV · Recovery bench",
-     "uk_UA": "LuV · Recovery bench"
+     "uk_UA": "LuV · Регенерація матеріалів"
     },
     "desc": {
-     "en_US": "LuV reclamation handles Niobium Titanium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 32,768 EU/t supply. This unit handles one batch at a time.",
-     "uk_UA": "LuV reclamation handles Niobium Titanium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 32,768 EU/t supply. This unit handles one batch at a time."
+     "en_US": "LuV · Calibrate HSSS ingots for bulk forming. Keep usable material separate from recovery scrap. Build the LuV recovery bench for offcuts. Supply 32,768 EU/t maximum.",
+     "uk_UA": "LuV · HSSS. Калібруйте зливки для серійного формування. Відокремте придатні деталі від обрізків. Зберіть установку регенерації LuV. Гранична напруга 32,768 EU/т."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1065,21 +1076,27 @@
    {
     "key": "tier-LuV-plates",
     "name": {
-     "en_US": "Niobium Titanium plates",
-     "uk_UA": "Niobium Titanium plates"
+     "en_US": "LuV · Billet grading",
+     "uk_UA": "LuV · Калібрування заготовок"
     },
     "desc": {
-     "en_US": "Feed 8 Niobium Titanium plates to reclaim seven dust at 24,576 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 8 Niobium Titanium plates to reclaim seven dust at 24,576 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Run 32 HSSS ingots through the LuV classifier. Keep all 32 calibrated billets for the next step.",
+     "uk_UA": "Подайте 32 зливки в класифікатор LuV. Матеріал — HSSS. Збережіть усі 32 заготовки для наступного етапу."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31457
+     31325
     ],
     "req": [
      "tier-LuV-unit"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gtir:billet_6",
+      0,
+      32
+     ]
+    ],
     "x": 1,
     "y": 1,
     "main": false
@@ -1087,21 +1104,26 @@
    {
     "key": "tier-LuV-rods",
     "name": {
-     "en_US": "Niobium Titanium rods",
-     "uk_UA": "Niobium Titanium rods"
+     "en_US": "LuV · Rod forming",
+     "uk_UA": "LuV · Формування стрижнів"
     },
     "desc": {
-     "en_US": "Feed 16 Niobium Titanium rods to reclaim seven dust at 24,576 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 16 Niobium Titanium rods to reclaim seven dust at 24,576 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Build the LuV dry separator. Form 64 rods from 32 calibrated billets. For gears, use the crystallizer with a nucleator and coolant.",
+     "uk_UA": "Зберіть сухий сепаратор LuV. Отримайте 64 стрижні з 32 заготовок. Для шестерень використайте кристалізатор із затравкою й теплоносієм."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31457
+     31347
     ],
     "req": [
-     "tier-LuV-unit"
+     "tier-LuV-plates"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gregtech:gt.blockmachines",
+      31347
+     ]
+    ],
     "x": 3,
     "y": 1,
     "main": false
@@ -1110,11 +1132,11 @@
     "key": "tier-LuV-audit",
     "name": {
      "en_US": "LuV · Material balance",
-     "uk_UA": "LuV · Material balance"
+     "uk_UA": "LuV · Баланс металу"
     },
     "desc": {
-     "en_US": "Compare both Niobium Titanium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 11,796,480 EU for the two full base cycles. Disable automatic recrafting of recovered stock.",
-     "uk_UA": "Compare both Niobium Titanium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 11,796,480 EU for the two full base cycles. Disable automatic recrafting of recovered stock."
+     "en_US": "Manual measurement. Compare 32 HSSS billets with 64 rods or eight gears. Meter the entire line including the classifier. Reclaim only scrap.",
+     "uk_UA": "Ручний вимір. Порівняйте 32 заготовки з 64 стрижнями або 8 шестернями. Врахуйте живлення класифікатора. На регенерацію відправляйте лише обрізки."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1150,11 +1172,11 @@
     "key": "tier-ZPM-unit",
     "name": {
      "en_US": "ZPM · Recovery bench",
-     "uk_UA": "ZPM · Recovery bench"
+     "uk_UA": "ZPM · Регенерація матеріалів"
     },
     "desc": {
-     "en_US": "ZPM reclamation handles Iridium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 131,072 EU/t supply. This unit handles one batch at a time.",
-     "uk_UA": "ZPM reclamation handles Iridium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 131,072 EU/t supply. This unit handles one batch at a time."
+     "en_US": "ZPM · Calibrate NaquadahAlloy ingots for bulk forming. Keep usable material separate from recovery scrap. Build the ZPM recovery bench for offcuts. Supply 131,072 EU/t maximum.",
+     "uk_UA": "ZPM · Сплав накаваду. Калібруйте зливки для серійного формування. Відокремте придатні деталі від обрізків. Зберіть установку регенерації ZPM. Гранична напруга 131,072 EU/т."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1176,21 +1198,27 @@
    {
     "key": "tier-ZPM-plates",
     "name": {
-     "en_US": "Iridium plates",
-     "uk_UA": "Iridium plates"
+     "en_US": "ZPM · Billet grading",
+     "uk_UA": "ZPM · Калібрування заготовок"
     },
     "desc": {
-     "en_US": "Feed 8 Iridium plates to reclaim seven dust at 98,304 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 8 Iridium plates to reclaim seven dust at 98,304 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Run 32 NaquadahAlloy ingots through the ZPM classifier. Keep all 32 calibrated billets for the next step.",
+     "uk_UA": "Подайте 32 зливки в класифікатор ZPM. Матеріал — Сплав накаваду. Збережіть усі 32 заготовки для наступного етапу."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31458
+     31326
     ],
     "req": [
      "tier-ZPM-unit"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gtir:billet_7",
+      0,
+      32
+     ]
+    ],
     "x": 1,
     "y": 1,
     "main": false
@@ -1198,21 +1226,26 @@
    {
     "key": "tier-ZPM-rods",
     "name": {
-     "en_US": "Iridium rods",
-     "uk_UA": "Iridium rods"
+     "en_US": "ZPM · Rod forming",
+     "uk_UA": "ZPM · Формування стрижнів"
     },
     "desc": {
-     "en_US": "Feed 16 Iridium rods to reclaim seven dust at 98,304 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 16 Iridium rods to reclaim seven dust at 98,304 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Build the ZPM dry separator. Form 64 rods from 32 calibrated billets. For gears, use the crystallizer with a nucleator and coolant.",
+     "uk_UA": "Зберіть сухий сепаратор ZPM. Отримайте 64 стрижні з 32 заготовок. Для шестерень використайте кристалізатор із затравкою й теплоносієм."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31458
+     31348
     ],
     "req": [
-     "tier-ZPM-unit"
+     "tier-ZPM-plates"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gregtech:gt.blockmachines",
+      31348
+     ]
+    ],
     "x": 3,
     "y": 1,
     "main": false
@@ -1221,11 +1254,11 @@
     "key": "tier-ZPM-audit",
     "name": {
      "en_US": "ZPM · Material balance",
-     "uk_UA": "ZPM · Material balance"
+     "uk_UA": "ZPM · Баланс металу"
     },
     "desc": {
-     "en_US": "Compare both Iridium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 47,185,920 EU for the two full base cycles. Disable automatic recrafting of recovered stock.",
-     "uk_UA": "Compare both Iridium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 47,185,920 EU for the two full base cycles. Disable automatic recrafting of recovered stock."
+     "en_US": "Manual measurement. Compare 32 NaquadahAlloy billets with 64 rods or eight gears. Meter the entire line including the classifier. Reclaim only scrap.",
+     "uk_UA": "Ручний вимір. Порівняйте 32 заготовки з 64 стрижнями або 8 шестернями. Врахуйте живлення класифікатора. На регенерацію відправляйте лише обрізки."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1261,11 +1294,11 @@
     "key": "tier-UV-unit",
     "name": {
      "en_US": "UV · Recovery bench",
-     "uk_UA": "UV · Recovery bench"
+     "uk_UA": "UV · Регенерація матеріалів"
     },
     "desc": {
-     "en_US": "UV reclamation handles Osmium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 524,288 EU/t supply. This unit handles one batch at a time.",
-     "uk_UA": "UV reclamation handles Osmium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 524,288 EU/t supply. This unit handles one batch at a time."
+     "en_US": "UV · Calibrate Neutronium ingots for bulk forming. Keep usable material separate from recovery scrap. Build the UV recovery bench for offcuts. Supply 524,288 EU/t maximum.",
+     "uk_UA": "UV · Нейтроній. Калібруйте зливки для серійного формування. Відокремте придатні деталі від обрізків. Зберіть установку регенерації UV. Гранична напруга 524,288 EU/т."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1287,21 +1320,27 @@
    {
     "key": "tier-UV-plates",
     "name": {
-     "en_US": "Osmium plates",
-     "uk_UA": "Osmium plates"
+     "en_US": "UV · Billet grading",
+     "uk_UA": "UV · Калібрування заготовок"
     },
     "desc": {
-     "en_US": "Feed 8 Osmium plates to reclaim seven dust at 393,216 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 8 Osmium plates to reclaim seven dust at 393,216 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Run 32 Neutronium ingots through the UV classifier. Keep all 32 calibrated billets for the next step.",
+     "uk_UA": "Подайте 32 зливки в класифікатор UV. Матеріал — Нейтроній. Збережіть усі 32 заготовки для наступного етапу."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31459
+     31327
     ],
     "req": [
      "tier-UV-unit"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gtir:billet_8",
+      0,
+      32
+     ]
+    ],
     "x": 1,
     "y": 1,
     "main": false
@@ -1309,21 +1348,26 @@
    {
     "key": "tier-UV-rods",
     "name": {
-     "en_US": "Osmium rods",
-     "uk_UA": "Osmium rods"
+     "en_US": "UV · Rod forming",
+     "uk_UA": "UV · Формування стрижнів"
     },
     "desc": {
-     "en_US": "Feed 16 Osmium rods to reclaim seven dust at 393,216 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 16 Osmium rods to reclaim seven dust at 393,216 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Build the UV dry separator. Form 64 rods from 32 calibrated billets. For gears, use the crystallizer with a nucleator and coolant.",
+     "uk_UA": "Зберіть сухий сепаратор UV. Отримайте 64 стрижні з 32 заготовок. Для шестерень використайте кристалізатор із затравкою й теплоносієм."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31459
+     31349
     ],
     "req": [
-     "tier-UV-unit"
+     "tier-UV-plates"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gregtech:gt.blockmachines",
+      31349
+     ]
+    ],
     "x": 3,
     "y": 1,
     "main": false
@@ -1332,11 +1376,11 @@
     "key": "tier-UV-audit",
     "name": {
      "en_US": "UV · Material balance",
-     "uk_UA": "UV · Material balance"
+     "uk_UA": "UV · Баланс металу"
     },
     "desc": {
-     "en_US": "Compare both Osmium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 188,743,680 EU for the two full base cycles. Disable automatic recrafting of recovered stock.",
-     "uk_UA": "Compare both Osmium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 188,743,680 EU for the two full base cycles. Disable automatic recrafting of recovered stock."
+     "en_US": "Manual measurement. Compare 32 Neutronium billets with 64 rods or eight gears. Meter the entire line including the classifier. Reclaim only scrap.",
+     "uk_UA": "Ручний вимір. Порівняйте 32 заготовки з 64 стрижнями або 8 шестернями. Врахуйте живлення класифікатора. На регенерацію відправляйте лише обрізки."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1372,11 +1416,11 @@
     "key": "tier-UHV-unit",
     "name": {
      "en_US": "UHV · Recovery bench",
-     "uk_UA": "UHV · Recovery bench"
+     "uk_UA": "UHV · Регенерація матеріалів"
     },
     "desc": {
-     "en_US": "UHV reclamation handles Neutronium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 2,097,152 EU/t supply. This unit handles one batch at a time.",
-     "uk_UA": "UHV reclamation handles Neutronium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 2,097,152 EU/t supply. This unit handles one batch at a time."
+     "en_US": "UHV · Calibrate CosmicNeutronium ingots for bulk forming. Keep usable material separate from recovery scrap. Build the UHV recovery bench for offcuts. Supply 2,097,152 EU/t maximum.",
+     "uk_UA": "UHV · Космічний нейтроній. Калібруйте зливки для серійного формування. Відокремте придатні деталі від обрізків. Зберіть установку регенерації UHV. Гранична напруга 2,097,152 EU/т."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1398,21 +1442,27 @@
    {
     "key": "tier-UHV-plates",
     "name": {
-     "en_US": "Neutronium plates",
-     "uk_UA": "Neutronium plates"
+     "en_US": "UHV · Billet grading",
+     "uk_UA": "UHV · Калібрування заготовок"
     },
     "desc": {
-     "en_US": "Feed 8 Neutronium plates to reclaim seven dust at 1,572,864 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 8 Neutronium plates to reclaim seven dust at 1,572,864 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Run 32 CosmicNeutronium ingots through the UHV classifier. Keep all 32 calibrated billets for the next step.",
+     "uk_UA": "Подайте 32 зливки в класифікатор UHV. Матеріал — Космічний нейтроній. Збережіть усі 32 заготовки для наступного етапу."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31460
+     31328
     ],
     "req": [
      "tier-UHV-unit"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gtir:billet_9",
+      0,
+      32
+     ]
+    ],
     "x": 1,
     "y": 1,
     "main": false
@@ -1420,21 +1470,26 @@
    {
     "key": "tier-UHV-rods",
     "name": {
-     "en_US": "Neutronium rods",
-     "uk_UA": "Neutronium rods"
+     "en_US": "UHV · Rod forming",
+     "uk_UA": "UHV · Формування стрижнів"
     },
     "desc": {
-     "en_US": "Feed 16 Neutronium rods to reclaim seven dust at 1,572,864 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 16 Neutronium rods to reclaim seven dust at 1,572,864 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Build the UHV dry separator. Form 64 rods from 32 calibrated billets. For gears, use the crystallizer with a nucleator and coolant.",
+     "uk_UA": "Зберіть сухий сепаратор UHV. Отримайте 64 стрижні з 32 заготовок. Для шестерень використайте кристалізатор із затравкою й теплоносієм."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31460
+     31350
     ],
     "req": [
-     "tier-UHV-unit"
+     "tier-UHV-plates"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gregtech:gt.blockmachines",
+      31350
+     ]
+    ],
     "x": 3,
     "y": 1,
     "main": false
@@ -1443,11 +1498,11 @@
     "key": "tier-UHV-audit",
     "name": {
      "en_US": "UHV · Material balance",
-     "uk_UA": "UHV · Material balance"
+     "uk_UA": "UHV · Баланс металу"
     },
     "desc": {
-     "en_US": "Compare both Neutronium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 754,974,720 EU for the two full base cycles. Disable automatic recrafting of recovered stock.",
-     "uk_UA": "Compare both Neutronium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 754,974,720 EU for the two full base cycles. Disable automatic recrafting of recovered stock."
+     "en_US": "Manual measurement. Compare 32 CosmicNeutronium billets with 64 rods or eight gears. Meter the entire line including the classifier. Reclaim only scrap.",
+     "uk_UA": "Ручний вимір. Порівняйте 32 заготовки з 64 стрижнями або 8 шестернями. Врахуйте живлення класифікатора. На регенерацію відправляйте лише обрізки."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1483,11 +1538,11 @@
     "key": "tier-UEV-unit",
     "name": {
      "en_US": "UEV · Recovery bench",
-     "uk_UA": "UEV · Recovery bench"
+     "uk_UA": "UEV · Регенерація матеріалів"
     },
     "desc": {
-     "en_US": "UEV reclamation handles Duranium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 8,388,608 EU/t supply. This unit handles one batch at a time.",
-     "uk_UA": "UEV reclamation handles Duranium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 8,388,608 EU/t supply. This unit handles one batch at a time."
+     "en_US": "UEV · Calibrate Infinity ingots for bulk forming. Keep usable material separate from recovery scrap. Build the UEV recovery bench for offcuts. Supply 8,388,608 EU/t maximum.",
+     "uk_UA": "UEV · Нескінченність. Калібруйте зливки для серійного формування. Відокремте придатні деталі від обрізків. Зберіть установку регенерації UEV. Гранична напруга 8,388,608 EU/т."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1509,21 +1564,27 @@
    {
     "key": "tier-UEV-plates",
     "name": {
-     "en_US": "Duranium plates",
-     "uk_UA": "Duranium plates"
+     "en_US": "UEV · Billet grading",
+     "uk_UA": "UEV · Калібрування заготовок"
     },
     "desc": {
-     "en_US": "Feed 8 Duranium plates to reclaim seven dust at 6,291,456 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 8 Duranium plates to reclaim seven dust at 6,291,456 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Run 32 Infinity ingots through the UEV classifier. Keep all 32 calibrated billets for the next step.",
+     "uk_UA": "Подайте 32 зливки в класифікатор UEV. Матеріал — Нескінченність. Збережіть усі 32 заготовки для наступного етапу."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31461
+     31329
     ],
     "req": [
      "tier-UEV-unit"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gtir:billet_10",
+      0,
+      32
+     ]
+    ],
     "x": 1,
     "y": 1,
     "main": false
@@ -1531,21 +1592,26 @@
    {
     "key": "tier-UEV-rods",
     "name": {
-     "en_US": "Duranium rods",
-     "uk_UA": "Duranium rods"
+     "en_US": "UEV · Rod forming",
+     "uk_UA": "UEV · Формування стрижнів"
     },
     "desc": {
-     "en_US": "Feed 16 Duranium rods to reclaim seven dust at 6,291,456 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 16 Duranium rods to reclaim seven dust at 6,291,456 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Build the UEV dry separator. Form 64 rods from 32 calibrated billets. For gears, use the crystallizer with a nucleator and coolant.",
+     "uk_UA": "Зберіть сухий сепаратор UEV. Отримайте 64 стрижні з 32 заготовок. Для шестерень використайте кристалізатор із затравкою й теплоносієм."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31461
+     31351
     ],
     "req": [
-     "tier-UEV-unit"
+     "tier-UEV-plates"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gregtech:gt.blockmachines",
+      31351
+     ]
+    ],
     "x": 3,
     "y": 1,
     "main": false
@@ -1554,11 +1620,11 @@
     "key": "tier-UEV-audit",
     "name": {
      "en_US": "UEV · Material balance",
-     "uk_UA": "UEV · Material balance"
+     "uk_UA": "UEV · Баланс металу"
     },
     "desc": {
-     "en_US": "Compare both Duranium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 3,019,898,880 EU for the two full base cycles. Disable automatic recrafting of recovered stock.",
-     "uk_UA": "Compare both Duranium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 3,019,898,880 EU for the two full base cycles. Disable automatic recrafting of recovered stock."
+     "en_US": "Manual measurement. Compare 32 Infinity billets with 64 rods or eight gears. Meter the entire line including the classifier. Reclaim only scrap.",
+     "uk_UA": "Ручний вимір. Порівняйте 32 заготовки з 64 стрижнями або 8 шестернями. Врахуйте живлення класифікатора. На регенерацію відправляйте лише обрізки."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1594,11 +1660,11 @@
     "key": "tier-UIV-unit",
     "name": {
      "en_US": "UIV · Recovery bench",
-     "uk_UA": "UIV · Recovery bench"
+     "uk_UA": "UIV · Регенерація матеріалів"
     },
     "desc": {
-     "en_US": "UIV reclamation handles Tritanium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 33,554,432 EU/t supply. This unit handles one batch at a time.",
-     "uk_UA": "UIV reclamation handles Tritanium offcuts. Separate plates and rods, measure losses and check the power budget before you expand the line. Use a 33,554,432 EU/t supply. This unit handles one batch at a time."
+     "en_US": "UIV · Calibrate TranscendentMetal ingots for bulk forming. Keep usable material separate from recovery scrap. Build the UIV recovery bench for offcuts. Supply 33,554,432 EU/t maximum.",
+     "uk_UA": "UIV · Трансцендентний метал. Калібруйте зливки для серійного формування. Відокремте придатні деталі від обрізків. Зберіть установку регенерації UIV. Гранична напруга 33,554,432 EU/т."
     },
     "icon": [
      "gregtech:gt.blockmachines",
@@ -1620,21 +1686,27 @@
    {
     "key": "tier-UIV-plates",
     "name": {
-     "en_US": "Tritanium plates",
-     "uk_UA": "Tritanium plates"
+     "en_US": "UIV · Billet grading",
+     "uk_UA": "UIV · Калібрування заготовок"
     },
     "desc": {
-     "en_US": "Feed 8 Tritanium plates to reclaim seven dust at 25,165,824 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 8 Tritanium plates to reclaim seven dust at 25,165,824 EU/t for 11 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Run 32 TranscendentMetal ingots through the UIV classifier. Keep all 32 calibrated billets for the next step.",
+     "uk_UA": "Подайте 32 зливки в класифікатор UIV. Матеріал — Трансцендентний метал. Збережіть усі 32 заготовки для наступного етапу."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31462
+     31330
     ],
     "req": [
      "tier-UIV-unit"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gtir:billet_11",
+      0,
+      32
+     ]
+    ],
     "x": 1,
     "y": 1,
     "main": false
@@ -1642,21 +1714,26 @@
    {
     "key": "tier-UIV-rods",
     "name": {
-     "en_US": "Tritanium rods",
-     "uk_UA": "Tritanium rods"
+     "en_US": "UIV · Rod forming",
+     "uk_UA": "UIV · Формування стрижнів"
     },
     "desc": {
-     "en_US": "Feed 16 Tritanium rods to reclaim seven dust at 25,165,824 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches.",
-     "uk_UA": "Feed 16 Tritanium rods to reclaim seven dust at 25,165,824 EU/t for 13 seconds. Filter out components with a direct use. A dedicated buffer prevents partial batches."
+     "en_US": "Build the UIV dry separator. Form 64 rods from 32 calibrated billets. For gears, use the crystallizer with a nucleator and coolant.",
+     "uk_UA": "Зберіть сухий сепаратор UIV. Отримайте 64 стрижні з 32 заготовок. Для шестерень використайте кристалізатор із затравкою й теплоносієм."
     },
     "icon": [
      "gregtech:gt.blockmachines",
-     31462
+     31352
     ],
     "req": [
-     "tier-UIV-unit"
+     "tier-UIV-plates"
     ],
-    "needs": [],
+    "needs": [
+     [
+      "gregtech:gt.blockmachines",
+      31352
+     ]
+    ],
     "x": 3,
     "y": 1,
     "main": false
@@ -1665,11 +1742,11 @@
     "key": "tier-UIV-audit",
     "name": {
      "en_US": "UIV · Material balance",
-     "uk_UA": "UIV · Material balance"
+     "uk_UA": "UIV · Баланс металу"
     },
     "desc": {
-     "en_US": "Compare both Tritanium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 12,079,595,520 EU for the two full base cycles. Disable automatic recrafting of recovered stock.",
-     "uk_UA": "Compare both Tritanium batches. Fourteen dust from sixteen ingot equivalents leaves a loss of two. Budget 12,079,595,520 EU for the two full base cycles. Disable automatic recrafting of recovered stock."
+     "en_US": "Manual measurement. Compare 32 TranscendentMetal billets with 64 rods or eight gears. Meter the entire line including the classifier. Reclaim only scrap.",
+     "uk_UA": "Ручний вимір. Порівняйте 32 заготовки з 64 стрижнями або 8 шестернями. Врахуйте живлення класифікатора. На регенерацію відправляйте лише обрізки."
     },
     "icon": [
      "gregtech:gt.blockmachines",

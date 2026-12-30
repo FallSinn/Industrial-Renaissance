@@ -11,7 +11,7 @@ public final class FlowMathTest {
 
     public static void main(String[] args) {
         int[] settings = { Integer.MIN_VALUE, -1, 0, 1, 10, 100, 1000, Integer.MAX_VALUE };
-        int[] nominal = { 1, 960, 1200, 1280, 1600, 1800, 1920, 2200, 2700, 3200, 3840, 7600, 7680, 100000 };
+        int[] nominal = { 1, 960, 1200, 1280, 1600, 1800, 1920, 2200, 2700, 3200, 3840, 7600, 7680, 2400, 3600, 4800, 5400, 6400, 12800, 100000 };
         for (int n : nominal) {
             for (int p : settings) {
                 int rate = FlowMath.scale(n, p);

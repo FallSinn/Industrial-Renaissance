@@ -45,7 +45,7 @@ final class Ports {
 
         @Override
         public int getCapacity() {
-            return 16000 << mTier;
+            return 32000 << mTier;
         }
 
         @Override
@@ -72,7 +72,7 @@ final class Ports {
 
         @Override
         public int getCapacity() {
-            return 16000 << mTier;
+            return 32000 << mTier;
         }
 
         @Override
